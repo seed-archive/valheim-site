@@ -1,10 +1,4 @@
-import type {
-  Book,
-  Choose,
-  Item,
-  Recipe,
-  Sheet,
-} from "@seed-archive/ui/crafting";
+import type { Book, Item, Recipe, Sheet } from "@seed-archive/ui/crafting";
 
 // Valheim's recipes in the archive's shared recipe shape
 // (`@seed-archive/ui/crafting`, the portal's docs/crafting.md), built in the
@@ -46,14 +40,7 @@ export type CraftData = {
   // The Valheim generator's picture sheets, one a group (`icons.json`).
   sheets: string[];
   columns: number;
-  // The sheets the page's own rows draw: their items and everything under
-  // them down to what you gather, never what they go into.
-  down: number[];
 };
-
-// How deep a full tree goes: our own choice, deeper than the game's longest
-// chain down to what you gather (eight steps, the portal's docs/crafting.md).
-export const FULL_DEPTH = 10;
 
 const NONE = -1;
 
@@ -83,9 +70,7 @@ export function toBook(data: CraftData): Book {
   data.items.forEach(([id, name, sheet, tile, home, row], i) => {
     items[id] = {
       name,
-      ...(sheet !== NONE
-        ? { icon: { sheet: data.sheets[sheet], tile } }
-        : {}),
+      ...(sheet !== NONE ? { icon: { sheet: data.sheets[sheet], tile } } : {}),
       ...(home !== NONE
         ? { href: `${data.homes[home]}#${row || id.toLowerCase()}` }
         : {}),
@@ -95,26 +80,16 @@ export function toBook(data: CraftData): Book {
   return { recipes, items };
 }
 
-// The sheets of a page's rows (down to what you gather), and of its item
-// window, which also draws what an item goes into: a sheet is fetched only
-// when a picture on it is drawn, so the step up loads when a window opens.
-export function sheetsOf(data: CraftData): {
-  page: Record<string, Sheet>;
-  card: Record<string, Sheet>;
-} {
-  const sheet = (name: string): Sheet => ({
-    src: `/icons/${name}.png`,
-    columns: data.columns,
-  });
-  return {
-    page: Object.fromEntries(
-      data.down.map((i) => [data.sheets[i], sheet(data.sheets[i])]),
-    ),
-    card: Object.fromEntries(data.sheets.map((s) => [s, sheet(s)])),
-  };
+// Every picture sheet of the Valheim generator: a sheet is a CSS background,
+// fetched only when a picture on it is drawn, so what an item goes into loads
+// when its card opens. The tree takes an item's first recipe, so the book
+// lists an item's own recipe first, then the conversion the Valheim generator
+// prefers (copper from its ore before its scrap).
+export function sheetsOf(data: CraftData): Record<string, Sheet> {
+  return Object.fromEntries(
+    data.sheets.map((s) => [
+      s,
+      { src: `/icons/${s}.png`, columns: data.columns },
+    ]),
+  );
 }
-
-// Which recipe makes an item in a tree: Valheim has one for almost every item;
-// the book lists an item's own recipe first, then the conversion the Valheim
-// generator prefers (copper from its ore before its scrap).
-export const choose: Choose = (_item, recipes) => recipes[0];
