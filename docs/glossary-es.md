@@ -528,7 +528,7 @@ A page's meta title keeps the site's pattern with the separator « — »: «Sem
 whatever the game's own narrator does). The game's Spanish happens to speak to the player as tú too: Hugin «Soy
 Hugin, y mi deber es guiarte en tus viajes» (tutorial_stemple1_text), the menus «Determina qué ocurre cuando mueres»
 (menu_deathpenalty_tooltip), «tu primera partida» (menu_modifier_popup_text). The rule "told to the reader as you"
-(`.claude/rules/site-text.md`) becomes tú.
+(`.claude/rules/site-voice.md`) becomes tú.
 
 - Pronouns: *tú* (rarely needed: Spanish drops it), *te*, *ti*, *contigo*; possessives *tu*, *tus*, *tuyo*: «tu
   base», «tus semillas», «te conviene».

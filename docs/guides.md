@@ -1,7 +1,7 @@
 # Guides: the structure (draft, 2026-11-17, waiting for the owner)
 
 **Superseded in part, 2026-11-21** (the owner approved the rewrite, `guide-writing.md`): the guides are written
-anew. What holds now is `.claude/rules/site-text.md` → The reader and his question, and the menu below as changed
+anew. What holds now is `.claude/rules/site-voice.md` → The reader and his question, and the menu below as changed
 here; "The story" and "A biome guide: one chapter of the run" on this page describe the pages being replaced.
 
 ## The menu from 2026-11-21 (to be built with the rewrite)
@@ -69,7 +69,7 @@ Challenges → Reverse run → Meadows → … → Deep North, which ends back a
   are on all eight biomes; No map, No portals and Reverse run follow from the research
   (the Valheim generator's notes, play modes), the reverse run only where it differs, above all the Deep North.
   **At leisure** and **With no death** added by the owner on 2026-11-20, from the guide forum's drafts
-  (`.claude/rules/site-text.md` → A page).
+  (`.claude/rules/site-voice.md` → A page).
 - **Charts by marker** (2026-11-20): a table followed by a line `Chart: share` or `Chart: spread` gets its chart
   with its table in the shared `ChartBlock` of `@seed-archive/ui` (from 1.4.0, the owner: chart and table in one,
   with a switch), its spec built on the server by `MarkdownGuide` → `tableChart`; the line is not shown. Share: kind
@@ -82,7 +82,7 @@ Challenges → Reverse run → Meadows → … → Deep North, which ends back a
 ### The proposal as written (superseded)
 
 The owner, 2026-11-19: the menu first, then the pages. The guides tell one story, the run, answering the site's one
-question ("how do I reach the end fastest", `.claude/rules/site-text.md`) with the questions of each biome
+question ("how do I reach the end fastest", `.claude/rules/site-voice.md`) with the questions of each biome
 (`guide-questions.md`): "I went looking for this, it was there on so many seeds at such a distance, it was or was not
 mine, I went on". Modelled on the No Man's Sky section's menu (its `docs/seo.md` → The story the site tells): the
 menu reads as one trip, each group is a bold line, each page's last sentence leads to the next page of its group.

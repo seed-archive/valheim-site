@@ -1,8 +1,9 @@
 # Valheim site
 
 The Valheim section of Seed Archive, to be served at https://seedarchive.gg/valheim/ (`basePath` `/valheim`,
-`lib/site.ts`); the Valheim generator (`../valheim`) fills its data. How the games and the portal fit together is
-`../.claude/rules/architecture.md`; how to work here is `.claude/rules/`.
+`lib/site.ts`); the Valheim generator fills its data. How the games and the portal fit together is
+`.claude/rules/architecture.md`; how to work here is `.claude/rules/`, written by the archive's shared kit together
+with this repository's own rules in `.agents/rules/` (`repository`, `site-data`, `site-voice`).
 
 ## Parts
 

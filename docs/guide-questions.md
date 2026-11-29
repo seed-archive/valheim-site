@@ -6,7 +6,7 @@ a runner's story. The chapters are written anew from the usual player's question
 this list stays as the source of the runner's pages.
 
 The questions below were written for the speedrun (2026-11-19). Since 2026-11-20 the guides tell the usual game as
-the baseline and give each way of playing its own section where it needs one (`.claude/rules/site-text.md` → The
+the baseline and give each way of playing its own section where it needs one (`.claude/rules/site-voice.md` → The
 baseline and the ways of playing); the questions stay the speedrun's part. As written then: the site answers one
 question: **how do I reach the end of the game fastest?** A biome
 guide answers it for its biome: **how do I get through this biome fastest?** That means getting what the biome's boss
