@@ -5,15 +5,15 @@ exports[`seed 6Z4uDl0xNQ > scores as before 1`] = `
   "parts": {
     "ashlands": 1,
     "blackForest": 0.7857142857142857,
-    "deepNorth": 1,
+    "deepNorth": 0.875,
     "island": 0.7142857142857143,
     "meadows": 1,
-    "mistlands": 0.6428571428571429,
+    "mistlands": 0.6,
     "mountain": 0.8333333333333334,
     "plains": 1,
     "swamp": 0.8333333333333334,
   },
-  "total": 87,
+  "total": 85,
 }
 `;
 
@@ -73,17 +73,17 @@ exports[`seed 6Z4uDl0xNQ > stands its bosses against the strip as before 1`] = `
 exports[`seed IzFt3SW5sA > scores as before 1`] = `
 {
   "parts": {
-    "ashlands": 0.5,
+    "ashlands": 0.25,
     "blackForest": 0.5714285714285714,
-    "deepNorth": 0.5,
+    "deepNorth": 0.375,
     "island": 0.8571428571428571,
-    "meadows": 0.8333333333333334,
-    "mistlands": 0.5,
+    "meadows": 1,
+    "mistlands": 0.4,
     "mountain": 0.8333333333333334,
-    "plains": 0.3,
-    "swamp": 0.9166666666666666,
+    "plains": 0.25,
+    "swamp": 1,
   },
-  "total": 65,
+  "total": 62,
 }
 `;
 
@@ -137,15 +137,15 @@ exports[`seed Valheim > scores as before 1`] = `
   "parts": {
     "ashlands": 0.5,
     "blackForest": 0.5,
-    "deepNorth": 0.8333333333333334,
+    "deepNorth": 0.875,
     "island": 0.42857142857142855,
-    "meadows": 0.6666666666666666,
-    "mistlands": 0.35714285714285715,
+    "meadows": 0.5,
+    "mistlands": 0.4,
     "mountain": 0.3333333333333333,
     "plains": 0,
     "swamp": 0.5,
   },
-  "total": 46,
+  "total": 45,
 }
 `;
 

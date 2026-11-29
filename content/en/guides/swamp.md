@@ -34,7 +34,7 @@ The Abomination rises out of the ground itself. It takes almost nothing from an 
 
 ## How do I get the iron?
 
-You dig it. The Elder's key opens a Sunken Crypt's door, and inside, the muck piles that block the passages are the ore: the antler pickaxe breaks them into iron scrap. The chests add to it now and then: {{cryptChestIron}}% of them hold scrap, {{cryptIronMin}} to {{cryptIronMax}} at a time, and {{cryptChestBone}}% hold one of the withered bones you will need at the end.
+You dig it. The Elder's key opens a Sunken Crypt's door, and inside, the muck piles that block the passages are the ore: the antler pickaxe breaks them into iron scrap. The chests add to it now and then: {{cryptChestIron}}% of them hold scrap, {{cryptIronMin}} to {{cryptIronMax}} at a time, and {{cryptChestBone}}% hold one of the withered bones you will need at the end. The piles and the loose finds on the crypt floor give bones too, a loose find {{cryptPickupBone}}% of the time, so the bones gather while you dig for iron, and it is the iron that sends you into a second crypt.
 
 No metal passes a portal. Either the scrap goes home, by cart to the boat and by boat to your smelter, or you smelt it where you dug it, in a smelter by the crypt fed with a fire hole's coal, and walk the finished gear through the portal.
 
@@ -101,4 +101,4 @@ He is weak to blunt and to frost; blades do less to him, and arrows and fire alm
 
 His death gives you the wishbone, which leads you to silver and to buried treasure, as the raven says; his power, {{bonemassPowerPercent}}% less blunt, slash and pierce damage for {{powerMinutes}} minutes; and an end to the Draugr's raids on your home. It also opens raids that never end, ghosts first, then surtlings and bats once you have killed one of each: build for them.
 
-You leave the Swamp in iron, with a mace, an iron pickaxe, a stonecutter, a Longship if you took the bark, turnips at home and frost resistance mead in the chest. The wishbone finds silver, and silver lies where the cold kills an unprepared Viking: the [Mountain](/guides/mountain). On the clock the Swamp is one crypt, a mace and the boss in one trip, and the [Speedrun](/guides/speedrun#swamp) tells that.
+You leave the Swamp in iron, with a mace, an iron pickaxe, a stonecutter, a Longship if you took the bark, turnips at home and frost resistance mead in the chest. The wishbone finds silver, and silver lies where the cold kills an unprepared Viking: the [Mountain](/guides/mountain). On the clock the Swamp is {{runCrypts}} crypts, a mace and the boss in one trip, and the [Speedrun](/guides/speedrun#swamp) tells that.

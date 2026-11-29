@@ -62,7 +62,7 @@ Los corazones son un paseo y el Sabio es un viaje: {{homeCoresWalkM}} m hasta el
 
 ## ¿Dónde consigo madera noble?
 
-De abedules y robles. Las Hachas antiguas de las casas viejas de las Praderas los talan, y también el Hacha de bronce; a menos de {{startWoodM}} m del hogar crecen por lo general {{homeBirches, plural, one {# abedul} other {# abedules}}} y {{homeOaks, plural, one {# roble} other {# robles}}}, y por eso vale la pena conservar el terreno abierto junto a tu casa: allí se puede plantar un roble.
+De abedules y robles. Las Hachas antiguas de las casas viejas de las Praderas los talan, y también el Hacha de bronce; a menos de {{homeWoodM}} m del hogar crecen por lo general {{homeBirches, plural, one {# abedul} other {# abedules}}} y {{homeOaks, plural, one {# roble} other {# robles}}}, y por eso vale la pena conservar el terreno abierto junto a tu casa: allí se puede plantar un roble.
 
 La madera noble es lo que te saca de tu propia tierra. Hace el Arco de madera noble, el par de portales que convierte el largo camino hasta el Sabio en un paso de vuelta, y el Karve, con {{karveNails, plural, one {# clavo de bronce} other {# clavos de bronce}}}, en tu propia orilla.
 

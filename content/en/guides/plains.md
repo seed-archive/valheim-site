@@ -59,7 +59,7 @@ Black metal before anything else:
 
 ## How do I find the Fuling totems?
 
-Yagluth's altar takes {{yagluthTotemsNeed}} of them, one on each of its holders. Every Fuling outpost keeps one at the foot of its tower, always. A village has one only in its bonfire rooms, and each room holds it only half the time, so one village gives two and the next none. In padded armour, with black metal in hand, the big villages are within your strength.
+Yagluth's altar takes {{yagluthTotemsNeed}} of them, one on each of its holders. Every Fuling outpost keeps one at the foot of its tower, always. A village has one only in its bonfire rooms, and each room holds it only half the time, so one village gives two and the next none: {{villageTotems}} a village on average. In padded armour, with black metal in hand, the big villages are within your strength.
 
 | From Yagluth's altar, the walk until you hold | As a rule | Middle half of seeds |
 |---|---|---|

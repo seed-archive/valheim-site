@@ -186,13 +186,13 @@ export const BONUS = report.bonus;
 export const PRESENT = ["joint.base"];
 
 // The reaches of the Valheim generator's measures, metres, for the labels
-// (the owner, 2026-11-17 and the second pass, 2026-11-19): fine wood by the
-// start, copper, tin and Burial Chambers by the base, silver by Moder, the
-// giant's remains and the root by the Queen, the Extractor's places by her,
-// Fader's and Kall's places by their altars. The base's birches left the
-// report (the owner, 2026-11-22: a median of three decides nothing).
+// (the owner, 2026-11-17 and the second pass, 2026-11-19): copper, tin and
+// Burial Chambers by the base, silver by Moder, the giant's remains and the
+// root by the Queen, the Extractor's places by her, Fader's and Kall's places
+// by their altars. The base's birches left the report (the owner, 2026-11-22:
+// a median of three decides nothing), and the start's birches and oaks too
+// (the owner, 2026-11-29: they grow by the start on all but every seed).
 export const REACH = {
-  start: 200,
   copper: 100,
   tin: 100,
   chambers: 300,
@@ -210,8 +210,9 @@ export const REACH = {
 // with two copper veins by it (the generator's `CAVE_VEINS`); fourteen
 // surtling cores (smelter 5, kiln 5, two portals 2 each, the owner); four
 // Charred Fortresses for Fader's three bells (nine fragments, an altar giving
-// two to four: four fortresses are enough on 80 runs in 81); two Morgen holes
-// for two stone portals; three Mörkhalla for Kall's three bloods.
+// two to four: four fortresses are enough on 80 runs in 81); three Mörkhalla
+// for Kall's three bloods. No Morgen hole: every fortress holds two molten
+// cores, enough for the stone portals (the owner, 2026-11-29).
 export const NEEDS = {
   seeds: 3,
   eggs: 3,
@@ -219,7 +220,6 @@ export const NEEDS = {
   veins: 2,
   cores: 14,
   fortresses: 4,
-  morgenHoles: 2,
   morkhalla: 3,
   iron: guideValues.runIron,
   harness: seedStats.harnessTwo,

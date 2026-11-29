@@ -73,11 +73,10 @@ A boss costs you no search: his Vegvísir marks the altar. What summons him does
 | The Queen: {{sealbreakerFragments}} Sealbreaker fragments in the mines | {{keyFragmentsM}} | {{keyFragmentsMLow}}–{{keyFragmentsMHigh}} |
 | The Queen: a giant's remains | {{keyGiantM}} | {{keyGiantMLow}}–{{keyGiantMHigh}} |
 | Fader: {{faderForts}} Charred Fortresses | {{keyFortsM}} | {{keyFortsMLow}}–{{keyFortsMHigh}} |
-| Fader: {{morgenHoles}} Morgen holes | {{keyMorgenM}} | {{keyMorgenMLow}}–{{keyMorgenMHigh}} |
 | Kall: {{kallMorkhallaNeed}} Mörkhalla | {{keyMorkM}} | {{keyMorkMLow}}–{{keyMorkMHigh}} |
 | Kall: the Winding Tunnels | {{keyTunnelsM}} | {{keyTunnelsMLow}}–{{keyTunnelsMHigh}} |
 
-Two packs. Moder's nests, Bonemass's crypts, the Queen's giant and Fader's Morgen holes lie close to the altar as a rule: if you have not found them, look again before you blame the seed. Yagluth's totems, the Queen's fragments and Fader's fortresses lie far off, and the far end of their middle half pushes further still: those three decide a seed. The cores are a gamble: the chambers' rooms turn with the dungeon, and only {{keyCoresSure}}% of seeds give the {{coresNeed}} near the base whichever way they turn.
+Two packs. Moder's nests, Bonemass's crypts and the Queen's giant lie close to the altar as a rule: if you have not found them, look again before you blame the seed. Yagluth's totems, the Queen's fragments and Fader's fortresses lie far off, and the far end of their middle half pushes further still: those three decide a seed. The cores are a gamble: the chambers' rooms turn with the dungeon, and only {{keyCoresSure}}% of seeds give the {{coresNeed}} near the base whichever way they turn.
 
 ## What is the speedrun route, boss by boss?
 
@@ -111,7 +110,7 @@ Chart: share
 
 At {{campReachClose}} m the cave is clear on {{baseNoCampClose}}% of seeds, and by {{campReachFar}} m on only {{baseNoCampFar}}%: expect a camp in the neighbourhood, and set the hall on the cave's other side from it.
 
-**The troll as miner and lumberjack.** Lure the troll onto the copper veins and let its blows break them; the tin at the water's edge you most likely dig yourself: {{baseTin}} deposits lie within {{baseTinReach}} m of the cave as a rule ({{baseTinLow}}–{{baseTinHigh}}). Do not plan on walking that troll to the birches: the biggest group within {{baseBirchReach}} m of the cave holds only {{birchGroup}} birches as a rule ({{birchGroupLow}}–{{birchGroupHigh}} on the middle half of seeds). Fine wood wants another troll, one you meet by the birches themselves, and the start has the groves: {{startBirches}} birches within {{startWoodM}} m of the stones as a rule.
+**The troll as miner and lumberjack.** Lure the troll onto the copper veins and let its blows break them; the tin at the water's edge you most likely dig yourself: {{baseTin}} deposits lie within {{baseTinReach}} m of the cave as a rule ({{baseTinLow}}–{{baseTinHigh}}). Do not plan on walking that troll to the birches: the biggest group within {{baseBirchReach}} m of the cave holds only {{birchGroup}} birches as a rule ({{birchGroupLow}}–{{birchGroupHigh}} on the middle half of seeds). Fine wood wants another troll, one you meet by the birches themselves, and the start never lacks them: birches grow by the stones on every seed.
 
 | Copper veins round the base cave, within | As a rule | Middle half of seeds |
 |---|---|---|
@@ -141,7 +140,7 @@ Skipping the Elder has its price: his key opens the Sunken Crypts, and behind th
 
 ### Swamp
 
-You want the mace, the pickaxe and the boss in one trip, then out. Stop digging once the chests and piles give the mace's iron and the pickaxe's, and count on a second visit for the stations: one more crypt then is quicker than a long dig now. A run to Kall spends {{runIron}} iron in all, the mace and the pickaxe included; the least a run to Kall needs, its gates alone, is {{leastIronDeepNorth}}.
+You want the iron, the bones and the boss in one trip, then out, and the iron sets the size of it. A run to Kall spends {{runIron}} iron in all, the mace and the pickaxe included; the least a run to Kall needs, its gates alone, is {{leastIronDeepNorth}}. One crypt's muck piles nearly always give the {{witheredBones}} withered bones and almost never that much iron; {{runCrypts}} crypts always give both. Empty {{runCrypts}}, and the run never comes back to the Swamp.
 
 Smelt where the ore lies. A smelter and a forge by the crypt, fed by a surtlings' fire hole's coal and cores, turn the scrap into the mace on the spot, and best of all when the crypt by the fire hole is also the one by his altar, so the iron and the boss are one trip.
 
@@ -187,7 +186,7 @@ Find the giant before you need him: his remains lie {{keyGiantM}} m from her gat
 
 You come for Fader and the north's embers and nothing else: no foothold, no portal, no second trip. Where his altar lies near the water, the Drakkar beaches a short walk from the fight, and the run spends no time crossing burning ground: it stands within {{faderShoreNearM}} m of the coast on {{faderShoreNear}}% of seeds and within {{faderShoreFarM}} m on {{faderShoreFar}}%.
 
-The {{faderForts}} fortresses of the bells stand within {{keyFortsM}} m of his altar as a rule, and beyond {{keyFortsMHigh}} m on a quarter of seeds; there the last bell costs a long walk over burning ground.
+The {{faderForts}} fortresses of the bells stand within {{keyFortsM}} m of his altar as a rule, and beyond {{keyFortsMHigh}} m on a quarter of seeds; there the last bell costs a long walk over burning ground. Plan on all {{faderForts}} even so: an altar's fragments are rolled only when it breaks, so no seed promises that fewer will do.
 
 A fortress costs you neither ram nor catapult: a ladder over the wall onto the tower, down through the hole in its roof to the bell fragments, then the tower dug under from four sides until a chest falls out on one of them, while the creatures falling in are killed. Build the Eternal Pyre the moment Fader falls, so its embers are ready for the north's charges, and carry home only the flametal the Black Forge asks.
 
@@ -197,7 +196,7 @@ The Ashlands cannot be skipped on the way to the Deep North: only the embers of 
 
 The Ashlands end your run far in the south, so portal to your copper base near the map's middle and sail north from there; how far beside the line Kall's gate stands is the run's last detour.
 
-The order is the Winding Tunnels first, for the key's mould, then the Mörkhalla near him. Then save the trips: break all {{kallMorkhallaNeed}} Malicious Ices in one sweep of the Mörkhalla, portal south, break the invasions' cores for their blood, and sail north once more.
+The order is the Winding Tunnels first, for the key's mould, then the Mörkhalla near him. One Tunnels gives all {{dnKeys}} moulds as a rule; if yours falls short, leave a wardrobe shaft standing and kill the Elaking it calls until the last mould drops. For the Bloodgold, break a petrified leg, never an arm: one leg nearly always pays for every key. Then save the trips: break all {{kallMorkhallaNeed}} Malicious Ices in one sweep of the Mörkhalla, portal south, break the invasions' cores for their blood, and sail north once more.
 
 Kall is the last boss, so the north is never skipped.
 
@@ -205,7 +204,7 @@ How each fight goes, blow by blow, is on [How to kill each boss](/catalog/bosses
 
 ## Which traders are worth the stop?
 
-A trader earns a stop only when he stands on your way. Haldor sells Megingjord, the belt that lets you carry more and so cuts your trips with metal; the Bog Witch sells the squirrel hamstrings for the Tonic of Ratatosk. What each sells, and for how much, is on [What to buy from the traders](/catalog/traders).
+A trader earns a stop only when he stands on your way. Haldor sells Megingjord, the belt that lets you carry more and so cuts your trips with metal; the Bog Witch sells the squirrel hamstrings for the Tonic of Ratatosk. Hildir sells nothing a run buys: her clothes, hats and fireworks wait for a slower game. What each sells, and for how much, is on [What to buy from the traders](/catalog/traders).
 
 | On the road, in the strip | How often |
 |---|---|
@@ -226,7 +225,7 @@ The share counts any place a trader may stand; the distance is for his place nea
 
 Chart: spread
 
-Haldor's belt serves every haul after it, and his nearest place lies closest to the line, {{haldorAxisM}} m as a rule against {{hildirAxisM}} m for Hildir and {{bogWitchAxisM}} m for the Bog Witch. One of his places stands in the strip itself on {{stripHaldor}}% of seeds: take him there, and the other two only when they stand on your road.
+Haldor's belt serves every haul after it, and his nearest place lies closest to the line, {{haldorAxisM}} m as a rule against {{hildirAxisM}} m for Hildir and {{bogWitchAxisM}} m for the Bog Witch. One of his places stands in the strip itself on {{stripHaldor}}% of seeds: take him there, the Bog Witch only when she stands on your road, and Hildir never.
 
 ## How much metal does a run spend?
 

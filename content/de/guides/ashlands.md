@@ -26,7 +26,7 @@ Dann der Portalstein, das einzige Portal, das Erz und Metall trägt:
 | Grausten | {{stonePortalGrausten}} | {{stonePortalPairGrausten}} |
 | Geschmolzene Kerne | {{stonePortalCores}} | {{stonePortalPairCores}} |
 
-Von den dreien müssen nur die Geschmolzenen Kerne gesucht werden: Eine Verkohlte Festung enthält immer {{fortCoreStands}} Ständer mit ihnen, und die Fauligen Löcher der Morgen enthalten sie auch. Bau ein Portal hier, eines zu Hause und eines bei jeder anderen Basis: Von da an reist Metall per Portal.
+Von den dreien müssen nur die Geschmolzenen Kerne gesucht werden: Eine Verkohlte Festung enthält immer {{fortCoreStands}} Ständer mit ihnen, also bezahlt jede Festung, die du für die Glocken nimmst, ein Portal mehr, und die Fauligen Löcher der Morgen enthalten sie auch. Bau ein Portal hier, eines zu Hause und eines bei jeder anderen Basis: Von da an reist Metall per Portal.
 
 ## Wie finde ich eine Verkohlte Festung?
 
@@ -40,11 +40,11 @@ Indem du von Faders Altar aus losgehst. Eine Festung schickt einen grünen Strah
 
 Selbst die erste liegt in der Regel außerhalb der Reichweite des Strahls, bei {{faderFortM}} m, also gehst du auf sie zu, statt zu warten, bis du eine siehst. Die [Seed-Karte](/tools/map) zeigt die Festungen deines eigenen Seeds.
 
-Es gibt drei Wege hinein. Der Rammbock bricht die Außenmauer und dann den Turm, und das Katapult wirft, wer darin steht, über die Mauer; jedes kostet {{ramFlametal}} Flammenkern. Der dritte kostet nichts: Schieß die Ballisten von den Ecken und klettere hinein. Drinnen zerschlage die Spawner der Verkohlten, bevor du gegen das kämpfst, was sie gemacht haben, dann die Hexer. Der Altar der Festung enthält die Glockenfragmente, ihre Ständer die Geschmolzenen Kerne, und Faders Vegvisir steht auch dort. Eine Festung, die mit heil gelassenem Tor eingenommen wurde, sind schon gebaute Steinmauern, wenn du eine zweite Basis willst.
+Es gibt drei Wege hinein. Der Rammbock bricht die Außenmauer und dann den Turm, und das Katapult wirft, wer darin steht, über die Mauer; jedes kostet {{ramFlametal}} Flammenkern. Der dritte kostet nichts: Schieß die Ballisten von den Ecken und klettere hinein. Drinnen zerschlage die Spawner der Verkohlten, bevor du gegen das kämpfst, was sie gemacht haben, dann die Hexer. Der Altar der Festung enthält die Glockenfragmente, ihre Ständer die Geschmolzenen Kerne, und {{vegvisirFort}} % der Festungen enthalten auch Faders Vegvisir. Eine Festung, die mit heil gelassenem Tor eingenommen wurde, sind schon gebaute Steinmauern, wenn du eine zweite Basis willst.
 
 ## Wie viele Festungen geben genug Glockenfragmente?
 
-Faders Altar nimmt {{bells, plural, one {# Glocke} other {# Glocken}}}, eine Glocke wird in der Schwarzschmiede aus {{bellFragments, plural, one {# Fragment} other {# Fragmenten}}} geschmiedet, und der Altar einer Festung zerbricht in {{altarFragmentsMin}} bis {{altarFragmentsMax}}:
+Faders Altar nimmt {{bells, plural, one {# Glocke} other {# Glocken}}}, eine Glocke wird in der Schwarzschmiede aus {{bellFragments, plural, one {# Fragment} other {# Fragmenten}}} geschmiedet, und der Altar einer Festung zerbricht in {{altarFragmentsMin}} bis {{altarFragmentsMax}}, und wie viele genau, wird erst ausgelost, wenn er fällt, also sagt dir das kein Seed im Voraus:
 
 | Geräumte Festungen | Genug für die Glocken |
 |---|---|

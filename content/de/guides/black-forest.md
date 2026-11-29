@@ -62,7 +62,7 @@ Die Kerne sind ein Spaziergang, der Uralte ist eine Reise: in der Regel {{homeCo
 
 ## Wo bekomme ich Edelholz?
 
-Von Birken und Eichen. Die Frühzeitlichen Äxte aus den alten Häusern des Graslands fällen sie, und die Bronzeaxt auch; innerhalb von {{startWoodM}} m um dein Zuhause wachsen in der Regel {{homeBirches, plural, one {# Birke} other {# Birken}}} und {{homeOaks, plural, one {# Eiche} other {# Eichen}}}, und deshalb lohnt es sich, das offene Land bei deinem Haus zu behalten: Dort lässt sich eine Eiche pflanzen.
+Von Birken und Eichen. Die Frühzeitlichen Äxte aus den alten Häusern des Graslands fällen sie, und die Bronzeaxt auch; innerhalb von {{homeWoodM}} m um dein Zuhause wachsen in der Regel {{homeBirches, plural, one {# Birke} other {# Birken}}} und {{homeOaks, plural, one {# Eiche} other {# Eichen}}}, und deshalb lohnt es sich, das offene Land bei deinem Haus zu behalten: Dort lässt sich eine Eiche pflanzen.
 
 Edelholz bringt dich von deinem eigenen Land fort. Es ergibt den Edelholzbogen, das Paar Portale, das den langen Weg zum Uralten in einen Schritt zurück verwandelt, und die Karve, mit {{karveNails, plural, one {# Bronzenagel} other {# Bronzenägeln}}}, an deiner eigenen Küste.
 

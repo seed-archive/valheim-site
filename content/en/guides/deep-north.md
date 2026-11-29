@@ -37,7 +37,7 @@ One choice comes early. The Jotnar, both the Krigen and the Hexen, walk the open
 
 From the petrified trolls, stone arms and legs half buried in the snow, and they are the hard part of the north: no pickaxe breaks them, and nothing that lives here does either. Only the Ember Charge does: {{emberChargePelts}} seal pelts and {{emberChargeEmbers}} ember from the Pyre make {{emberCharges}} of them at a workbench. The seals lie on the shore and never fight back, so the pelts are the easy half; the embers are the half you had to bring.
 
-Part of the rubble is petrified tissue, and the blast furnace smelts it into Bloodgold. A leg holds about {{tissueLeg}} tissue and an arm {{tissueArm}}, so one leg is every key you need. The nearest petrified troll lies {{kallFracM}} m from Kall's gate as a rule.
+Part of the rubble is petrified tissue, and the blast furnace smelts it into Bloodgold. A leg holds about {{tissueLeg}} tissue and an arm only {{tissueArm}}, and each piece of tissue is one bar, so break a leg: one gives the {{dnBloodgold}} bars of all {{dnKeys}} keys {{legKeysShare}}% of the time, and an arm only tops it up. The nearest leg lies {{kallLegM}} m from Kall's gate as a rule ({{kallLegMLow}}–{{kallLegMHigh}} m on the middle half of seeds).
 
 Tissue and Bloodgold pass no wooden portal. So the blast furnace and the Black Forge are built here, by your camp, and the stone portal, set on ground the snow has been cleared from, is what ties this workshop to home.
 
@@ -45,7 +45,7 @@ Tissue and Bloodgold pass no wooden portal. So the blast furnace and the Black F
 
 Under an empty timber hall. The Deep North's villages stand near the Tunnels or near each other, so a village in sight means an entrance is close; the Deep North round Kall holds {{kallTunnelsIn}} Winding Tunnels as a rule, {{kallTunnelsNear}} of them within {{bossNearM}} m of his gate.
 
-The mould of the Intricate Key lies below. The Eyeless One drops it {{eyelessMouldChance}}% of the time it dies; it wakes only when you come close, so you choose the moment. Its first death starts the Eyeless raids on your camp. The Tunnels' rubble and wardrobe shafts hold moulds too, and iron scrap, and a shaft keeps calling Elaking until it is broken: break every one you pass.
+The mould of the Intricate Key lies below. The Eyeless One drops it {{eyelessMouldChance}}% of the time it dies; it wakes only when you come close, so you choose the moment. Its first death starts the Eyeless raids on your camp. The Tunnels' rubble and wardrobe shafts hold moulds too, and iron scrap. Every source taken once, one Tunnels gives {{tunnelMoulds}} moulds as a rule, and the {{dnKeys}} the keys take on {{tunnelThreeMoulds}}% of Tunnels, so you need no second one. A shaft keeps calling Elaking until it is broken, and each Elaking drops a mould {{elakingMouldChance}}% of the time: break every shaft you pass, unless your moulds fall short. Then leave one standing and kill what it calls; about {{shaftMouldKills}} Elaking give all {{dnKeys}}.
 
 ## How much do I need for the Intricate Keys?
 
@@ -79,7 +79,7 @@ All {{kallMorkhallaNeed}} stand within {{bossNearM}} m of his gate on {{kallMork
 
 ## Do I have to go back south for the blood?
 
-Yes. No Mörkhalla holds the blood Kall's gate asks for. Breaking a Mörkhalla's Malicious Ice sets a Jotun invasion loose in one of the middle lands, the Meadows, the Black Forest, the Swamp, the Mountain or the Plains, and the invasion's core breaks into one Malicious Blood. Where it lands is drawn the moment the ice breaks, so no seed can tell you in advance; the game's own bounds are these:
+Yes. No Mörkhalla holds the blood Kall's gate asks for. Breaking a Mörkhalla's Malicious Ice sets a Jotun invasion loose in one of the middle lands, the Meadows, the Black Forest, the Swamp, the Mountain or the Plains, and the invasion's core breaks into one Malicious Blood. Where it lands is drawn the moment the ice breaks, so no seed can tell you in advance. It always takes dry, fairly level ground above the shore, and the game's own bounds are these:
 
 | A Jotun invasion | m |
 |---|---|
