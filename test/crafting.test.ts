@@ -2,6 +2,7 @@
 // fuel stays a second ingredient, a fuel loaded per batch keeps no number, what
 // no recipe makes is raw, and a row's address is its page and its id.
 
+import { rawTotal, tree } from "@seed-archive/ui/crafting";
 import { expect, it } from "vitest";
 
 import { type CraftData, toBook } from "@/lib/crafting";
@@ -24,17 +25,13 @@ const DATA: CraftData = {
   homes: ["/valheim/en/database/materials/materials", "/valheim/en/x", "/m"],
   sheets: ["materials"],
   columns: 32,
-  down: [0],
 };
 
 it("builds the book", () => {
   const book = toBook(DATA);
   expect(book.recipes[0]).toEqual({
     out: [{ item: "Bronze", n: 2 }],
-    in: [
-      { any: [{ item: "Copper", n: 2 }] },
-      { any: [{ item: "Tin", n: 1 }] },
-    ],
+    in: [{ any: [{ item: "Copper", n: 2 }] }, { any: [{ item: "Tin", n: 1 }] }],
     at: ["forge"],
     level: 1,
   });
@@ -51,4 +48,10 @@ it("keeps a smelter's fuel as its second ingredient", () => {
   expect(toBook(DATA).recipes[1].in[1]).toEqual({
     any: [{ item: "Coal", n: 2 }],
   });
+});
+
+it("counts one forge craft down to what you gather, the smelter's coal included", () => {
+  const total = rawTotal(tree(toBook(DATA), "Bronze")).raw;
+  const byItem = Object.fromEntries(total.map((t) => [t.item, t.n]));
+  expect(byItem).toEqual({ CopperOre: 2, Coal: 4, Tin: 1 });
 });

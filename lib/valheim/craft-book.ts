@@ -191,8 +191,7 @@ const SHEET_OF = new Map(
 // The book a page sends: every recipe (`only` keeps those that make the keys
 // given and what lies under them, for a guide's figure, which opens no
 // window), its items named in the page's language and linked to their rows.
-// `rows` are the items the page's own rows draw: their sheets, and those of
-// everything under them, are the page's (`down`).
+// `rows` are the items the page's own rows draw; they come first.
 export async function craftData(props: {
   rows: Iterable<string>;
   only?: boolean;
@@ -236,28 +235,19 @@ export async function craftData(props: {
   // A page's own items come first, even one no recipe names (a boss's
   // summon).
   down.forEach(at);
-  const recipes = lines.map(
-    (l): RecipeRow => [
-      at(l.out),
-      l.n,
-      l.in.flatMap(([k, n]) => [at(k), n]),
-      at(l.at),
-      l.near ? at(l.near) : -1,
-      l.level ?? 0,
-    ],
-  );
-  const sheets = new Set(
-    [...down].flatMap((k) => {
-      const s = SHEET_OF.get(k);
-      return s === undefined ? [] : [s];
-    }),
-  );
+  const recipes = lines.map((l): RecipeRow => [
+    at(l.out),
+    l.n,
+    l.in.flatMap(([k, n]) => [at(k), n]),
+    at(l.at),
+    l.near ? at(l.near) : -1,
+    l.level ?? 0,
+  ]);
   return {
     items,
     recipes,
     homes,
     sheets: SHEET_NAMES,
     columns: icons.columns,
-    down: [...sheets].sort((a, b) => a - b),
   };
 }
