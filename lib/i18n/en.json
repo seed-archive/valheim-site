@@ -4,6 +4,38 @@
       "chart": "Chart",
       "table": "Table"
     },
+    "crafting": {
+      "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
+      "oneOf": "One of",
+      "kept": "Not used up",
+      "material": "Changes the product",
+      "byproducts": "On the way you also get",
+      "near": "Near {stations}",
+      "level": "Station level {level}",
+      "unlock": "Needs {unlocks}",
+      "skill": "{skill} {level}",
+      "seconds": "{seconds} s",
+      "work": "{work} work",
+      "short": "Short",
+      "full": "Full",
+      "depth": "How deep the recipe goes",
+      "rawTotal": "What you gather",
+      "tree": "Crafting steps",
+      "madeBy": "Made from",
+      "usedIn": "Goes into",
+      "more": "and {count} more",
+      "home": "Its row in the catalogue",
+      "showMade": "Show these recipes",
+      "showUsed": "Show recipes with it",
+      "close": "Close",
+      "have": "Slot {number}",
+      "want": "What you want to make",
+      "station": "Station",
+      "anyStation": "Any station",
+      "clear": "Clear",
+      "count": "{count, plural, one {# recipe} other {# recipes}}",
+      "showMore": "Show {count} more"
+    },
     "title": "Seed Archive",
     "game": "Valheim",
     "home": "Home",
@@ -839,9 +871,7 @@
       },
       "head": {
         "piece": "Piece",
-        "uses": "What it is for",
-        "stationNearby": "Station nearby",
-        "materials": "Materials"
+        "uses": "What it is for"
       },
       "use": {
         "station": "Crafting station",
@@ -1025,12 +1055,10 @@
       "hives": "<b>How many beehives a fermenter needs:</b> a mead base takes {honey} honey, a hive makes one honey every {hive, plural, one {{hive} second} other {{hive} seconds}}, and a fermenter turns a base every {ferment, plural, one {{ferment} second} other {{ferment} seconds}}, so one fermenter that never stands idle takes {honey} × {hive} ÷ {ferment} = {hives, plural, one {# hive} other {# hives}}.",
       "head": {
         "mead": "Mead",
-        "effect": "What it does",
-        "base": "Base, at the mead ketill"
+        "effect": "What it does"
       },
       "lasts": "Lasts {minutes} min",
-      "lastsSeconds": "Lasts {seconds} s",
-      "makes": "{count, plural, other {The fermenter makes #}}"
+      "lastsSeconds": "Lasts {seconds} s"
     },
     "stations": {
       "meta": {
@@ -1154,8 +1182,7 @@
       "head": {
         "item": "Item",
         "stats": "Stats",
-        "station": "Station",
-        "materials": "Materials",
+        "recipe": "Recipe",
         "upgrades": "Each upgrade"
       },
       "upgrade": {
@@ -1230,7 +1257,6 @@
         "quality": "Quality up to {value}",
         "set": "Set of {value}"
       },
-      "stationLevel": "{station}, level {level}",
       "noStation": "By hand",
       "season": "Only {from}–{to}"
     },

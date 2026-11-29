@@ -260,8 +260,7 @@
       "head": {
         "item": "Gegenstand",
         "stats": "Werte",
-        "station": "Station",
-        "materials": "Materialien",
+        "recipe": "Rezept",
         "upgrades": "Jede Aufwertung"
       },
       "upgrade": {
@@ -336,7 +335,6 @@
         "quality": "Qualität bis {value}",
         "set": "Set aus {value}"
       },
-      "stationLevel": "{station}, Stufe {level}",
       "noStation": "Von Hand",
       "season": "Nur {from}–{to}"
     },
@@ -570,12 +568,9 @@
       "hives": "<b>Wie viele Bienenstöcke ein Fermentierer braucht:</b> eine Metmischung verlangt {honey} Honig, ein Bienenstock macht einen Honig alle {hive, plural, one {{hive} Sekunde} other {{hive} Sekunden}}, und ein Fermentierer verarbeitet eine Mischung alle {ferment, plural, one {{ferment} Sekunde} other {{ferment} Sekunden}}, also braucht ein Fermentierer, der nie stillsteht, {honey} × {hive} ÷ {ferment} = {hives, plural, one {# Bienenstock} other {# Bienenstöcke}}.",
       "head": {
         "mead": "Met",
-        "effect": "Was er bewirkt",
-        "base": "Metmischung, am Metkocher"
+        "effect": "Was er bewirkt"
       },
       "lasts": "Hält {minutes} min",
-      "lastsSeconds": "Hält {seconds} s",
-      "makes": "{count, plural, one {Der Fermentierer macht #} other {Der Fermentierer macht #}}"
-    }
+      "lastsSeconds": "Hält {seconds} s"    }
   }
 }

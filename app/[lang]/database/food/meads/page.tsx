@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
+import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -13,10 +14,10 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import {
   BiomeSections,
-  material,
   searchText,
 } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { Product, Recipes } from "@/components/catalog/Crafting";
+import { CraftingBook } from "@/components/catalog/CraftingBook";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import { effectText, type Effect } from "@/lib/valheim/effects";
 import type { GameName } from "@/lib/i18n/game-names";
@@ -64,7 +65,9 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
             <TableCell sx={{ width: { md: "40%" } }}>
               {t("head.effect")}
             </TableCell>
-            <TableCell>{t("head.base")}</TableCell>
+            <TableCell sx={{ minWidth: { xs: 240, md: 0 } }}>
+              {intl.format("pages.crafting.head.recipe")}
+            </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -81,9 +84,7 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
                 )}
               >
                 <TableCell>
-                  <ItemIcon item={m?.key ?? b.key}>
-                    {name(m?.name ?? b.name)}
-                  </ItemIcon>
+                  <Product item={m?.key ?? b.key} />
                 </TableCell>
                 <TableCell>
                   {m?.effect?.text ? (
@@ -111,18 +112,12 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
                   ) : null}
                 </TableCell>
                 <TableCell>
-                  <ItemIcon item={b.key}>
-                    {name(b.name)}
-                    <Typography
-                      component="span"
-                      variant="caption"
-                      color="text.secondary"
-                      sx={{ display: "block" }}
-                    >
-                      {t("makes", { count: m?.count ?? 1 })}
-                    </Typography>
-                  </ItemIcon>
-                  {b.resources.map((r) => material(r, name))}
+                  {/* The base at the mead ketill, then the bottles the
+                      fermenter makes of it. */}
+                  <Stack spacing={1}>
+                    <Recipes item={b.key} />
+                    {m ? <Recipes item={m.key} /> : null}
+                  </Stack>
                 </TableCell>
               </TableRow>
             );
@@ -163,12 +158,16 @@ export default async function MeadsPage() {
             hives: SEED_STATS.hivesFive,
           })}
         </Typography>
-        <TableSearch>
-          <BiomeSections
-            list={list}
-            table={(rows) => meadTable(rows, name, intl)}
-          />
-        </TableSearch>
+        <CraftingBook
+          rows={list.flatMap((b) => [b.key, ...(b.mead ? [b.mead.key] : [])])}
+        >
+          <TableSearch>
+            <BiomeSections
+              list={list}
+              table={(rows) => meadTable(rows, name, intl)}
+            />
+          </TableSearch>
+        </CraftingBook>
       </Container>
       <ArchiveFooter />
     </>

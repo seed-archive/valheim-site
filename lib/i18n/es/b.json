@@ -260,8 +260,7 @@
       "head": {
         "item": "Objeto",
         "stats": "Estadísticas",
-        "station": "Estación",
-        "materials": "Materiales",
+        "recipe": "Receta",
         "upgrades": "Cada mejora"
       },
       "upgrade": {
@@ -336,7 +335,6 @@
         "quality": "Calidad hasta {value}",
         "set": "Conjunto de {value}"
       },
-      "stationLevel": "{station}, nivel {level}",
       "noStation": "A mano",
       "season": "Solo {from}–{to}"
     },
@@ -570,12 +568,10 @@
       "hives": "<b>Cuántas colmenas necesita un fermentador:</b> una base de hidromiel pide {honey} de miel, una colmena hace una miel cada {hive, plural, one {{hive} segundo} other {{hive} segundos}}, y un fermentador transforma una base cada {ferment, plural, one {{ferment} segundo} other {{ferment} segundos}}, así que un fermentador que nunca está parado necesita {honey} × {hive} ÷ {ferment} = {hives, plural, one {# colmena} other {# colmenas}}.",
       "head": {
         "mead": "Hidromiel",
-        "effect": "Qué hace",
-        "base": "Base, en el Caldero de aguamiel"
+        "effect": "Qué hace"
       },
       "lasts": "Dura {minutes} min",
-      "lastsSeconds": "Dura {seconds} s",
-      "makes": "{count, plural, other {El fermentador hace #}}"
+      "lastsSeconds": "Dura {seconds} s"
     }
   }
 }
