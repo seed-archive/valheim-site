@@ -465,7 +465,7 @@ The game's Russian speaks to the player as **вы**, in lower case: Hugin «Я �
 вас в ваших путешествиях» (tutorial_stemple1_text), «Вернитесь к жертвенным камням…» (tutorial_bosstrophy_text),
 the menus «Что ждет вас после смерти» (menu_deathpenalty_tooltip). Only the traders and Munin say «ты», in
 character. The site follows the narrator: **вы**, lower case, in every text and every button («Найдите имена»,
-«Ваша база»). The rule "told to the reader as you" (`.claude/rules/site-text.md`) becomes «вы».
+«Ваша база»). The rule "told to the reader as you" (`.claude/rules/site-voice.md`) becomes «вы».
 
 ## 4. Style
 

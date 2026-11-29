@@ -57,7 +57,7 @@ Until the section has its first real pages, every page is `noindex` (`app/layout
 Taken over from the No Man's Sky section's rules, 2026-11-20, as the owner asked; its own story is in its `docs/seo.md`.
 
 **The story the site tells** (the owner, 2026-11-19, widened 2026-11-20): the usual game as the baseline, each way
-of playing in its own section where it needs one, the speedrun among them (`.claude/rules/site-text.md` → The
+of playing in its own section where it needs one, the speedrun among them (`.claude/rules/site-voice.md` → The
 baseline and the ways of playing). The Guides menu reads as one trip: the Challenges section first,
 from a good start through the speedrun to the other rules, then the Biomes in the run's order; each guide's closing
 sentence leads to the next (`docs/guides.md` → The story). The Database is the reference a guide links to, the Tools
@@ -114,7 +114,7 @@ section). To be checked against search suggestions and Search Console once the s
 | `/bugs` | valheim same seed different dungeon | burial chamber layout |
 
 **The game's name** once a page, in its `<title>`: `<title> in Valheim — Seed Archive`; the bold question, the
-headings, the description and the `fact` do not repeat it (`.claude/rules/site-text.md`). A title answers the
+headings, the description and the `fact` do not repeat it (`.claude/rules/site-voice.md`). A title answers the
 player's question and holds the page's primary query ("What to break for silver, iron and Fenris hair in Valheim").
 
 **The exceptions** (the owner, 2026-11-24):
@@ -296,7 +296,7 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `valheim`,
 
 1. Check each changed page against its row in the core above: the primary query in the title, the lead and the
    description.
-2. Check the text rules of `.claude/rules/site-text.md`: the forbidden words, no sample sizes, no named places on
+2. Check the text rules of `.claude/rules/site-voice.md`: the forbidden words, no sample sizes, no named places on
    guides, no typed numbers, every claim proven in the Valheim generator's notes.
 3. Add a page's row to the core when a page is added, and its links to the link map.
 4. Over every address of `sitemap.xml`, from the served HTML (done for the release of 2026-11-23): status 200, one
@@ -304,7 +304,7 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `valheim`,
    `<main>` lands on an `id` of its page; every page counts two pages or more that link it from `<main>` (an index
    page's sentence counts; the map's panels link from the browser and are counted by hand: Bugs).
 5. A new guide's tables each have their conclusion under them, and a new catalogue page's lead answers its question
-   (`.claude/rules/site-text.md` → Tables and charts).
+   (`.claude/rules/site-voice.md` → Tables and charts).
 
 ## Regrouping (2026-11-17)
 

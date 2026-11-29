@@ -1,8 +1,10 @@
+<!-- Repository rule. Source: .agents/rules/repository.md (rendered for every agent); edit the source, not this copy. -->
+
 # Repository and release
 
-- Work and commit on `dev`; every pull request, Renovate's included, targets `dev`, the default branch on GitHub (`seed-archive/docs/releases.md`). `main` holds
+- Work and commit on `dev`; every pull request, Renovate's included, targets `dev`, the default branch on GitHub (the portal's `docs/releases.md`). `main` holds
   releases: the coordinator merges `dev` into `main` on the owner's word, which deploys production together with the
-  portal. Only generators commit to `main` (`../.claude/rules/architecture.md`, Repositories).
+  portal. Only generators commit to `main` (`architecture.md` beside this file, Repositories).
 - **The Valheim session owns this repository**: pages, texts, data, the map, components (the owner, 2026-11-15).
 - **The coordinating session owns what the games share**: the domain and DNS, the Vercel project and its environment
   variables, the portal's routing of `/valheim/*`, and the zone contract — `basePath` stays `/valheim`
