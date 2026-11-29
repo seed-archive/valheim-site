@@ -7,11 +7,7 @@
         ["strip.eikthyr", false],
         ["strip.hildir", false]
       ],
-      "measures": [
-        ["bees.fifth", true],
-        ["vegetation.start.birches", false],
-        ["vegetation.start.oaks", false]
-      ]
+      "measures": [["bees.fifth", true]]
     },
     {
       "biome": "blackForest",
@@ -37,7 +33,7 @@
         ["strip.bogWitch", false]
       ],
       "measures": [
-        ["around.bonemass.crypt3", true],
+        ["around.bonemass.crypt2", true],
         ["around.bonemass.fireHole1", true],
         ["region.bonemass.iron", false],
         ["region.bonemass.abominationsMet", false]
@@ -58,6 +54,7 @@
       "strip": [["strip.yagluth", false]],
       "measures": [
         ["plains.totem5", true],
+        ["plains.totemHolders", true],
         ["around.yagluth.villageClear", false],
         ["region.yagluth.barley", false],
         ["region.yagluth.flax", false]
@@ -80,10 +77,7 @@
       "biome": "ashlands",
       "boss": "fader",
       "strip": [["strip.fader", false]],
-      "measures": [
-        ["around.fader.fortress4", true],
-        ["around.fader.morgenHole2", true]
-      ]
+      "measures": [["around.fader.fortress4", true]]
     },
     {
       "biome": "deepNorth",
@@ -91,7 +85,8 @@
       "strip": [["strip.kall", false]],
       "measures": [
         ["around.kall.morkhalla3", true],
-        ["around.kall.hole1", true]
+        ["around.kall.hole1", true],
+        ["around.kall.leg1", true]
       ]
     }
   ],
@@ -101,7 +96,7 @@
     "blackForest.coresWalk": { "need": "coresNeed", "name": "coresWalk" },
     "base.copper2": { "need": "caveVeins", "name": "veins" },
     "base.sea": { "need": 1, "name": "sea" },
-    "around.bonemass.crypt3": { "need": "runCrypts", "name": "crypts" },
+    "around.bonemass.crypt2": { "need": "runCrypts", "name": "crypts" },
     "around.bonemass.fireHole1": { "need": 1, "name": "holes" },
     "around.moder.drakeNest3": { "need": "moderEggs", "name": "nests" },
     "around.moder.silver1": { "need": 1, "name": "silver" },
@@ -110,9 +105,9 @@
     "around.theQueen.extractorM": { "need": 1, "name": "extractor" },
     "around.theQueen.root1": { "need": 1, "name": "root" },
     "around.fader.fortress4": { "need": "faderForts", "name": "forts" },
-    "around.fader.morgenHole2": { "need": "morgenHoles", "name": "morgen" },
     "around.kall.morkhalla3": { "need": "kallMorkhallaNeed", "name": "mork" },
-    "around.kall.hole1": { "need": 1, "name": "tunnels" }
+    "around.kall.hole1": { "need": 1, "name": "tunnels" },
+    "around.kall.leg1": { "need": 1, "name": "leg" }
   },
   "gates": ["mistlands.fragmentsMines", "around.yagluth.villageClear"],
   "atMost": {
@@ -121,6 +116,12 @@
       "most": 3,
       "need": "sealbreakerFragments",
       "name": "fragments"
+    },
+    "plains.totemHolders": {
+      "full": 6,
+      "most": 8,
+      "need": "yagluthTotemsNeed",
+      "name": "totemHolders"
     },
     "mistlands.blackCoresMines": {
       "full": 2,
@@ -136,7 +137,6 @@
     "region.bonemass.abominationsMet": "harnessTwo"
   },
   "quarters": [
-    "vegetation.start.oaks",
     "vegetation.base.tin",
     "region.yagluth.barley",
     "region.yagluth.flax",
@@ -145,8 +145,10 @@
   "neutral": [
     "strip.eikthyr",
     "bosses.eikthyr.island",
-    "vegetation.start.birches",
-    "joint.base"
+    "joint.base",
+    "strip.hildir",
+    "mistlands.blackCoresMines",
+    "region.theQueen.blackCores"
   ],
   "yesNo": [
     "strip.eikthyr",

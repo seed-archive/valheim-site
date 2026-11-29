@@ -59,7 +59,7 @@ Metal negro antes que nada:
 
 ## ¿Cómo encuentro los tótems de fuling?
 
-El altar de Yagluth pide {{yagluthTotemsNeed}}, uno en cada uno de sus soportes. Todo puesto fuling guarda uno al pie de su torre, siempre. Una aldea solo lo tiene en sus salas con hoguera, y cada sala lo guarda solo la mitad de las veces, así que una aldea da dos y la siguiente ninguno. Con armadura acolchada y metal negro en la mano, las aldeas grandes están a tu alcance.
+El altar de Yagluth pide {{yagluthTotemsNeed}}, uno en cada uno de sus soportes. Todo puesto fuling guarda uno al pie de su torre, siempre. Una aldea solo lo tiene en sus salas con hoguera, y cada sala lo guarda solo la mitad de las veces, así que una aldea da dos y la siguiente ninguno: {{villageTotems}} por aldea de media. Con armadura acolchada y metal negro en la mano, las aldeas grandes están a tu alcance.
 
 | Desde el altar de Yagluth, lo que caminas hasta tener | Por lo general | Mitad central de las semillas |
 |---|---|---|
