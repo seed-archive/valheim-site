@@ -260,8 +260,7 @@
       "head": {
         "item": "Предмет",
         "stats": "Характеристики",
-        "station": "Станок",
-        "materials": "Материалы",
+        "recipe": "Рецепт",
         "upgrades": "Каждое улучшение"
       },
       "upgrade": {
@@ -336,7 +335,6 @@
         "quality": "Качество до {value}",
         "set": "Комплект из {value}"
       },
-      "stationLevel": "{station}, уровень {level}",
       "noStation": "Вручную",
       "season": "Только {from}–{to}"
     },
@@ -570,12 +568,10 @@
       "hives": "<b>Сколько ульев нужно бродильной бочке:</b> основа медовухи берет {honey} меда, улей дает один мед раз в {hive, plural, one {{hive} секунду} few {{hive} секунды} many {{hive} секунд} other {{hive} секунды}}, а бродильная бочка превращает основу раз в {ferment, plural, one {{ferment} секунду} few {{ferment} секунды} many {{ferment} секунд} other {{ferment} секунды}}, так что одной бочке, которая никогда не простаивает, нужно {honey} × {hive} ÷ {ferment} = {hives, plural, one {# улей} few {# улья} many {# ульев} other {# улья}}.",
       "head": {
         "mead": "Медовуха",
-        "effect": "Что делает",
-        "base": "Основа, в котле для медовух"
+        "effect": "Что делает"
       },
       "lasts": "Действует {minutes} мин",
-      "lastsSeconds": "Действует {seconds} с",
-      "makes": "{count, plural, one {Бродильная бочка делает #} few {Бродильная бочка делает #} many {Бродильная бочка делает #} other {Бродильная бочка делает #}}"
+      "lastsSeconds": "Действует {seconds} с"
     }
   }
 }
