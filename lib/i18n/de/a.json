@@ -39,7 +39,10 @@
     "tools": "Tools",
     "map": "Seed-Karte",
     "account": "Konto",
-    "menu": "Menü",
+    "header": {
+      "menu": "Menü",
+      "submenu": "Menü {name}"
+    },
     "signOut": "Abmelden",
     "unavailable": "Das Archiv konnte nicht gelesen werden.",
     "privacy": "Datenschutz",
@@ -488,7 +491,6 @@
           "title": "Schmiede des Potenzials: wo sie steht und die Chancen in Valheim — Seed Archive"
         }
       },
-      "title": "Guides",
       "middleHalf": "Mittlere Hälfte",
       "spreadLegend": "Die dunkle Marke und die fette Zahl: in der Regel. Der Balken und die Klammern: die mittlere Hälfte der Seeds.",
       "meadows": "<b>Wie erkunde ich das Grasland?</b> <link>Grasland</link>: ein Zuhause an der Küste, die erste Ausrüstung von Wildschwein und Hirsch, die Bienen der alten Häuser und Eikthyrs Geweih.",
@@ -643,7 +645,6 @@
         "title": "Tools für Valheim: Seed-Karte, Seed-Bewertung, Herstellungsbaum, Wind — Seed Archive",
         "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und finde den Namen, der einen Gegenstand an der Schmiede verfeinert."
       },
-      "title": "Tools",
       "map": "<b>Wie sehe ich die Welt eines Seeds?</b> Gib ihn in die <link>Seed-Karte</link> ein.",
       "seedRating": "<b>Taugt mein Seed etwas?</b> Gib ihn in <link>Wie gut ist mein Seed?</link> ein und sieh, wie seine Startinsel, Bossaltäre, Händler und Dungeons im Vergleich zu anderen Welten abschneiden.",
       "craftTree": "<b>Wie viel Holz und Erz braucht mein Run?</b> Schalte im <link>Herstellungsbaum</link> ein, was du bauen wirst.",
@@ -664,7 +665,6 @@
         "title": "Datenbank der Gegenstände, Kreaturen und Bau-Objekte in Valheim — Seed Archive",
         "description": "Jede Kreatur, Waffe, jedes Rüstungsteil, Gericht, jeder Met, jedes Material und Bau-Objekt: was es bewirkt, was es kostet und wo du es findest."
       },
-      "title": "Datenbank",
       "group": {
         "world": {
           "meta": {

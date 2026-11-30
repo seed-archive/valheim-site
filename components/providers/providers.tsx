@@ -1,15 +1,12 @@
 "use client";
 
 import GlobalStyles from "@mui/material/GlobalStyles";
+import { BAR_HEIGHT } from "@seed-archive/ui/menu";
 import { Providers as SharedProviders } from "@seed-archive/ui/providers";
 import { PropsWithChildren } from "react";
 
 import { getBrowserSupabase } from "@/lib/db/supabase.browser";
 import type { NestedMessages } from "@/lib/i18n";
-
-// The shared header's height (Material UI's toolbar: 56 px on a phone, 64 px
-// wider): an anchor scrolls below it.
-const BAR = { xs: 56, sm: 64 };
 
 // A jump to an anchor stops below the sticky header, with a little air (the
 // owner, 2026-11-23: a heading or a row the address names hid under it). One
@@ -20,8 +17,8 @@ const anchors = (
   <GlobalStyles
     styles={(theme) => ({
       html: {
-        scrollPaddingTop: BAR.xs + AIR,
-        [theme.breakpoints.up("sm")]: { scrollPaddingTop: BAR.sm + AIR },
+        scrollPaddingTop: BAR_HEIGHT.xs + AIR,
+        [theme.breakpoints.up("sm")]: { scrollPaddingTop: BAR_HEIGHT.sm + AIR },
       },
     })}
   />

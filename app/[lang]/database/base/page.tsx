@@ -1,5 +1,4 @@
-import { GuidesIndex } from "@/components/guides/GuidesIndex";
-import { CATALOG_GROUPS } from "@/lib/guides";
+import { MenuIndex } from "@/components/archive/MenuIndex";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata() {
@@ -8,13 +7,5 @@ export function generateMetadata() {
 
 // The Your base group's contents page: its pages, each in a sentence.
 export default function BaseGroupPage() {
-  return (
-    <GuidesIndex
-      name="archive.groupBase"
-      title="archive.groupBase"
-      groups={CATALOG_GROUPS.filter((g) => g.href === "/database/base").map(
-        (g) => ({ entries: g.entries }),
-      )}
-    />
-  );
+  return <MenuIndex href="/database/base" />;
 }

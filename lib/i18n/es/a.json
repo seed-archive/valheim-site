@@ -39,7 +39,10 @@
     "tools": "Herramientas",
     "map": "Mapa de semillas",
     "account": "Cuenta",
-    "menu": "Menú",
+    "header": {
+      "menu": "Menú",
+      "submenu": "Menú de {name}"
+    },
     "signOut": "Cerrar sesión",
     "unavailable": "No se pudo leer el archivo.",
     "privacy": "Privacidad",
@@ -115,7 +118,6 @@
         "title": "Herramientas para Valheim: mapa de semillas, evaluación de semillas, árbol de fabricación, viento — Seed Archive",
         "description": "Mira el mundo entero de una semilla, evalúala, cuenta la madera y el mineral que pide lo que construyes, consulta el viento a cualquier hora y encuentra el nombre que mejora un objeto en la forja."
       },
-      "title": "Herramientas",
       "map": "<b>¿Cómo veo el mundo de una semilla?</b> Escríbela en el <link>Mapa de semillas</link>.",
       "seedRating": "<b>¿Mi semilla sirve de algo?</b> Escríbela en <link>¿Es buena mi semilla?</link> y mira cómo quedan su isla inicial, los altares de los jefes, los comerciantes y las mazmorras frente a otros mundos.",
       "craftTree": "<b>¿Cuánta madera y cuánto mineral necesita mi partida?</b> Activa lo que vayas a construir en el <link>Árbol de fabricación</link>.",
@@ -540,7 +542,6 @@
         "title": "Base de datos de objetos, criaturas y piezas de construcción en Valheim — Seed Archive",
         "description": "Cada criatura, arma, pieza de armadura, plato, hidromiel, material y pieza de construcción: qué hace, qué pide y dónde encontrarlo."
       },
-      "title": "Base de datos",
       "group": {
         "world": {
           "meta": {
@@ -651,7 +652,6 @@
           "title": "Forja del Potencial: dónde está y las probabilidades en Valheim — Seed Archive"
         }
       },
-      "title": "Guías",
       "middleHalf": "Mitad central",
       "spreadLegend": "La marca oscura y el número en negrita: por lo general. La barra y los corchetes: la mitad central de las semillas.",
       "meadows": "<b>¿Cómo exploro las Praderas?</b> <link>Praderas</link>: un hogar en la costa, el primer equipo de jabalí y ciervo, las abejas de las casas viejas y las astas de Eikthyr.",
