@@ -1,18 +1,26 @@
+import type { MenuItem } from "@seed-archive/ui/menu";
+
+// Relative, not `@/`: next.config.ts loads this file, and its loader does not
+// resolve the alias.
+import { localePath } from "./i18n/locales";
+import { TOOLS } from "./tools";
+
 // The section's pages by menu item (the shared seo.md, Header and footer: at
 // most Catalog, Guides, Quests and Tools; this section has no Quests, the
 // owner, 2026-11-17). Each feeds its menu, its index page and the sitemap.
-// `id` names the page in the menu, `line` its sentence on the index
-// (`pages.guides.<line>`).
+// `id` names the page in the menu, `line` is the message id of its sentence
+// on the index.
 export type Entry = { href: string; id: string; line: string };
-// A group with an `href` is a section with a contents page of its own (the
-// Guides' sections, as in the No Man's Sky section; the owner, 2026-11-20;
-// the catalogue's groups too, 2026-11-24).
-export type Group = { id?: string; href?: string; entries: Entry[] };
+// A group is a section with a contents page of its own (the Guides'
+// sections, as in the No Man's Sky section; the owner, 2026-11-20; the
+// catalogue's groups too, 2026-11-24).
+export type Group = { id: string; href: string; entries: Entry[] };
 
+// A guide's or a database page's sentence lives under `pages.guides`.
 const entry = (href: string, id: string, line: string): Entry => ({
   href,
   id,
-  line,
+  line: `pages.guides.${line}`,
 });
 
 // A page's address follows the menu, level by level (the owner, 2026-11-24;
@@ -164,11 +172,45 @@ export const GUIDE_GROUPS: Group[] = [
 ];
 export const GUIDES = GUIDE_GROUPS.flatMap((group) => group.entries);
 
-// The menu items whose pages stand in groups, each an index page of its own.
-const MENUS = [
-  { id: "archive.catalog", href: "/database", groups: CATALOG_GROUPS },
-  { id: "archive.guides", href: "/guides", groups: GUIDE_GROUPS },
+// The menu items, in the order every game shows them, each an index page of
+// its own: the database and the guides in groups, the tools straight under
+// their item.
+type Section = { id: string; href: string; groups: Group[]; entries: Entry[] };
+const MENUS: Section[] = [
+  {
+    id: "archive.catalog",
+    href: "/database",
+    groups: CATALOG_GROUPS,
+    entries: [],
+  },
+  { id: "archive.guides", href: "/guides", groups: GUIDE_GROUPS, entries: [] },
+  { id: "archive.tools", href: "/tools", groups: [], entries: TOOLS },
 ];
+
+// The menu as the shared header and index pages take it (`@seed-archive/ui`,
+// Menu): every name in the page's language, every address in it.
+export function siteMenu(
+  label: (id: string) => string,
+  lang: string | undefined,
+): MenuItem[] {
+  const page = (e: Entry): MenuItem => ({
+    label: label(e.id),
+    href: localePath(lang, e.href),
+    line: e.line,
+  });
+  return MENUS.map((menu) => ({
+    label: label(menu.id),
+    href: localePath(lang, menu.href),
+    children: [
+      ...menu.groups.map((group) => ({
+        label: label(group.id),
+        href: localePath(lang, group.href),
+        children: group.entries.map(page),
+      })),
+      ...menu.entries.map(page),
+    ],
+  }));
+}
 
 // A page's breadcrumbs by its menu id, every level of the menu a link (the
 // portal's docs/seo.md): Home › the menu item › its group › the page; a
@@ -187,9 +229,7 @@ export function trailOf(id: string): Step[] {
         return [HOME, top, { id }];
       }
       if (group.entries.some((e) => e.id === id)) {
-        const level: Step[] =
-          group.id && group.href ? [{ id: group.id, href: group.href }] : [];
-        return [HOME, top, ...level, { id }];
+        return [HOME, top, { id: group.id, href: group.href }, { id }];
       }
     }
   }

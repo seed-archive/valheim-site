@@ -19,9 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/bugs",
     "/database",
     "/guides",
-    ...[...CATALOG_GROUPS, ...GUIDE_GROUPS].flatMap((group) =>
-      group.href ? [group.href] : [],
-    ),
+    ...[...CATALOG_GROUPS, ...GUIDE_GROUPS].map((group) => group.href),
     ...[...CATALOG, ...GUIDES].map((page) => page.href),
   ];
   return paths.flatMap((path) => {

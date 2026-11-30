@@ -13,14 +13,14 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Section              | Path                         | What it is                                                 |
 | -------------------- | ---------------------------- | ---------------------------------------------------------- |
 | Home                 | `/`                          | the section's start page (being built)                     |
-| Tools                | `/tools`                     | the tools' index, reached by breadcrumbs only (not in the menu; the owner, 2026-11-16)                |
+| Tools                | `/tools`                     | the tools' index, the menu item's word in the header links it (the shared header, 2026-11-30)        |
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
 | Nidavellir           | `/tools/nidavellir`          | an idol, an item and a step: the character names whose first Forge of Potential try raises it (2026-11-23; was Forge at `/tools/forge`, never released: named after the dwarves' Nidavellir, where Mjölnir was forged, so its title differs from the guide's) |
 | Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world (2026-11-23, was the guide `/guides/basics/wind`) |
 | Forge of Potential   | `/guides/basics/forge-of-potential` | what goes to the forge, what a try takes, why a name decides it, the way with a fresh character (Basics; at `/guides/forge-of-potential` until 2026-11-24) |
-| Guides               | `/guides`                    | the guides' index, reached by breadcrumbs only (not in the menu; the owner, 2026-11-16)               |
+| Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it (the shared header, 2026-11-30)       |
 | Database             | `/database`                  | the database's index (the menu item Catalog, at `/catalog`, until 2026-11-24; «Справочник» in Russian, «Base de datos», «Datenbank»): its groups, each linking its own page, and every page in a sentence |
 | Database groups      | `/database/{world,gear,food,materials,base}` | a contents page a group of the menu: World, Gear, Food and drink, Materials, Your base (2026-11-24) |
 | How to kill each boss | `/guides/basics/bosses`     | each boss's health, weaknesses, attacks, trophy power, the best weapon by then and another way (Basics since 2026-11-25; in the database at `/database/world/bosses` from 2026-11-19) |
@@ -37,8 +37,12 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 `/database/<group>/<kind>`, `/guides/<section>/<slug>`, `/tools/<tool>`. Every level is a page of its own, an index
 of the level below (`/database`, `/database/gear`, `/guides`, `/guides/basics`, `/tools`), and the breadcrumbs name
 every level as a link: Home › Database › Gear › Weapons. The menu is `lib/guides.ts` (`CATALOG_GROUPS`,
-`GUIDE_GROUPS`) and `lib/tools.ts`; the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`),
-so a page names only its menu id. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
+`GUIDE_GROUPS`) and `lib/tools.ts`, each entry with its menu id, its address and its sentence's message id (`line`);
+the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`), so a page names only its menu id.
+`siteMenu` turns it into the shared package's menu (`@seed-archive/ui/menu`) in the page's language: the header
+(`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the package's
+`SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a linked heading and each page
+in its sentence) are built from it. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
 `food`, Materials `materials`, Your base `base`. Every old address answers 308 in one hop to the new one, the
 language kept, or to `/en/…` without one (`MOVED` in `next.config.ts`): `/catalog/<kind>` →
 `/database/<group>/<kind>`, `/catalog` → `/database`, `/guides/farming` → `/guides/basics/farming`,

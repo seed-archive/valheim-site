@@ -39,7 +39,10 @@
     "tools": "Tools",
     "map": "Seed map",
     "account": "Account",
-    "menu": "Menu",
+    "header": {
+      "menu": "Menu",
+      "submenu": "{name} menu"
+    },
     "signOut": "Sign out",
     "unavailable": "The archive could not be read.",
     "privacy": "Privacy",
@@ -158,7 +161,6 @@
         "title": "Tools for Valheim: seed map, seed rating, craft tree, wind — Seed Archive",
         "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and find the name that raises an item at the forge."
       },
-      "title": "Tools",
       "map": "<b>How do I see the world of a seed?</b> Type it into the <link>Seed map</link>.",
       "seedRating": "<b>Is my seed any good?</b> Type it into <link>How good is my seed?</link> and see how its starting island, boss altars, traders and dungeons rank against other worlds.",
       "craftTree": "<b>How much wood and ore does my run need?</b> Switch on what you will build in the <link>Craft tree</link>.",
@@ -734,7 +736,6 @@
         "title": "Database of items, creatures and build pieces in Valheim — Seed Archive",
         "description": "Every creature, weapon, armour piece, dish, mead, material and build piece: what it does, what it takes and where to find it."
       },
-      "title": "Database",
       "group": {
         "world": {
           "meta": {
@@ -1443,7 +1444,6 @@
           "title": "Forge of Potential: where it is and the odds in Valheim — Seed Archive"
         }
       },
-      "title": "Guides",
       "middleHalf": "Middle half",
       "spreadLegend": "The dark mark and the bold number: as a rule. The bar and the brackets: the middle half of seeds.",
       "meadows": "<b>How do I explore the Meadows?</b> <link>Meadows</link>: a home on the shore, the first gear from boar and deer, the bees of the old houses, and Eikthyr's antlers.",
