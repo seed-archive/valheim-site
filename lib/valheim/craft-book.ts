@@ -8,6 +8,7 @@ import { BASE_PATH } from "@/lib/site";
 import bosses from "@/lib/valheim/bosses.json";
 import craftTree from "@/lib/valheim/craft-tree.json";
 import crafting from "@/lib/valheim/crafting.json";
+import creatures from "@/lib/valheim/creatures.json";
 import icons from "@/lib/valheim/icons.json";
 import materials from "@/lib/valheim/materials.json";
 import { recipeHref } from "@/lib/valheim/recipes";
@@ -52,8 +53,10 @@ const TOOL_KEY = new Map(crafting.gear.map((g) => [g.name, g.key]));
 const stationKey = (name: string) => STATION_KEY.get(name) ?? name;
 const toolKey = (name: string) => TOOL_KEY.get(name) ?? name;
 
-// Every key's English name.
+// Every key's English name; a creature's drops name what only a converter makes
+// (the Frost Foundry's Intricate Key), which no other table lists.
 const ENGLISH = new Map<string, string>([
+  ...creatures.flatMap((c) => c.drops.map((d) => [d.key, d.name] as const)),
   ...Object.entries(craftTree.items).map(([k, v]) => [k, v.name] as const),
   ...materials.map((m) => [m.key, m.name] as const),
   ...bosses.flatMap((b) =>
