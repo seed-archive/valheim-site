@@ -13,11 +13,11 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { PageTrail } from "@/components/PageTrail";
 import {
   BiomeSections,
-  material,
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { Product, Recipes } from "@/components/catalog/Crafting";
+import { CraftingBook } from "@/components/catalog/CraftingBook";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
@@ -504,11 +504,6 @@ function extremes(rows: Gear[], w: Words) {
   return out;
 }
 
-const station = (g: Gear, name: GameName, { t }: Words) =>
-  g.station
-    ? t("stationLevel", { station: name(g.station), level: g.level })
-    : t("noStation");
-
 function gearTable(list: Gear[], name: GameName, w: Words) {
   const { t } = w;
   // Within a biome, by kind (swords together, then axes…), then by the
@@ -525,8 +520,8 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
   // stretched the rows tall).
   const casts = rows.some((g) => (g as { casts?: unknown }).casts);
   const width = casts
-    ? { item: "16%", stats: "34%", station: "10%", materials: "18%" }
-    : { item: "20%", stats: "17%", station: "12%", materials: "21%" };
+    ? { item: "16%", stats: "34%", recipe: "28%" }
+    : { item: "20%", stats: "17%", recipe: "33%" };
   const colour = (g: Gear, stat?: string, value?: number) => {
     if (stat === "movement" && value !== undefined) {
       const usual = USUAL_SPEED.get(g.group) ?? 0;
@@ -563,11 +558,10 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
             >
               {t("head.stats")}
             </TableCell>
-            <TableCell sx={{ width: { md: width.station } }}>
-              {t("head.station")}
-            </TableCell>
-            <TableCell sx={{ width: { md: width.materials } }}>
-              {t("head.materials")}
+            <TableCell
+              sx={{ width: { md: width.recipe }, minWidth: { xs: 240, md: 0 } }}
+            >
+              {t("head.recipe")}
             </TableCell>
             {/* On a phone the table scrolls sideways; the upgrades keep a
                 readable width rather than a column of single words. */}
@@ -589,19 +583,16 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
               )}
             >
               <TableCell>
-                <ItemIcon item={g.key}>
-                  {name(g.name)}
-                  {g.amount > 1 ? ` × ${g.amount}` : ""}
-                  <Typography
-                    component="span"
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block" }}
-                  >
-                    {kindOf(g, w)}
-                    {g.season ? `. ${seasonNote(g.season, w.intl)}` : ""}
-                  </Typography>
-                </ItemIcon>
+                <Product item={g.key} count={g.amount} />
+                <Typography
+                  component="span"
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ display: "block" }}
+                >
+                  {kindOf(g, w)}
+                  {g.season ? `. ${seasonNote(g.season, w.intl)}` : ""}
+                </Typography>
               </TableCell>
               <TableCell>
                 {lines(g, w).map((l, i) => (
@@ -617,8 +608,9 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
                 {castLines(g, name, w)}
                 {effectLines(g, name, w)}
               </TableCell>
-              <TableCell>{station(g, name, w)}</TableCell>
-              <TableCell>{g.resources.map((r) => material(r, name))}</TableCell>
+              <TableCell>
+                <Recipes item={g.key} />
+              </TableCell>
               <TableCell>{upgrades(g, name, w)}</TableCell>
             </TableRow>
           ))}
@@ -659,12 +651,14 @@ export async function GearPage(props: {
         </Typography>
         {props.before}
         <Typography sx={{ mb: 2 }}>{w.t("colours")}</Typography>
-        <TableSearch>
-          <BiomeSections
-            list={list}
-            table={(rows) => gearTable(rows, name, w)}
-          />
-        </TableSearch>
+        <CraftingBook rows={list.map((g) => g.key)}>
+          <TableSearch>
+            <BiomeSections
+              list={list}
+              table={(rows) => gearTable(rows, name, w)}
+            />
+          </TableSearch>
+        </CraftingBook>
       </Container>
       <ArchiveFooter />
     </>

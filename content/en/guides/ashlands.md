@@ -26,7 +26,7 @@ Then the stone portal, the one portal that carries ore and metal:
 | Grausten | {{stonePortalGrausten}} | {{stonePortalPairGrausten}} |
 | Molten cores | {{stonePortalCores}} | {{stonePortalPairCores}} |
 
-Of the three, only the molten cores take finding: a Charred Fortress always holds {{fortCoreStands}} stands of them, and the Morgen's holes hold them too. Build one portal here, one at home and one at every other base: from then on metal travels by portal.
+Of the three, only the molten cores take finding: a Charred Fortress always holds {{fortCoreStands}} stands of them, so each fortress you take for the bells pays for one more portal, and the Morgen's holes hold them too. Build one portal here, one at home and one at every other base: from then on metal travels by portal.
 
 ## How do I find a Charred Fortress?
 
@@ -40,11 +40,11 @@ By walking out from Fader's altar. A fortress sends a green beam up through the 
 
 Even the first is past the beam's reach as a rule, at {{faderFortM}} m, so you walk toward them rather than wait to see one. The [seed map](/tools/map) shows the fortresses of your own seed.
 
-There are three ways in. The battering ram breaks the outer wall and then the tower, and the catapult throws whoever stands in it over the wall; each costs {{ramFlametal}} flametal. The third costs none: shoot the ballistae off the corners and climb in. Inside, break the Charred's spawners before you fight what they made, then the warlocks. The fortress's altar holds the bell fragments, its stands the molten cores, and Fader's Vegvísir stands there too. A fortress taken with its gate left whole is stone walls already built, if you want a second base.
+There are three ways in. The battering ram breaks the outer wall and then the tower, and the catapult throws whoever stands in it over the wall; each costs {{ramFlametal}} flametal. The third costs none: shoot the ballistae off the corners and climb in. Inside, break the Charred's spawners before you fight what they made, then the warlocks. The fortress's altar holds the bell fragments, its stands the molten cores, and {{vegvisirFort}}% of the fortresses hold Fader's Vegvísir too. A fortress taken with its gate left whole is stone walls already built, if you want a second base.
 
 ## How many fortresses give enough bell fragments?
 
-Fader's altar takes {{bells}} bells, a bell is forged from {{bellFragments}} fragments at the Black Forge, and a fortress's altar breaks into {{altarFragmentsMin}} to {{altarFragmentsMax}}:
+Fader's altar takes {{bells}} bells, a bell is forged from {{bellFragments}} fragments at the Black Forge, and a fortress's altar breaks into {{altarFragmentsMin}} to {{altarFragmentsMax}}, and how many is rolled only as it breaks, so no seed tells you in advance:
 
 | Fortresses cleared | Enough for the bells |
 |---|---|

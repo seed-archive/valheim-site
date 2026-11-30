@@ -59,7 +59,7 @@ Schwarzmetall vor allem anderen:
 
 ## Wie finde ich die Fuling-Totems?
 
-Yagluths Altar verlangt {{yagluthTotemsNeed}} davon, eins auf jedem seiner Halter. Jeder Fuling-Außenposten hat eins am Fuß seines Turms, immer. Ein Dorf hat eins nur in seinen Räumen mit Signalfeuer, und jeder Raum hat es nur in der Hälfte der Fälle, also gibt ein Dorf zwei und das nächste keins. In gepolsterter Rüstung, mit Schwarzmetall in der Hand, bist du den großen Dörfern gewachsen.
+Yagluths Altar verlangt {{yagluthTotemsNeed}} davon, eins auf jedem seiner Halter. Jeder Fuling-Außenposten hat eins am Fuß seines Turms, immer. Ein Dorf hat eins nur in seinen Räumen mit Signalfeuer, und jeder Raum hat es nur in der Hälfte der Fälle, also gibt ein Dorf zwei und das nächste keins: im Schnitt {{villageTotems}} je Dorf. In gepolsterter Rüstung, mit Schwarzmetall in der Hand, bist du den großen Dörfern gewachsen.
 
 | Von Yagluths Altar, der Weg, bis du in der Hand hast | In der Regel | Mittlere Hälfte der Seeds |
 |---|---|---|

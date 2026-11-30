@@ -73,11 +73,10 @@ Einen Boss musst du nicht suchen: Sein Vegvisir markiert den Altar. Was ihn besc
 | Die Königin: {{sealbreakerFragments, plural, one {# Siegelbrecherfragment} other {# Siegelbrecherfragmente}}} in den Minen | {{keyFragmentsM}} | {{keyFragmentsMLow}}–{{keyFragmentsMHigh}} |
 | Die Königin: Überreste eines Riesen | {{keyGiantM}} | {{keyGiantMLow}}–{{keyGiantMHigh}} |
 | Fader: {{faderForts, plural, one {# Verkohlte Festung} other {# Verkohlte Festungen}}} | {{keyFortsM}} | {{keyFortsMLow}}–{{keyFortsMHigh}} |
-| Fader: {{morgenHoles, plural, one {# Fauliges Loch} other {# Faulige Löcher}}} | {{keyMorgenM}} | {{keyMorgenMLow}}–{{keyMorgenMHigh}} |
 | Kall: {{kallMorkhallaNeed, plural, one {# Mörkhalla} other {# Mörkhalla}}} | {{keyMorkM}} | {{keyMorkMLow}}–{{keyMorkMHigh}} |
 | Kall: die Gewundenen Tunnel | {{keyTunnelsM}} | {{keyTunnelsMLow}}–{{keyTunnelsMHigh}} |
 
-Zwei Gruppen. Moders Nester, die Krypten von Knochenwanst, der Riese der Königin und Faders Faulige Löcher liegen in der Regel nah am Altar: Hast du sie nicht gefunden, sieh noch einmal nach, bevor du dem Seed die Schuld gibst. Yagluths Totems, die Fragmente der Königin und Faders Festungen liegen weit weg, und das ferne Ende ihrer mittleren Hälfte reicht noch weiter: Diese drei entscheiden über einen Seed. Die Kerne sind ein Glücksspiel: Die Räume der Kammern drehen sich mit dem Dungeon, und nur {{keyCoresSure}} % der Seeds geben die {{coresNeed}} nahe der Basis, wie auch immer sie sich drehen.
+Zwei Gruppen. Moders Nester, die Krypten von Knochenwanst und der Riese der Königin liegen in der Regel nah am Altar: Hast du sie nicht gefunden, sieh noch einmal nach, bevor du dem Seed die Schuld gibst. Yagluths Totems, die Fragmente der Königin und Faders Festungen liegen weit weg, und das ferne Ende ihrer mittleren Hälfte reicht noch weiter: Diese drei entscheiden über einen Seed. Die Kerne sind ein Glücksspiel: Die Räume der Kammern drehen sich mit dem Dungeon, und nur {{keyCoresSure}} % der Seeds geben die {{coresNeed}} nahe der Basis, wie auch immer sie sich drehen.
 
 ## Wie verläuft die Speedrun-Route, Boss für Boss?
 
@@ -111,7 +110,7 @@ Chart: share
 
 Bei {{campReachClose}} m ist die Höhle auf {{baseNoCampClose}} % der Seeds frei, bei {{campReachFar}} m nur noch auf {{baseNoCampFar}} %: Rechne mit einem Lager in der Nachbarschaft, und stell die Halle auf die Seite der Höhle, die ihm abgewandt ist.
 
-**Der Troll als Bergmann und Holzfäller.** Lock den Troll auf die Kupferadern und lass seine Schläge sie aufbrechen; das Zinn am Wasserrand gräbst du höchstwahrscheinlich selbst: In der Regel liegen {{baseTin}} Vorkommen innerhalb von {{baseTinReach}} m um die Höhle ({{baseTinLow}}–{{baseTinHigh}}). Plane nicht, diesen Troll zu den Birken zu führen: Die größte Gruppe innerhalb von {{baseBirchReach}} m um die Höhle zählt in der Regel nur {{birchGroup, plural, one {# Birke} other {# Birken}}} ({{birchGroupLow}}–{{birchGroupHigh}} auf der mittleren Hälfte der Seeds). Edelholz will einen anderen Troll, einen, den du bei den Birken selbst triffst, und der Start hat die Haine: in der Regel {{startBirches, plural, one {# Birke} other {# Birken}}} innerhalb von {{startWoodM}} m um die Steine.
+**Der Troll als Bergmann und Holzfäller.** Lock den Troll auf die Kupferadern und lass seine Schläge sie aufbrechen; das Zinn am Wasserrand gräbst du höchstwahrscheinlich selbst: In der Regel liegen {{baseTin}} Vorkommen innerhalb von {{baseTinReach}} m um die Höhle ({{baseTinLow}}–{{baseTinHigh}}). Plane nicht, diesen Troll zu den Birken zu führen: Die größte Gruppe innerhalb von {{baseBirchReach}} m um die Höhle zählt in der Regel nur {{birchGroup, plural, one {# Birke} other {# Birken}}} ({{birchGroupLow}}–{{birchGroupHigh}} auf der mittleren Hälfte der Seeds). Edelholz will einen anderen Troll, einen, den du bei den Birken selbst triffst, und am Start fehlen sie nie: Bei den Steinen wachsen Birken auf jedem Seed.
 
 | Kupferadern um die Basishöhle, innerhalb von | In der Regel | Mittlere Hälfte der Seeds |
 |---|---|---|
@@ -141,7 +140,7 @@ Den Uralten auszulassen hat seinen Preis: Sein Schlüssel öffnet die Versunkene
 
 ### Sumpfland
 
-Du willst den Streitkolben, die Spitzhacke und den Boss in einem Zug, dann raus. Hör auf zu graben, sobald die Truhen und Haufen das Eisen für den Streitkolben und das für die Spitzhacke hergeben, und rechne mit einem zweiten Besuch für die Stationen: Eine Krypta mehr dann ist schneller als ein langes Graben jetzt. Ein Run bis Kall verbraucht insgesamt {{runIron}} Eisen, Streitkolben und Spitzhacke eingeschlossen; das Mindeste, was ein Run bis Kall braucht, nur seine Sperren, sind {{leastIronDeepNorth}}.
+Du willst das Eisen, die Knochen und den Boss in einem Zug, dann raus, und das Eisen bestimmt, wie groß dieser Zug wird. Ein Run bis Kall verbraucht insgesamt {{runIron}} Eisen, Streitkolben und Spitzhacke eingeschlossen; das Mindeste, was ein Run bis Kall braucht, nur seine Sperren, sind {{leastIronDeepNorth}}. Die Schlammigen Schrotthaufen einer Krypta geben fast immer {{witheredBones, plural, one {# Verwitterten Knochen} other {# Verwitterte Knochen}}} und fast nie so viel Eisen; {{runCrypts, plural, one {# Krypta gibt} other {# Krypten geben}}} immer beides. Leere {{runCrypts, plural, one {# Krypta} other {# Krypten}}}, und der Run kehrt nie ins Sumpfland zurück.
 
 Schmilz dort, wo das Erz liegt. Ein Schmelzofen und eine Schmiede an der Krypta, gespeist mit Kohle und Kernen aus einem Feuerloch der Surtlinge, machen aus dem Schrott an Ort und Stelle den Streitkolben, und am besten, wenn die Krypta am Feuerloch auch die an seinem Altar ist, sodass Eisen und Boss ein Zug sind.
 
@@ -187,7 +186,7 @@ Finde den Riesen, bevor du ihn brauchst: Seine Überreste liegen in der Regel {{
 
 Du kommst für Fader und die Glut des Nordens und für nichts sonst: kein Stützpunkt, kein Portal, kein zweiter Besuch. Wo sein Altar nah am Wasser liegt, landet der Drakkar einen kurzen Fußweg vom Kampf entfernt, und der Run verliert keine Zeit damit, brennenden Boden zu überqueren: Der Altar steht auf {{faderShoreNear}} % der Seeds innerhalb von {{faderShoreNearM}} m um die Küste und auf {{faderShoreFar}} % innerhalb von {{faderShoreFarM}} m.
 
-Die {{faderForts, plural, one {# Festung} other {# Festungen}}} der Glocken stehen in der Regel innerhalb von {{keyFortsM}} m um seinen Altar, und auf einem Viertel der Seeds jenseits von {{keyFortsMHigh}} m; dort kostet die letzte Glocke einen langen Marsch über brennenden Boden.
+Die {{faderForts, plural, one {# Festung} other {# Festungen}}} der Glocken stehen in der Regel innerhalb von {{keyFortsM}} m um seinen Altar, und auf einem Viertel der Seeds jenseits von {{keyFortsMHigh}} m; dort kostet die letzte Glocke einen langen Marsch über brennenden Boden. Plane trotzdem alle {{faderForts, plural, one {# Festung} other {# Festungen}}} ein: Wie viele Fragmente ein Altar gibt, wird erst ausgelost, wenn er zerbricht, also verspricht kein Seed, dass weniger reichen.
 
 Eine Festung kostet dich weder Rammbock noch Katapult: eine Leiter über die Mauer auf den Turm, durch das Loch in seinem Dach hinunter zu den Glockenfragmenten, dann den Turm von vier Seiten untergraben, bis auf einer davon eine Truhe herausfällt, während die hineinfallenden Kreaturen getötet werden. Bau den Ewigen Scheiterhaufen in dem Moment, in dem Fader fällt, damit seine Glut für die Ladungen des Nordens bereitliegt, und trag nur den Flammenkern heim, den die Schwarzschmiede verlangt.
 
@@ -197,7 +196,7 @@ Die Aschenlande lassen sich auf dem Weg in den Hohen Norden nicht auslassen: Nur
 
 Die Aschenlande beenden deinen Run weit im Süden, also reise per Portal zu deiner Kupferbasis nahe der Kartenmitte und segle von dort nach Norden; wie weit neben der Linie Kalls Tor steht, ist der letzte Umweg des Runs.
 
-Die Reihenfolge: zuerst die Gewundenen Tunnel, für die Gussform des Schlüssels, dann die Mörkhalla in Kalls Nähe. Dann spar dir die Wege: Zerbrich alle {{kallMorkhallaNeed, plural, one {# Bösartige Eis} other {# Bösartigen Eis}}} in einem Durchgang durch die Mörkhalla, reise per Portal nach Süden, zerbrich die Kerne der Invasionen für ihr Blut, und segle noch einmal nach Norden.
+Die Reihenfolge: zuerst die Gewundenen Tunnel, für die Gussform des Schlüssels, dann die Mörkhalla in Kalls Nähe. Ein Tunnel gibt in der Regel alle {{dnKeys}} Gussformen; reicht deiner nicht, lass einen Kleiderschrankschacht stehen und töte die Elaking, die er ruft, bis die letzte Gussform fällt. Für das Blutgold zerbrich ein Bein eines Versteinerten Gammeltrolls, nie einen Arm: Ein Bein bezahlt fast immer jeden Schlüssel. Dann spar dir die Wege: Zerbrich alle {{kallMorkhallaNeed, plural, one {# Bösartige Eis} other {# Bösartigen Eis}}} in einem Durchgang durch die Mörkhalla, reise per Portal nach Süden, zerbrich die Kerne der Invasionen für ihr Blut, und segle noch einmal nach Norden.
 
 Kall ist der letzte Boss, also wird der Norden nie ausgelassen.
 
@@ -205,7 +204,7 @@ Wie jeder Kampf verläuft, Schlag für Schlag, steht in [Wie du jeden Boss besie
 
 ## Welche Händler sind den Halt wert?
 
-Ein Händler ist einen Halt nur wert, wenn er auf deinem Weg steht. Haldor verkauft Megingiard, den Gürtel, mit dem du mehr trägst und so weniger Wege mit Metall machst; die Sumpfhexe verkauft die Getrockneten Eichhörnchensehnen für das Ratatosk-Tonikum. Was jeder verkauft und für wie viel, steht in [Was du bei den Händlern kaufst](/catalog/traders).
+Ein Händler ist einen Halt nur wert, wenn er auf deinem Weg steht. Haldor verkauft Megingiard, den Gürtel, mit dem du mehr trägst und so weniger Wege mit Metall machst; die Sumpfhexe verkauft die Getrockneten Eichhörnchensehnen für das Ratatosk-Tonikum. Hildir verkauft nichts, was ein Run kauft: Ihre Kleider, Hüte und Feuerwerke warten auf ein langsameres Spiel. Was jeder verkauft und für wie viel, steht in [Was du bei den Händlern kaufst](/catalog/traders).
 
 | Auf dem Weg, im Streifen | Wie oft |
 |---|---|
@@ -226,7 +225,7 @@ Der Anteil zählt jeden Ort, an dem ein Händler stehen kann; die Entfernung gil
 
 Chart: spread
 
-Haldors Gürtel dient jeder Ladung nach ihm, und sein nächster Ort liegt der Linie am nächsten, in der Regel {{haldorAxisM}} m gegen {{hildirAxisM}} m bei Hildir und {{bogWitchAxisM}} m bei der Sumpfhexe. Einer seiner Orte steht auf {{stripHaldor}} % der Seeds im Streifen selbst: Nimm ihn dort mit, und die anderen beiden nur, wenn sie auf deinem Weg stehen.
+Haldors Gürtel dient jeder Ladung nach ihm, und sein nächster Ort liegt der Linie am nächsten, in der Regel {{haldorAxisM}} m gegen {{hildirAxisM}} m bei Hildir und {{bogWitchAxisM}} m bei der Sumpfhexe. Einer seiner Orte steht auf {{stripHaldor}} % der Seeds im Streifen selbst: Nimm ihn dort mit, die Sumpfhexe nur, wenn sie auf deinem Weg steht, und Hildir nie.
 
 ## Wie viel Metall verbraucht ein Run?
 

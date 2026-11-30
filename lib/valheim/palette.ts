@@ -253,8 +253,14 @@ export const KINDS: Record<string, Kind[]> = {
     { mark: 5, key: "oak" },
   ],
   // Drawn from the game's models, room by room for a camp (the owner,
-  // 2026-11-19).
-  buildings: [{ building: "fulingVillages" }, { building: "draugrVillages" }],
+  // 2026-11-19); the Deep North villages and the Charred Fortresses since
+  // 2026-11-29 (the owner), a fortress as one picture.
+  buildings: [
+    { building: "fulingVillages" },
+    { building: "draugrVillages" },
+    { building: "northVillages" },
+    { building: "charredFortresses" },
+  ],
 };
 
 // The building kind each camp's rooms are switched with, by the camp's place key.
@@ -262,6 +268,13 @@ export const CAMP_BUILDING: Record<string, string> = {
   fulingVillage: "fulingVillages",
   draugrVillage: "draugrVillages",
   abandonedFarm: "draugrVillages",
+  northVillage: "northVillages",
+};
+
+// The building kind each place drawn whole on the buildings layer is switched
+// with, by the place's key; its pin stays on its own layer.
+export const PLACE_BUILDING: Record<string, string> = {
+  fortress: "charredFortresses",
 };
 
 // The colour of a building kind's checkbox: the brown of old timber (our own

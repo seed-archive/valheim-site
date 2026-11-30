@@ -37,7 +37,7 @@ Una decisión llega pronto. Los jotun, tanto los krigen como las hexen, recorren
 
 De los troles petrificados, brazos y piernas de piedra medio enterrados en la nieve, y son lo difícil del norte: ningún pico los rompe, y nada de lo que vive aquí tampoco. Solo la Carga de brasas lo hace: {{emberChargePelts, plural, one {# Piel de foca} other {# Pieles de foca}}} y {{emberChargeEmbers, plural, one {# brasa} other {# brasas}}} de la Pira hacen {{emberCharges}} en un Banco de trabajo. Las focas descansan en la costa y nunca se defienden, así que las pieles son la mitad fácil; las brasas son la mitad que tenías que traer.
 
-Parte de los escombros es Tejido petrificado, y el Gran horno lo funde en Oro sanguino. Una pierna tiene unos {{tissueLeg}} de tejido y un brazo {{tissueArm}}, así que una pierna son todas las llaves que necesitas. El trol petrificado más cercano está, por lo general, a {{kallFracM}} m de la puerta de Kall.
+Parte de los escombros es Tejido petrificado, y el Gran horno lo funde en Oro sanguino. Una pierna tiene unos {{tissueLeg}} de tejido y un brazo solo {{tissueArm}}, y cada pieza de tejido es una barra, así que rompe una pierna: una da {{dnBloodgold, plural, one {la # barra} other {las # barras}}} de {{dnKeys, plural, one {la # llave} other {las # llaves}}} el {{legKeysShare}} % de las veces, y un brazo solo completa lo que falte. La pierna más cercana está, por lo general, a {{kallLegM}} m de la puerta de Kall ({{kallLegMLow}}–{{kallLegMHigh}} m en la mitad central de las semillas).
 
 Ni el tejido ni el Oro sanguino pasan por un portal de madera. Así que el Gran horno y la Forja negra se construyen aquí, junto a tu campamento, y el portal de piedra, colocado sobre suelo despejado de nieve, es lo que une este taller con tu hogar.
 
@@ -45,7 +45,7 @@ Ni el tejido ni el Oro sanguino pasan por un portal de madera. Así que el Gran 
 
 Bajo una sala de madera vacía. Las aldeas del Norte profundo están cerca de los Túneles o cerca unas de otras, así que una aldea a la vista significa que una entrada está cerca; el Norte profundo alrededor de Kall tiene, por lo general, {{kallTunnelsIn}} Túneles serpenteantes, {{kallTunnelsNear}} de ellos a menos de {{bossNearM}} m de su puerta.
 
-El molde de la Llave intrincada está abajo. El sin ojos lo suelta el {{eyelessMouldChance}} % de las veces que muere; despierta solo cuando te acercas, así que tú eliges el momento. Su primera muerte inicia los asaltos de los sin ojos a tu campamento. Los escombros de los Túneles y los huecos de armario también guardan moldes, y chatarra, y un hueco sigue llamando elakings hasta que se rompe: rompe cada uno por el que pases.
+El molde de la Llave intrincada está abajo. El sin ojos lo suelta el {{eyelessMouldChance}} % de las veces que muere; despierta solo cuando te acercas, así que tú eliges el momento. Su primera muerte inicia los asaltos de los sin ojos a tu campamento. Los escombros de los Túneles y los huecos de armario también guardan moldes, y chatarra. Tomando cada fuente una vez, unos Túneles dan por lo general {{tunnelMoulds}} moldes, y los {{dnKeys}} que piden las llaves en el {{tunnelThreeMoulds}} % de los Túneles, así que no necesitas otros. Un hueco sigue llamando elakings hasta que se rompe, y cada elaking suelta un molde el {{elakingMouldChance}} % de las veces: rompe cada hueco por el que pases, salvo que te falten moldes. Entonces deja uno en pie y mata lo que llame; unos {{shaftMouldKills}} elakings dan los {{dnKeys}}.
 
 ## ¿Cuánto necesito para las Llaves intrincadas?
 
@@ -79,7 +79,7 @@ Las {{kallMorkhallaNeed}} están a menos de {{bossNearM}} m de su puerta en el {
 
 ## ¿Tengo que volver al sur por la sangre?
 
-Sí. Ninguna Mörkhalla guarda la sangre que pide la puerta de Kall. Romper el Hielo malicioso de una Mörkhalla desata una Invasión jotun en una de las tierras del medio, las Praderas, el Bosque negro, el Pantano, la Montaña o las Llanuras, y el núcleo de la invasión se rompe en una Sangre maliciosa. Dónde cae se sortea en el momento en que se rompe el hielo, así que ninguna semilla puede decírtelo de antemano; los límites del propio juego son estos:
+Sí. Ninguna Mörkhalla guarda la sangre que pide la puerta de Kall. Romper el Hielo malicioso de una Mörkhalla desata una Invasión jotun en una de las tierras del medio, las Praderas, el Bosque negro, el Pantano, la Montaña o las Llanuras, y el núcleo de la invasión se rompe en una Sangre maliciosa. Dónde cae se sortea en el momento en que se rompe el hielo, así que ninguna semilla puede decírtelo de antemano. Siempre cae en suelo seco y bastante llano, por encima de la orilla, y los límites del propio juego son estos:
 
 | Una Invasión jotun | m |
 |---|---|

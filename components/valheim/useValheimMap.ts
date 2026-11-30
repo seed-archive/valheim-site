@@ -18,7 +18,12 @@ import {
   type Place,
 } from "@/lib/valheim/generator";
 import { placeIcon } from "@/lib/valheim/icons";
-import { CAMP_BUILDING, mapPalette, overlays } from "@/lib/valheim/palette";
+import {
+  CAMP_BUILDING,
+  mapPalette,
+  overlays,
+  PLACE_BUILDING,
+} from "@/lib/valheim/palette";
 import { BIOME_KEYS, type PlaceGroup } from "@/lib/valheim/places";
 
 // The Forge of Potential's place key (the Valheim generator's kinds,
@@ -41,7 +46,8 @@ const KICKER_COLOUR: Record<PlaceGroup, string | undefined> = {
 const LOOT_GROUPS = ["dungeons", "resources"];
 
 // The camps the Valheim generator lays out room by room: the Fuling villages,
-// the Draugr villages and the farms (whose rooms may hold beehives).
+// the Draugr villages and the farms (whose rooms may hold beehives), the Deep
+// North villages.
 const CAMP_KEYS = Object.keys(CAMP_BUILDING);
 
 // A picture's size in metres and where the place's origin sits in it, from its
@@ -233,14 +239,18 @@ export function useValheimMap(
   // The altars, the traders' camps, the start and the Forge of Potential as the
   // game builds them, rendered from above by the Valheim generator, laid under
   // their pins at true size; unturned, since a seed does not fix a place's turn.
-  // The Fuling and Draugr villages and the farms, whose rooms the seed does lay
-  // out, are drawn room by room on the buildings layer.
+  // The Fuling, Draugr and Deep North villages and the farms, whose rooms the
+  // seed does lay out, are drawn room by room on the buildings layer; the
+  // Charred Fortresses whole, on that layer too.
   const ground = useMemo<Ground[]>(() => {
     if (!current) {
       return [];
     }
     const places = current.places
-      .filter((p) => PLACES_EXTENTS[p.key] && !hidden.has(p.key))
+      .filter(
+        (p) =>
+          PLACES_EXTENTS[p.key] && !hidden.has(PLACE_BUILDING[p.key] ?? p.key),
+      )
       .map((p) => {
         const e = PLACES_EXTENTS[p.key];
         return {
@@ -248,8 +258,13 @@ export function useValheimMap(
           x: p.x,
           y: p.y,
           ...span(e),
-          // The start and the Forge are always drawn; the rest follow their layer.
-          layer: p.group === "start" ? undefined : p.group,
+          // The start and the Forge are always drawn; a fortress is on the
+          // buildings layer; the rest follow their layer.
+          layer: PLACE_BUILDING[p.key]
+            ? "buildings"
+            : p.group === "start"
+              ? undefined
+              : p.group,
         };
       });
     // Each camp room by room, turned as the camp lays it out.

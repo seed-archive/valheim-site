@@ -73,11 +73,10 @@ Un jefe no te cuesta ninguna búsqueda: su vegvísir marca el altar. Lo que lo i
 | La Reina: {{sealbreakerFragments, plural, one {# fragmento del rompedor de sellos} other {# fragmentos del rompedor de sellos}}} en las minas | {{keyFragmentsM}} | {{keyFragmentsMLow}}–{{keyFragmentsMHigh}} |
 | La Reina: unos restos de gigante | {{keyGiantM}} | {{keyGiantMLow}}–{{keyGiantMHigh}} |
 | Fader: {{faderForts, plural, one {# fortaleza carbonizada} other {# fortalezas carbonizadas}}} | {{keyFortsM}} | {{keyFortsMLow}}–{{keyFortsMHigh}} |
-| Fader: {{morgenHoles, plural, one {# agujero pútrido} other {# agujeros pútridos}}} | {{keyMorgenM}} | {{keyMorgenMLow}}–{{keyMorgenMHigh}} |
 | Kall: {{kallMorkhallaNeed}} Mörkhalla | {{keyMorkM}} | {{keyMorkMLow}}–{{keyMorkMHigh}} |
 | Kall: los Túneles serpenteantes | {{keyTunnelsM}} | {{keyTunnelsMLow}}–{{keyTunnelsMHigh}} |
 
-Dos grupos. Los nidos de Moder, las criptas de Tuétano, el gigante de la Reina y los agujeros pútridos de Fader quedan cerca del altar por lo general: si no los has encontrado, busca otra vez antes de culpar a la semilla. Los tótems de Yagluth, los fragmentos de la Reina y las fortalezas de Fader quedan lejos, y el extremo lejano de su mitad central se aleja todavía más: esos tres deciden una semilla. Los corazones son una apuesta: las salas de las cámaras giran con la mazmorra, y solo el {{keyCoresSure}} % de las semillas da los {{coresNeed}} cerca de la base giren como giren.
+Dos grupos. Los nidos de Moder, las criptas de Tuétano y el gigante de la Reina quedan cerca del altar por lo general: si no los has encontrado, busca otra vez antes de culpar a la semilla. Los tótems de Yagluth, los fragmentos de la Reina y las fortalezas de Fader quedan lejos, y el extremo lejano de su mitad central se aleja todavía más: esos tres deciden una semilla. Los corazones son una apuesta: las salas de las cámaras giran con la mazmorra, y solo el {{keyCoresSure}} % de las semillas da los {{coresNeed}} cerca de la base giren como giren.
 
 ## ¿Cuál es la ruta del speedrun, jefe a jefe?
 
@@ -111,7 +110,7 @@ Chart: share
 
 A {{campReachClose}} m la cueva está despejada en el {{baseNoCampClose}} % de las semillas, y a {{campReachFar}} m solo en el {{baseNoCampFar}} %: cuenta con un campamento en los alrededores y pon la casa al otro lado de la cueva respecto a él.
 
-**El trol como minero y leñador.** Atrae al trol hasta las vetas de cobre y deja que sus golpes las rompan; el estaño a la orilla del agua lo más probable es que lo caves tú: {{baseTin, plural, one {# yacimiento está} other {# yacimientos están}}} a menos de {{baseTinReach}} m de la cueva por lo general ({{baseTinLow}}–{{baseTinHigh}}). No cuentes con llevar a ese trol hasta los abedules: el grupo más grande a menos de {{baseBirchReach}} m de la cueva tiene solo {{birchGroup, plural, one {# abedul} other {# abedules}}} por lo general ({{birchGroupLow}}–{{birchGroupHigh}} en la mitad central de las semillas). La madera noble pide otro trol, uno que encuentres junto a los propios abedules, y el inicio tiene las arboledas: {{startBirches, plural, one {# abedul} other {# abedules}}} a menos de {{startWoodM}} m de las piedras por lo general.
+**El trol como minero y leñador.** Atrae al trol hasta las vetas de cobre y deja que sus golpes las rompan; el estaño a la orilla del agua lo más probable es que lo caves tú: {{baseTin, plural, one {# yacimiento está} other {# yacimientos están}}} a menos de {{baseTinReach}} m de la cueva por lo general ({{baseTinLow}}–{{baseTinHigh}}). No cuentes con llevar a ese trol hasta los abedules: el grupo más grande a menos de {{baseBirchReach}} m de la cueva tiene solo {{birchGroup, plural, one {# abedul} other {# abedules}}} por lo general ({{birchGroupLow}}–{{birchGroupHigh}} en la mitad central de las semillas). La madera noble pide otro trol, uno que encuentres junto a los propios abedules, y al inicio nunca faltan: crecen abedules junto a las piedras en todas las semillas.
 
 | Vetas de cobre alrededor de la cueva de la base, a menos de | Por lo general | Mitad central de las semillas |
 |---|---|---|
@@ -141,7 +140,7 @@ Saltarse al Sabio tiene su precio: su llave abre las criptas hundidas, y tras su
 
 ### Pantano
 
-Quieres la maza, el pico y el jefe en un solo viaje, y luego salir. Deja de excavar en cuanto los cofres y los montones den el hierro de la maza y el del pico, y cuenta con una segunda visita para las estaciones: una cripta más entonces es más rápida que una larga excavación ahora. Una partida hasta Kall gasta {{runIron}} de hierro en total, la maza y el pico incluidos; lo mínimo que necesita una partida hasta Kall, solo sus puertas, es {{leastIronDeepNorth}}.
+Quieres el hierro, los huesos y el jefe en un solo viaje, y luego salir, y es el hierro el que marca su tamaño. Una partida hasta Kall gasta {{runIron}} de hierro en total, la maza y el pico incluidos; lo mínimo que necesita una partida hasta Kall, solo sus puertas, es {{leastIronDeepNorth}}. Las pilas de chatarra lodosa de una cripta casi siempre dan {{witheredBones, plural, one {# hueso pálido} other {# huesos pálidos}}} y casi nunca tanto hierro; {{runCrypts, plural, one {# cripta da} other {# criptas dan}}} siempre ambas cosas. Vacía {{runCrypts, plural, one {# cripta} other {# criptas}}}, y la partida no vuelve nunca al Pantano.
 
 Funde donde está el mineral. Un horno de fundición y una forja junto a la cripta, alimentados con el carbón y los corazones de un agujero de fuego de surtlings, convierten la chatarra en la maza allí mismo, y mejor que nada cuando la cripta junto al agujero de fuego es también la que está junto a su altar, de modo que el hierro y el jefe son un solo viaje.
 
@@ -187,7 +186,7 @@ Encuentra al gigante antes de necesitarlo: sus restos están a {{keyGiantM}} m d
 
 Vienes a por Fader y las brasas del norte y nada más: ni punto de apoyo, ni portal, ni segundo viaje. Donde su altar queda cerca del agua, el Drakkar encalla a un paseo corto de la pelea, y la partida no pierde tiempo cruzando suelo ardiente: está a menos de {{faderShoreNearM}} m de la costa en el {{faderShoreNear}} % de las semillas y a menos de {{faderShoreFarM}} m en el {{faderShoreFar}} %.
 
-{{faderForts, plural, one {La # fortaleza de las campanas está} other {Las # fortalezas de las campanas están}}} a menos de {{keyFortsM}} m de su altar por lo general, y más allá de {{keyFortsMHigh}} m en una cuarta parte de las semillas; allí la última campana cuesta un largo paseo por suelo ardiente.
+{{faderForts, plural, one {La # fortaleza de las campanas está} other {Las # fortalezas de las campanas están}}} a menos de {{keyFortsM}} m de su altar por lo general, y más allá de {{keyFortsMHigh}} m en una cuarta parte de las semillas; allí la última campana cuesta un largo paseo por suelo ardiente. Aun así, cuenta con {{faderForts, plural, one {la # fortaleza} other {las # fortalezas}}}: los fragmentos de un altar se sortean solo cuando se rompe, así que ninguna semilla promete que basten menos.
 
 Una fortaleza no te cuesta ni ariete ni catapulta: una escalera por encima del muro hasta la torre, abajo por el agujero de su tejado hasta los fragmentos de campana, y luego excavar bajo la torre por los cuatro lados hasta que un cofre caiga por uno de ellos, mientras matas a las criaturas que caen dentro. Construye la Pira eterna en cuanto caiga Fader, para que sus brasas estén listas para las cargas del norte, y llévate a casa solo el Flametal que pide la Forja negra.
 
@@ -197,7 +196,7 @@ La Tierra de Ceniza no se puede saltar camino del Norte profundo: solo las brasa
 
 La Tierra de Ceniza termina tu partida muy al sur, así que ve por portal a tu base del cobre cerca del centro del mapa y navega al norte desde allí; lo lejos que esté la puerta de Kall a un lado de la línea es el último desvío de la partida.
 
-El orden es primero los Túneles serpenteantes, por el molde de la llave, y luego la Mörkhalla cerca de él. Después ahorra viajes: rompe {{kallMorkhallaNeed, plural, one {el # Hielo malicioso} other {los # Hielos maliciosos}}} de una sola pasada por la Mörkhalla, ve por portal al sur, rompe los núcleos de las invasiones por su sangre y navega al norte una vez más.
+El orden es primero los Túneles serpenteantes, por el molde de la llave, y luego la Mörkhalla cerca de él. Unos Túneles dan por lo general los {{dnKeys}} moldes; si los tuyos se quedan cortos, deja un hueco de armario en pie y mata a los elakings que llama hasta que caiga el último molde. Para el Oro sanguino, rompe una pierna de trol petrificado, nunca un brazo: una pierna casi siempre paga todas las llaves. Después ahorra viajes: rompe {{kallMorkhallaNeed, plural, one {el # Hielo malicioso} other {los # Hielos maliciosos}}} de una sola pasada por la Mörkhalla, ve por portal al sur, rompe los núcleos de las invasiones por su sangre y navega al norte una vez más.
 
 Kall es el último jefe, así que el norte nunca se salta.
 
@@ -205,7 +204,7 @@ Cómo va cada pelea, golpe a golpe, está en [Cómo matar a cada jefe](/catalog/
 
 ## ¿Qué comerciantes merecen la parada?
 
-Un comerciante se gana una parada solo cuando está en tu camino. Haldor vende Megingjord, el cinturón que te deja cargar más y así recorta tus viajes con metal; la bruja del pantano vende los tendones de jarrete de ardilla para el Tónico de Ratatosk. Lo que vende cada uno, y por cuánto, está en [Qué comprar a los comerciantes](/catalog/traders).
+Un comerciante se gana una parada solo cuando está en tu camino. Haldor vende Megingjord, el cinturón que te deja cargar más y así recorta tus viajes con metal; la bruja del pantano vende los tendones de jarrete de ardilla para el Tónico de Ratatosk. Hildir no vende nada que compre una partida: su ropa, sus sombreros y sus fuegos artificiales esperan a un juego más lento. Lo que vende cada uno, y por cuánto, está en [Qué comprar a los comerciantes](/catalog/traders).
 
 | En el camino, en la franja | Con qué frecuencia |
 |---|---|
@@ -226,7 +225,7 @@ La proporción cuenta cualquier lugar donde puede estar un comerciante; la dista
 
 Chart: spread
 
-El cinturón de Haldor sirve a cada acarreo posterior, y su lugar más cercano es el que queda más cerca de la línea, a {{haldorAxisM}} m por lo general frente a {{hildirAxisM}} m de Hildir y {{bogWitchAxisM}} m de la bruja del pantano. Uno de sus lugares está en la propia franja en el {{stripHaldor}} % de las semillas: visítalo allí, y a los otros dos solo cuando estén en tu camino.
+El cinturón de Haldor sirve a cada acarreo posterior, y su lugar más cercano es el que queda más cerca de la línea, a {{haldorAxisM}} m por lo general frente a {{hildirAxisM}} m de Hildir y {{bogWitchAxisM}} m de la bruja del pantano. Uno de sus lugares está en la propia franja en el {{stripHaldor}} % de las semillas: visítalo allí, a la bruja del pantano solo cuando esté en tu camino, y a Hildir nunca.
 
 ## ¿Cuánto metal gasta una partida?
 

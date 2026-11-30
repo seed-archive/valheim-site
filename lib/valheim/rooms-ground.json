@@ -161,6 +161,60 @@
     "height": 4.75,
     "width": 4.75
   },
+  "northvillage_fence1": {
+    "cx": 4.93,
+    "cz": 0.62,
+    "height": 1.38,
+    "width": 10.5
+  },
+  "northvillage_fence2": {
+    "cx": 3.81,
+    "cz": 1.22,
+    "height": 2.25,
+    "width": 7.75
+  },
+  "northvillage_granary": {
+    "cx": 8.54,
+    "cz": 9.7,
+    "height": 15.0,
+    "width": 17.38
+  },
+  "northvillage_house1": {
+    "cx": 10.71,
+    "cz": 12.76,
+    "height": 19.63,
+    "width": 17.25
+  },
+  "northvillage_house2": {
+    "cx": 6.42,
+    "cz": 14.12,
+    "height": 24.13,
+    "width": 17.0
+  },
+  "northvillage_stable": {
+    "cx": 6.89,
+    "cz": 4.6,
+    "height": 11.25,
+    "width": 13.25
+  },
+  "northvillage_tower": {
+    "cx": 6.49,
+    "cz": 10.1,
+    "height": 19.75,
+    "width": 13.25
+  },
+  "northvillage_turnipfield": {
+    "cx": 5.09,
+    "cz": 3.58,
+    "height": 7.0,
+    "width": 10.5
+  },
+  "northvillage_woodpile": {
+    "cx": 3.52,
+    "cz": 3.68,
+    "height": 7.38,
+    "width": 7.5
+  },
   "woodfarm_farmhouse1": {
     "cx": 5.2,
     "cz": 4.38,

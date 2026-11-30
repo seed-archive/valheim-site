@@ -21357,7 +21357,7 @@
       "mead": null,
       "name": "Black Metal Missile",
       "over": null,
-      "page": null,
+      "page": "bows",
       "resources": [
         {
           "amount": 10,
@@ -21545,7 +21545,7 @@
       "mead": null,
       "name": "Bloodgold Missile",
       "over": null,
-      "page": null,
+      "page": "bows",
       "resources": [
         {
           "amount": 10,
@@ -22228,7 +22228,7 @@
       "mead": null,
       "name": "Flametal Missile",
       "over": null,
-      "page": null,
+      "page": "bows",
       "resources": [
         {
           "amount": 10,
@@ -23307,7 +23307,7 @@
       "mead": null,
       "name": "Wooden Missile",
       "over": null,
-      "page": null,
+      "page": "bows",
       "resources": [
         {
           "amount": 5,

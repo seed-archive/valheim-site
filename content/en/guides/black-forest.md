@@ -62,7 +62,7 @@ The cores are a walk and the Elder is a journey: {{homeCoresWalkM}} m to the las
 
 ## Where do I get fine wood?
 
-From birches and oaks. The Early Axes from the Meadows' old houses fell them, and so does the bronze axe; within {{startWoodM}} m of home grow {{homeBirches}} birches and {{homeOaks}} oaks as a rule, which is why the open ground by your house is worth keeping: an oak can be planted there.
+From birches and oaks. The Early Axes from the Meadows' old houses fell them, and so does the bronze axe; within {{homeWoodM}} m of home grow {{homeBirches}} birches and {{homeOaks}} oaks as a rule, which is why the open ground by your house is worth keeping: an oak can be planted there.
 
 Fine wood is what gets you off your own land. It makes the finewood bow, the pair of portals that turns the long way to the Elder into one step back, and the Karve, with {{karveNails}} bronze nails, at your own shore.
 

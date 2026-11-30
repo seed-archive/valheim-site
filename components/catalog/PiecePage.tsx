@@ -13,11 +13,11 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { PageTrail } from "@/components/PageTrail";
 import {
   BiomeSections,
-  material,
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { Product, Recipes } from "@/components/catalog/Crafting";
+import { CraftingBook } from "@/components/catalog/CraftingBook";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
@@ -94,13 +94,12 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
             <TableCell sx={{ width: { md: "28%" } }}>
               {t("head.piece")}
             </TableCell>
-            <TableCell sx={{ width: { md: "24%" } }}>
+            <TableCell sx={{ width: { md: "28%" } }}>
               {t("head.uses")}
             </TableCell>
-            <TableCell sx={{ width: { md: "16%" } }}>
-              {t("head.stationNearby")}
+            <TableCell sx={{ minWidth: { xs: 240, md: 0 } }}>
+              {intl.format("pages.crafting.head.recipe")}
             </TableCell>
-            <TableCell>{t("head.materials")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -117,29 +116,28 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
               )}
             >
               <TableCell>
-                <ItemIcon item={b.key}>
-                  {name(b.name)}
-                  {b.season || intl.has(note(b.key)) ? (
-                    <Typography
-                      component="span"
-                      variant="caption"
-                      color="text.secondary"
-                      sx={{ display: "block" }}
-                    >
-                      {/* The note that tells twins apart, then the season. */}
-                      {[
-                        intl.has(note(b.key)) ? intl.format(note(b.key)) : null,
-                        b.season ? seasonNote(b.season, intl) : null,
-                      ]
-                        .filter(Boolean)
-                        .join(". ")}
-                    </Typography>
-                  ) : null}
-                </ItemIcon>
+                <Product item={b.key} />
+                {b.season || intl.has(note(b.key)) ? (
+                  <Typography
+                    component="span"
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: "block" }}
+                  >
+                    {/* The note that tells twins apart, then the season. */}
+                    {[
+                      intl.has(note(b.key)) ? intl.format(note(b.key)) : null,
+                      b.season ? seasonNote(b.season, intl) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(". ")}
+                  </Typography>
+                ) : null}
               </TableCell>
               <TableCell>{b.uses.length ? uses(b, name, intl) : "—"}</TableCell>
-              <TableCell>{b.station ? name(b.station) : "—"}</TableCell>
-              <TableCell>{b.resources.map((r) => material(r, name))}</TableCell>
+              <TableCell>
+                <Recipes item={b.key} />
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -177,12 +175,14 @@ export async function PiecePage(props: {
         <Typography sx={{ mb: 2 }}>
           <b>{own("question")}</b> {own("lead")}
         </Typography>
-        <TableSearch>
-          <BiomeSections
-            list={list}
-            table={(rows) => pieceTable(rows, name, intl)}
-          />
-        </TableSearch>
+        <CraftingBook rows={list.map((b) => b.key)}>
+          <TableSearch>
+            <BiomeSections
+              list={list}
+              table={(rows) => pieceTable(rows, name, intl)}
+            />
+          </TableSearch>
+        </CraftingBook>
       </Container>
       <ArchiveFooter />
     </>

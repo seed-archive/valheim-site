@@ -13,14 +13,14 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Section              | Path                         | What it is                                                 |
 | -------------------- | ---------------------------- | ---------------------------------------------------------- |
 | Home                 | `/`                          | the section's start page (being built)                     |
-| Tools                | `/tools`                     | the tools' index, reached by breadcrumbs only (not in the menu; the owner, 2026-11-16)                |
+| Tools                | `/tools`                     | the tools' index, the menu item's word in the header links it (the shared header, 2026-11-30)        |
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
-| Nidavellir           | `/tools/nidavellir`          | an idol, an item and a step: the character names whose first Forge of Potential try raises it (2026-11-23; was Forge at `/tools/forge`, never released: named after the dwarves' Nidavellir, where Mjölnir was forged, so its title differs from the guide's) |
+| Nidavellir           | `/tools/nidavellir`          | an idol, an item and, optionally, a character's creation time (the game's `stats` command): the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone (2026-11-23, rebuilt 2026-11-30; was Forge at `/tools/forge`, never released: named after the dwarves' Nidavellir, where Mjölnir was forged, so its title differs from the guide's) |
 | Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world (2026-11-23, was the guide `/guides/basics/wind`) |
 | Forge of Potential   | `/guides/basics/forge-of-potential` | what goes to the forge, what a try takes, why a name decides it, the way with a fresh character (Basics; at `/guides/forge-of-potential` until 2026-11-24) |
-| Guides               | `/guides`                    | the guides' index, reached by breadcrumbs only (not in the menu; the owner, 2026-11-16)               |
+| Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it (the shared header, 2026-11-30)       |
 | Database             | `/database`                  | the database's index (the menu item Catalog, at `/catalog`, until 2026-11-24; «Справочник» in Russian, «Base de datos», «Datenbank»): its groups, each linking its own page, and every page in a sentence |
 | Database groups      | `/database/{world,gear,food,materials,base}` | a contents page a group of the menu: World, Gear, Food and drink, Materials, Your base (2026-11-24) |
 | How to kill each boss | `/guides/basics/bosses`     | each boss's health, weaknesses, attacks, trophy power, the best weapon by then and another way (Basics since 2026-11-25; in the database at `/database/world/bosses` from 2026-11-19) |
@@ -37,8 +37,12 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 `/database/<group>/<kind>`, `/guides/<section>/<slug>`, `/tools/<tool>`. Every level is a page of its own, an index
 of the level below (`/database`, `/database/gear`, `/guides`, `/guides/basics`, `/tools`), and the breadcrumbs name
 every level as a link: Home › Database › Gear › Weapons. The menu is `lib/guides.ts` (`CATALOG_GROUPS`,
-`GUIDE_GROUPS`) and `lib/tools.ts`; the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`),
-so a page names only its menu id. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
+`GUIDE_GROUPS`) and `lib/tools.ts`, each entry with its menu id, its address and its sentence's message id (`line`);
+the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`), so a page names only its menu id.
+`siteMenu` turns it into the shared package's menu (`@seed-archive/ui/menu`) in the page's language: the header
+(`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the package's
+`SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a linked heading and each page
+in its sentence) are built from it. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
 `food`, Materials `materials`, Your base `base`. Every old address answers 308 in one hop to the new one, the
 language kept, or to `/en/…` without one (`MOVED` in `next.config.ts`): `/catalog/<kind>` →
 `/database/<group>/<kind>`, `/catalog` → `/database`, `/guides/farming` → `/guides/basics/farming`,
@@ -57,7 +61,7 @@ Until the section has its first real pages, every page is `noindex` (`app/layout
 Taken over from the No Man's Sky section's rules, 2026-11-20, as the owner asked; its own story is in its `docs/seo.md`.
 
 **The story the site tells** (the owner, 2026-11-19, widened 2026-11-20): the usual game as the baseline, each way
-of playing in its own section where it needs one, the speedrun among them (`.claude/rules/site-text.md` → The
+of playing in its own section where it needs one, the speedrun among them (`.claude/rules/site-voice.md` → The
 baseline and the ways of playing). The Guides menu reads as one trip: the Challenges section first,
 from a good start through the speedrun to the other rules, then the Biomes in the run's order; each guide's closing
 sentence leads to the next (`docs/guides.md` → The story). The Database is the reference a guide links to, the Tools
@@ -88,7 +92,7 @@ section). To be checked against search suggestions and Search Console once the s
 | `/database/gear/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
 | `/guides/basics/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
 | `/tools/wind` | valheim wind | wind direction; sailing; moder power |
-| `/tools/nidavellir` | valheim forge of potential without breaking | upgrade without breaking; refinement; character name; idol |
+| `/tools/nidavellir` | valheim forge of potential without breaking | upgrade without breaking; refinement; idol |
 | `/guides/basics/forge-of-potential` | valheim forge of potential | upgrade past level 4; idols; break chance |
 | `/guides` | valheim guides | valheim walkthrough |
 | a-speedrunners-start (was a-good-start until 2026-11-21) | valheim speedrun seed | starting island; best seed for a speedrun |
@@ -114,7 +118,7 @@ section). To be checked against search suggestions and Search Console once the s
 | `/bugs` | valheim same seed different dungeon | burial chamber layout |
 
 **The game's name** once a page, in its `<title>`: `<title> in Valheim — Seed Archive`; the bold question, the
-headings, the description and the `fact` do not repeat it (`.claude/rules/site-text.md`). A title answers the
+headings, the description and the `fact` do not repeat it (`.claude/rules/site-voice.md`). A title answers the
 player's question and holds the page's primary query ("What to break for silver, iron and Fenris hair in Valheim").
 
 **The exceptions** (the owner, 2026-11-24):
@@ -122,7 +126,8 @@ player's question and holds the page's primary query ("What to break for silver,
   never tells you", "Valheim seed map: bosses, traders, crypts and ore";
 - the two indexes reached by breadcrumbs say "for Valheim": "Tools for Valheim: seed map, seed rating, craft tree,
   wind", "Guides for Valheim: biomes, basics and challenge runs";
-- Nidavellir's title names the forge, not the tool: "Forge of Potential without breaking: pick a name in Valheim".
+- Nidavellir's title names the forge, not the tool: "Forge of Potential without breaking: what your character can
+  raise in Valheim".
 
 ## The links
 
@@ -131,9 +136,9 @@ player's question and holds the page's primary query ("What to break for silver,
 - **Tools and guides.** How good is my seed? ↔ a-speedrunners-start, speedrun, how-much-metal and reverse-run;
   the seed map ↔ a-speedrunners-start, where-to-build, reverse-run and every biome whose places it shows; the craft tree ↔ speedrun;
   Nidavellir ↔ forge-of-potential (the tool links the guide twice: the lead, and the steps' section
-  `#how-do-i-raise-an-item-without-breaking-it`; the guide links the tool where the name decides and in its steps),
-  Nidavellir → the database (`/database`, the recipes' ingredients; the See ingredients button is a button,
-  not a link, and leads to the chosen item's row), forge-of-potential → `/bugs` (the Helmet of the Protector) and
+  `#how-do-i-raise-an-item-without-breaking-it`; the guide links the tool where the creation time decides and in
+  its steps), Nidavellir → the database (`/database`, the recipes' ingredients; each item in its table links its
+  row), forge-of-potential → `/bugs` (the Helmet of the Protector) and
   the seed map. The idols' rows in the materials catalogue link forge-of-potential. Best seeds ↔ How good is my
   seed? (each links the other in its lead), a-speedrunners-start → Best seeds. Wind ← the bosses page (Moder's
   power), the Mountain chapter and Speedrun.
@@ -296,7 +301,7 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `valheim`,
 
 1. Check each changed page against its row in the core above: the primary query in the title, the lead and the
    description.
-2. Check the text rules of `.claude/rules/site-text.md`: the forbidden words, no sample sizes, no named places on
+2. Check the text rules of `.claude/rules/site-voice.md`: the forbidden words, no sample sizes, no named places on
    guides, no typed numbers, every claim proven in the Valheim generator's notes.
 3. Add a page's row to the core when a page is added, and its links to the link map.
 4. Over every address of `sitemap.xml`, from the served HTML (done for the release of 2026-11-23): status 200, one
@@ -304,7 +309,7 @@ The shared steps of the portal's `docs/seo.md` first, with `<slug>` = `valheim`,
    `<main>` lands on an `id` of its page; every page counts two pages or more that link it from `<main>` (an index
    page's sentence counts; the map's panels link from the browser and are counted by hand: Bugs).
 5. A new guide's tables each have their conclusion under them, and a new catalogue page's lead answers its question
-   (`.claude/rules/site-text.md` → Tables and charts).
+   (`.claude/rules/site-voice.md` → Tables and charts).
 
 ## Regrouping (2026-11-17)
 

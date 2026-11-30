@@ -26,7 +26,7 @@ Luego, el portal de piedra, el único portal que lleva mineral y metal:
 | Piedra cenicienta | {{stonePortalGrausten}} | {{stonePortalPairGrausten}} |
 | Núcleos fundidos | {{stonePortalCores}} | {{stonePortalPairCores}} |
 
-De los tres, solo los núcleos fundidos hay que buscarlos: una fortaleza carbonizada siempre tiene {{fortCoreStands, plural, one {# soporte} other {# soportes}}} con ellos, y los agujeros pútridos también los guardan. Construye un portal aquí, uno en tu hogar y uno en cada otra base: desde entonces el metal viaja por portal.
+De los tres, solo los núcleos fundidos hay que buscarlos: una fortaleza carbonizada siempre tiene {{fortCoreStands, plural, one {# soporte} other {# soportes}}} con ellos, así que cada fortaleza que tomas por las campanas paga un portal más, y los agujeros pútridos también los guardan. Construye un portal aquí, uno en tu hogar y uno en cada otra base: desde entonces el metal viaja por portal.
 
 ## ¿Cómo encuentro una fortaleza carbonizada?
 
@@ -40,11 +40,11 @@ Caminando desde el altar de Fader. Una fortaleza lanza un haz verde que atravies
 
 Incluso la primera está por lo general fuera del alcance del haz, a {{faderFortM}} m, así que caminas hacia ellas en lugar de esperar a ver una. El [mapa de semillas](/tools/map) muestra las fortalezas de tu propia semilla.
 
-Hay tres formas de entrar. El Ariete rompe la muralla exterior y luego la torre, y la Catapulta lanza por encima de la muralla a quien esté dentro de ella; cada una cuesta {{ramFlametal}} de Flametal. La tercera no cuesta nada: derriba a disparos las Ballestas (armas de asedio) de las esquinas y entra trepando. Dentro, rompe los generadores de los carbonizados antes de luchar contra lo que generaron, y luego a los brujos. El altar de la fortaleza guarda los fragmentos de campana, sus soportes los núcleos fundidos, y el Vegvísir de Fader también está ahí. Una fortaleza tomada con la puerta intacta es un conjunto de muros de piedra ya construidos, si quieres una segunda base.
+Hay tres formas de entrar. El Ariete rompe la muralla exterior y luego la torre, y la Catapulta lanza por encima de la muralla a quien esté dentro de ella; cada una cuesta {{ramFlametal}} de Flametal. La tercera no cuesta nada: derriba a disparos las Ballestas (armas de asedio) de las esquinas y entra trepando. Dentro, rompe los generadores de los carbonizados antes de luchar contra lo que generaron, y luego a los brujos. El altar de la fortaleza guarda los fragmentos de campana, sus soportes los núcleos fundidos, y el {{vegvisirFort}} % de las fortalezas guarda además el Vegvísir de Fader. Una fortaleza tomada con la puerta intacta es un conjunto de muros de piedra ya construidos, si quieres una segunda base.
 
 ## ¿Cuántas fortalezas dan suficientes fragmentos de campana?
 
-El altar de Fader pide {{bells, plural, one {# campana} other {# campanas}}}, una campana se forja con {{bellFragments, plural, one {# fragmento} other {# fragmentos}}} en la Forja negra, y el altar de una fortaleza se rompe en entre {{altarFragmentsMin}} y {{altarFragmentsMax}}:
+El altar de Fader pide {{bells, plural, one {# campana} other {# campanas}}}, una campana se forja con {{bellFragments, plural, one {# fragmento} other {# fragmentos}}} en la Forja negra, y el altar de una fortaleza se rompe en entre {{altarFragmentsMin}} y {{altarFragmentsMax}}, y cuántos exactamente se sortea solo en el momento en que cae, así que ninguna semilla te lo dice de antemano:
 
 | Fortalezas limpiadas | Suficiente para las campanas |
 |---|---|

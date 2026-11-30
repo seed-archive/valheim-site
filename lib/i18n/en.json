@@ -4,13 +4,45 @@
       "chart": "Chart",
       "table": "Table"
     },
+    "crafting": {
+      "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
+      "oneOf": "One of",
+      "kept": "Not used up",
+      "material": "Changes the product",
+      "byproducts": "On the way you also get",
+      "needs": "needs {needs}",
+      "level": "station level {level}",
+      "andMore": "{amount} and more",
+      "skill": "{skill} {level}",
+      "seconds": "{seconds} s",
+      "work": "{work} work",
+      "rawTotal": "What you gather",
+      "tree": "Crafting steps",
+      "madeBy": "Made from",
+      "usedIn": "Goes into",
+      "more": "and {count} more",
+      "home": "Its row in the catalogue",
+      "showMade": "Show these recipes",
+      "showUsed": "Show recipes with it",
+      "close": "Close",
+      "have": "Slot {number}",
+      "want": "What you want to make",
+      "station": "Station",
+      "anyStation": "Any station",
+      "clear": "Clear",
+      "count": "{count, plural, one {# recipe} other {# recipes}}",
+      "showMore": "Show {count} more"
+    },
     "title": "Seed Archive",
     "game": "Valheim",
     "home": "Home",
     "tools": "Tools",
     "map": "Seed map",
     "account": "Account",
-    "menu": "Menu",
+    "header": {
+      "menu": "Menu",
+      "submenu": "{name} menu"
+    },
     "signOut": "Sign out",
     "unavailable": "The archive could not be read.",
     "privacy": "Privacy",
@@ -127,13 +159,12 @@
     "tools": {
       "meta": {
         "title": "Tools for Valheim: seed map, seed rating, craft tree, wind — Seed Archive",
-        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and find the name that raises an item at the forge."
+        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and see what your character can raise at the forge."
       },
-      "title": "Tools",
       "map": "<b>How do I see the world of a seed?</b> Type it into the <link>Seed map</link>.",
       "seedRating": "<b>Is my seed any good?</b> Type it into <link>How good is my seed?</link> and see how its starting island, boss altars, traders and dungeons rank against other worlds.",
       "craftTree": "<b>How much wood and ore does my run need?</b> Switch on what you will build in the <link>Craft tree</link>.",
-      "forgeName": "<b>How do I raise an item at the Forge of Potential without breaking it?</b> Name your character at <link>Nidavellir</link>.",
+      "forgeName": "<b>How do I raise an item at the Forge of Potential without breaking it?</b> Count the spare copies it takes at <link>Nidavellir</link>.",
       "wind": "<b>Which way does the wind blow?</b> The same in every world: see any hour of the year in the <link>Wind</link> tool.",
       "bestSeeds": "<b>Which seed should I start?</b> Pick one of the <link>Best seeds</link>, sorted by the score or by the biome you care about."
     },
@@ -190,34 +221,45 @@
         "idolOnly": "From level {from}, at the Forge of Potential: one idol a try, no material. The grey numbers are what the workbench would ask for the level; you never pay them, but a break is counted by them.",
         "breaks": "If it breaks",
         "breaksAt": "at level {level}",
-        "sum": "({first} + {at}) × {pct}% →",
+        "sum": "{total} × {pct}% →",
         "note": "So a break at {top} gives back more than one at {max}, though the item took no more material."
       }
     },
     "forgeName": {
       "meta": {
-        "title": "Forge of Potential without breaking: pick a name in Valheim — Seed Archive",
-        "description": "Pick an idol, an item and a step at the Forge of Potential, and get the character names whose first try raises it instead of breaking it."
+        "title": "Forge of Potential without breaking: what your character can raise in Valheim — Seed Archive",
+        "description": "Pick an item for the Forge of Potential and see how many spare copies and idols one item at level 10 takes, and which tries break, for your character."
       },
       "title": "Nidavellir",
-      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to find the name that forges your item without breaking it.",
+      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to plan how your character forges an item without losing it.",
       "question": "How do I raise an item at the Forge of Potential without breaking it?",
-      "again": "A name is no luck charm: for a second copy of the same item, every level is its second try, and can break where the first copy rose. Each copy needs fresh characters of its own.",
-      "answer": "Give the character who presses the button the right name. The forge's first try of an item at a level is decided by the character's name alone, so pick the idol, the item and the step, and take a name whose first try raises it.",
-      "guide": "What goes to the forge, what a try takes and why a name decides it are in the guide <link>Forge of Potential</link>.",
+      "answer": "Let the breaks fall on spare copies. A try belongs to the step it aims at, not to the copy that makes it, so climb with several copies at once: pick the item, and with your character's creation time see how many copies and idols one item at the top takes, and which tries break.",
+      "guide": "What goes to the forge, what a try takes and what decides it are in the guide <link>Forge of Potential</link>.",
+      "created": "Created",
+      "createdError": "Set the date and the time to the second, as stats shows them",
+      "createdOptional": "Optional: without it you get the way, not the count",
+      "noTime": "Without the character's creation time the count is unknown, but the way is the same: make spare copies of the {item} at level {from}, try every copy at each step, take the ones that rose to the next step, and stop when one reaches level {top}. The steps are below.",
+      "step": "Step",
+      "copies": "Copies",
+      "tries": "Each copy's try, in order",
+      "need": "To raise one {item} to level {top}, make <b>{copies, plural, one {# copy} other {# copies}} at level {from}</b> and bring <b>{idols, plural, one {# idol} other {# idols}}</b>.",
       "idol": "Idol",
       "item": "Item",
-      "step": "Step",
       "stepLevel": "{from} → {to}",
-      "find": "Find names",
-      "finding": "Finding…",
-      "ingredients": "See ingredients",
-      "names": "Names whose first try raises it to level {to}:",
+      "show": "Show",
+      "showing": "Working…",
+      "up": "Raises",
+      "broken": "Breaks",
+      "where": "<b>Where to find the time.</b> Start Valheim with the launch option <b>-console</b> (in Steam: the game's Properties, Launch options), enter a world with the character, press <b>F5</b> and type <b>stats</b>. The line Created gives the date and the time to the second: set the same below. It is the time on your computer's clock, so the ladder holds on the computer the character plays on. No console? Leave the time empty: the way is the same, only the count is unknown.",
       "how": {
-        "title": "How to raise an item with a name",
-        "lead": "One step, one fresh character with a name from above, written exactly. It takes the item, its idol, the recipe's ingredients and warm clothes from a chest at your base, walks past the station that makes the item, and presses the forge's button once. A name holds for the first try of each item at each level; delete the character and make it again, and its tries start over.",
-        "why": "Why the ingredients: the forge lists only the recipes a character knows, and a fresh one learns a recipe by holding all its ingredients and standing by its station.",
-        "steps": "Every step, from the stations to the name, is in the guide's section <steps>How do I raise an item without breaking it?</steps>, and the ingredients each item's recipe asks for, the ones that go in the chest, are in the <catalog>Database</catalog>."
+        "title": "How to climb the ladder",
+        "make": "Make the copies, each raised to its last level at its station.",
+        "chest": "Put the copies, the idols and the recipe's ingredients in a chest; the forge character takes them out and walks past the item's station.",
+        "climb": "At the forge, every copy tries the first step once: the crossed ones break, the ticked ones rise.",
+        "next": "Every copy that rose tries the next step. The last step leaves one item at the top.",
+        "cheapest": "Each character has its own ladder: make a few, look each up, climb with the cheapest.",
+        "why": "A try belongs to its step, not to the copy, so a spare must stand where the step starts: a copy at level 1 never takes a try of 6 → 7.",
+        "steps": "The whole way is in the guide's section <steps>How do I raise an item without breaking it?</steps>; the ingredients are in the <catalog>Database</catalog>."
       }
     },
     "craftTree": {
@@ -286,8 +328,6 @@
         "strip_haldor": "Haldor in the strip",
         "strip_hildir": "Hildir in the strip",
         "strip_eikthyr": "Eikthyr's altar in the strip",
-        "vegetation_start_birches": "Birches within {start} m of the start",
-        "vegetation_start_oaks": "Oaks within {start} m of the start",
         "base_copper2": "{veins, plural, one {# copper vein} other {# copper veins}} within {veinsM} m of the base",
         "base_sea": "The sea within {seaM} m of the base",
         "vegetation_base_tin": "Tin on the shore within {tin} m of the base",
@@ -304,16 +344,17 @@
         "around_theQueen_extractorM": "A place that can give a Dvergr Extractor within {extractorM} m of her gate",
         "around_theQueen_root1": "A Yggdrasil root within {rootM} m of her gate",
         "around_fader_fortress4": "{forts, plural, one {# Charred Fortress} other {# Charred Fortresses}} within {fortsM} m of his altar",
-        "around_fader_morgenHole2": "{morgen, plural, one {# Morgen hole} other {# Morgen holes}} within {morgenM} m of his altar",
         "around_kall_morkhalla3": "{mork, plural, other {# Mörkhalla}} within {morkM} m of his altar",
         "around_kall_hole1": "The Winding Tunnels within {tunnelsM} m of his altar",
+        "around_kall_leg1": "A petrified Gammeltroll's leg within {legM} m of his altar",
         "strip_bonemass": "Bonemass's altar in the strip",
         "strip_bogWitch": "The Bog Witch in the strip",
-        "around_bonemass_crypt3": "{crypts, plural, one {# Sunken Crypt} other {# Sunken Crypts}} within {cryptsM} m of his altar",
+        "around_bonemass_crypt2": "{crypts, plural, one {# Sunken Crypt} other {# Sunken Crypts}} within {cryptsM} m of his altar",
         "around_bonemass_fireHole1": "A surtlings' fire hole within {holesM} m of his altar",
         "region_bonemass_abominationsMet": "Abominations met while sweeping his Swamp (the Root Harnesk needs {harness})",
         "around_moder_silver1": "A silver vein within {silverM} m of her altar",
         "mistlands_blackCoresMines": "{forgeCores, plural, one {# Black Core} other {# Black Cores}} for the Black Forge in {forgeCoresMost, plural, one {the Infested Mine nearest her gate} other {the # Infested Mines nearest her gate}}",
+        "plains_totemHolders": "{totemHolders, plural, one {# Fuling totem} other {# Fuling totems}} in {totemHoldersMost, plural, one {the Fuling village or outpost nearest his altar} other {the # Fuling villages and outposts nearest his altar}}",
         "mistlands_fragmentsMines": "{fragments, plural, one {# Sealbreaker fragment} other {# Sealbreaker fragments}} in {fragmentsMost, plural, one {the Infested Mine nearest her gate} other {the # Infested Mines nearest her gate}}",
         "region_theQueen_blackCores": "Black core stands in her Mistlands",
         "region_bonemass_iron": "Iron scrap in the Sunken Crypts of his Swamp (a run spends {iron})",
@@ -605,6 +646,8 @@
       "legend": {
         "fulingVillages": "Fuling villages",
         "draugrVillages": "Draugr villages and farms",
+        "northVillages": "Deep North villages",
+        "charredFortresses": "Charred Fortresses",
         "silver": "Silver",
         "iron": "Swamp iron",
         "copper": "Copper",
@@ -704,7 +747,6 @@
         "title": "Database of items, creatures and build pieces in Valheim — Seed Archive",
         "description": "Every creature, weapon, armour piece, dish, mead, material and build piece: what it does, what it takes and where to find it."
       },
-      "title": "Database",
       "group": {
         "world": {
           "meta": {
@@ -839,9 +881,7 @@
       },
       "head": {
         "piece": "Piece",
-        "uses": "What it is for",
-        "stationNearby": "Station nearby",
-        "materials": "Materials"
+        "uses": "What it is for"
       },
       "use": {
         "station": "Crafting station",
@@ -1025,12 +1065,10 @@
       "hives": "<b>How many beehives a fermenter needs:</b> a mead base takes {honey} honey, a hive makes one honey every {hive, plural, one {{hive} second} other {{hive} seconds}}, and a fermenter turns a base every {ferment, plural, one {{ferment} second} other {{ferment} seconds}}, so one fermenter that never stands idle takes {honey} × {hive} ÷ {ferment} = {hives, plural, one {# hive} other {# hives}}.",
       "head": {
         "mead": "Mead",
-        "effect": "What it does",
-        "base": "Base, at the mead ketill"
+        "effect": "What it does"
       },
       "lasts": "Lasts {minutes} min",
-      "lastsSeconds": "Lasts {seconds} s",
-      "makes": "{count, plural, other {The fermenter makes #}}"
+      "lastsSeconds": "Lasts {seconds} s"
     },
     "stations": {
       "meta": {
@@ -1154,8 +1192,7 @@
       "head": {
         "item": "Item",
         "stats": "Stats",
-        "station": "Station",
-        "materials": "Materials",
+        "recipe": "Recipe",
         "upgrades": "Each upgrade"
       },
       "upgrade": {
@@ -1230,7 +1267,6 @@
         "quality": "Quality up to {value}",
         "set": "Set of {value}"
       },
-      "stationLevel": "{station}, level {level}",
       "noStation": "By hand",
       "season": "Only {from}–{to}"
     },
@@ -1419,7 +1455,6 @@
           "title": "Forge of Potential: where it is and the odds in Valheim — Seed Archive"
         }
       },
-      "title": "Guides",
       "middleHalf": "Middle half",
       "spreadLegend": "The dark mark and the bold number: as a rule. The bar and the brackets: the middle half of seeds.",
       "meadows": "<b>How do I explore the Meadows?</b> <link>Meadows</link>: a home on the shore, the first gear from boar and deer, the bees of the old houses, and Eikthyr's antlers.",

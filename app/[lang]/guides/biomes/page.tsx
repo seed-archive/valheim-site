@@ -1,5 +1,4 @@
-import { GuidesIndex } from "@/components/guides/GuidesIndex";
-import { GUIDE_GROUPS } from "@/lib/guides";
+import { MenuIndex } from "@/components/archive/MenuIndex";
 import { pageMetadata } from "@/lib/metadata";
 
 export function generateMetadata() {
@@ -8,13 +7,5 @@ export function generateMetadata() {
 
 // The Biomes section's contents page: its guides, each in a sentence.
 export default function BiomesPage() {
-  return (
-    <GuidesIndex
-      name="archive.groupBiomes"
-      title="archive.groupBiomes"
-      groups={GUIDE_GROUPS.filter((g) => g.href === "/guides/biomes").map(
-        (g) => ({ entries: g.entries }),
-      )}
-    />
-  );
+  return <MenuIndex href="/guides/biomes" />;
 }

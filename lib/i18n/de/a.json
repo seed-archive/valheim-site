@@ -4,13 +4,45 @@
       "chart": "Diagramm",
       "table": "Tabelle"
     },
+    "crafting": {
+      "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} Nährwert} other {×{n}}}",
+      "oneOf": "Eins von",
+      "kept": "Wird nicht verbraucht",
+      "material": "Ändert das Ergebnis",
+      "byproducts": "Unterwegs bekommst du außerdem",
+      "needs": "benötigt {needs}",
+      "level": "Stationsstufe {level}",
+      "andMore": "{amount} und mehr",
+      "skill": "{skill} {level}",
+      "seconds": "{seconds} s",
+      "work": "Arbeit: {work}",
+      "rawTotal": "Was du sammelst",
+      "tree": "Herstellungsschritte",
+      "madeBy": "Hergestellt aus",
+      "usedIn": "Verwendet in",
+      "more": "und {count} weitere",
+      "home": "Seine Zeile im Katalog",
+      "showMade": "Diese Rezepte anzeigen",
+      "showUsed": "Rezepte damit anzeigen",
+      "close": "Schließen",
+      "have": "Platz {number}",
+      "want": "Was du herstellen möchtest",
+      "station": "Station",
+      "anyStation": "Jede Station",
+      "clear": "Zurücksetzen",
+      "count": "{count, plural, one {# Rezept} other {# Rezepte}}",
+      "showMore": "{count} weitere anzeigen"
+    },
     "title": "Seed Archive",
     "game": "Valheim",
     "home": "Startseite",
     "tools": "Tools",
     "map": "Seed-Karte",
     "account": "Konto",
-    "menu": "Menü",
+    "header": {
+      "menu": "Menü",
+      "submenu": "Menü {name}"
+    },
     "signOut": "Abmelden",
     "unavailable": "Das Archiv konnte nicht gelesen werden.",
     "privacy": "Datenschutz",
@@ -321,6 +353,8 @@
       "legend": {
         "fulingVillages": "Fuling-Dörfer",
         "draugrVillages": "Draugr-Dörfer und Höfe",
+        "northVillages": "Dörfer des Hohen Nordens",
+        "charredFortresses": "Verkohlte Festungen",
         "silver": "Silber",
         "iron": "Sumpfeisen",
         "copper": "Kupfer",
@@ -457,7 +491,6 @@
           "title": "Schmiede des Potenzials: wo sie steht und die Chancen in Valheim — Seed Archive"
         }
       },
-      "title": "Guides",
       "middleHalf": "Mittlere Hälfte",
       "spreadLegend": "Die dunkle Marke und die fette Zahl: in der Regel. Der Balken und die Klammern: die mittlere Hälfte der Seeds.",
       "meadows": "<b>Wie erkunde ich das Grasland?</b> <link>Grasland</link>: ein Zuhause an der Küste, die erste Ausrüstung von Wildschwein und Hirsch, die Bienen der alten Häuser und Eikthyrs Geweih.",
@@ -529,8 +562,6 @@
         "strip_haldor": "Haldor im Streifen",
         "strip_hildir": "Hildir im Streifen",
         "strip_eikthyr": "Eikthyrs Altar im Streifen",
-        "vegetation_start_birches": "Birken im Umkreis von {start} m um den Start",
-        "vegetation_start_oaks": "Eichen im Umkreis von {start} m um den Start",
         "base_copper2": "{veins, plural, one {# Kupferader} other {# Kupferadern}} im Umkreis von {veinsM} m um die Basis",
         "base_sea": "Das Meer im Umkreis von {seaM} m um die Basis",
         "vegetation_base_tin": "Zinn am Ufer im Umkreis von {tin} m um die Basis",
@@ -547,16 +578,17 @@
         "around_theQueen_extractorM": "Ein Ort, der einen Dvergr-Extraktor geben kann, im Umkreis von {extractorM} m um ihr Tor",
         "around_theQueen_root1": "Eine Uralte Wurzel im Umkreis von {rootM} m um ihr Tor",
         "around_fader_fortress4": "{forts, plural, one {# Verkohlte Festung} other {# Verkohlte Festungen}} im Umkreis von {fortsM} m um seinen Altar",
-        "around_fader_morgenHole2": "{morgen, plural, one {# Fauliges Loch} other {# Faulige Löcher}} im Umkreis von {morgenM} m um seinen Altar",
         "around_kall_morkhalla3": "{mork, plural, one {# Mörkhalla} other {# Mörkhalla}} im Umkreis von {morkM} m um seinen Altar",
         "around_kall_hole1": "Die Gewundenen Tunnel im Umkreis von {tunnelsM} m um seinen Altar",
         "strip_bonemass": "Der Altar von Knochenwanst im Streifen",
         "strip_bogWitch": "Die Sumpfhexe im Streifen",
-        "around_bonemass_crypt3": "{crypts, plural, one {# Versunkene Krypta} other {# Versunkene Krypten}} im Umkreis von {cryptsM} m um seinen Altar",
+        "around_kall_leg1": "Ein Bein eines versteinerten Gammeltrolls im Umkreis von {legM} m um seinen Altar",
+        "around_bonemass_crypt2": "{crypts, plural, one {# Versunkene Krypta} other {# Versunkene Krypten}} im Umkreis von {cryptsM} m um seinen Altar",
         "around_bonemass_fireHole1": "Ein Feuerloch der Surtlings im Umkreis von {holesM} m um seinen Altar",
         "region_bonemass_abominationsMet": "Monstrositäten, denen du beim Absuchen seines Sumpflands begegnest (der Wurzelkürass braucht {harness})",
         "around_moder_silver1": "Eine Silberader im Umkreis von {silverM} m um ihren Altar",
         "mistlands_blackCoresMines": "{forgeCores, plural, one {# Schwarzer Kern} other {# Schwarze Kerne}} für die Schwarzschmiede in {forgeCoresMost, plural, one {der Befallenen Mine, die ihrem Tor am nächsten liegt} other {den # Befallenen Minen, die ihrem Tor am nächsten liegen}}",
+        "plains_totemHolders": "{totemHolders, plural, one {# Fuling-Totem} other {# Fuling-Totems}} in {totemHoldersMost, plural, one {dem Fulingdorf oder -außenposten, der seinem Altar am nächsten liegt} other {den # Fulingdörfern und -außenposten, die seinem Altar am nächsten liegen}}",
         "mistlands_fragmentsMines": "{fragments, plural, one {# Siegelbrecherfragment} other {# Siegelbrecherfragmente}} in {fragmentsMost, plural, one {der Befallenen Mine, die ihrem Tor am nächsten liegt} other {den # Befallenen Minen, die ihrem Tor am nächsten liegen}}",
         "region_theQueen_blackCores": "Ständer mit Schwarzen Kernen in ihren Nebellanden",
         "region_bonemass_iron": "Eisenschrott in den Versunkenen Krypten seines Sumpflands (ein Run verbraucht {iron})",
@@ -611,13 +643,12 @@
     "tools": {
       "meta": {
         "title": "Tools für Valheim: Seed-Karte, Seed-Bewertung, Herstellungsbaum, Wind — Seed Archive",
-        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und finde den Namen, der einen Gegenstand an der Schmiede verfeinert."
+        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und sieh, wie viele Exemplare das Verfeinern an der Schmiede kostet."
       },
-      "title": "Tools",
       "map": "<b>Wie sehe ich die Welt eines Seeds?</b> Gib ihn in die <link>Seed-Karte</link> ein.",
       "seedRating": "<b>Taugt mein Seed etwas?</b> Gib ihn in <link>Wie gut ist mein Seed?</link> ein und sieh, wie seine Startinsel, Bossaltäre, Händler und Dungeons im Vergleich zu anderen Welten abschneiden.",
       "craftTree": "<b>Wie viel Holz und Erz braucht mein Run?</b> Schalte im <link>Herstellungsbaum</link> ein, was du bauen wirst.",
-      "forgeName": "<b>Wie verfeinere ich einen Gegenstand an der Schmiede des Potenzials, ohne dass er zerstört wird?</b> Benenne deinen Charakter mit <link>Nidavellir</link>.",
+      "forgeName": "<b>Wie verfeinere ich einen Gegenstand an der Schmiede des Potenzials, ohne dass er zerstört wird?</b> Zähle die Ersatzexemplare mit <link>Nidavellir</link>.",
       "wind": "<b>Aus welcher Richtung weht der Wind?</b> In jeder Welt gleich: Sieh dir jede Stunde des Jahres im Tool <link>Wind</link> an.",
       "bestSeeds": "<b>Mit welchem Seed soll ich anfangen?</b> Wähle einen aus <link>Beste Seeds</link>, sortiert nach der Wertung oder nach dem Biom, das dir wichtig ist."
     },
@@ -634,7 +665,6 @@
         "title": "Datenbank der Gegenstände, Kreaturen und Bau-Objekte in Valheim — Seed Archive",
         "description": "Jede Kreatur, Waffe, jedes Rüstungsteil, Gericht, jeder Met, jedes Material und Bau-Objekt: was es bewirkt, was es kostet und wo du es findest."
       },
-      "title": "Datenbank",
       "group": {
         "world": {
           "meta": {

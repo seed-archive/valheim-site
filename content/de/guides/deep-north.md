@@ -37,7 +37,7 @@ Eine Entscheidung kommt früh. Die Jötnar, die Krigen wie die Hexen, ziehen üb
 
 Von den Versteinerten Gammeltrollen, steinernen Armen und Beinen, halb im Schnee vergraben, und sie sind der schwere Teil des Nordens: Keine Spitzhacke bricht sie, und auch nichts, was hier lebt. Nur die Glutladung tut es: {{emberChargePelts, plural, one {# Robbenpelz} other {# Robbenpelze}}} und {{emberChargeEmbers}} Glut vom Scheiterhaufen ergeben an einer Werkbank {{emberCharges}} Stück davon. Die Robben liegen am Ufer und wehren sich nie, also sind die Pelze die leichte Hälfte; die Glut ist die Hälfte, die du mitbringen musstest.
 
-Ein Teil des Gerölls ist Versteinertes Gewebe, und der Hochofen schmilzt es zu Blutgold. Ein Bein enthält etwa {{tissueLeg}} Gewebe und ein Arm {{tissueArm}}, also ist ein Bein jeder Schlüssel, den du brauchst. Der nächste Versteinerte Gammeltroll liegt in der Regel {{kallFracM}} m von Kalls Tor entfernt.
+Ein Teil des Gerölls ist Versteinertes Gewebe, und der Hochofen schmilzt es zu Blutgold. Ein Bein enthält etwa {{tissueLeg}} Gewebe und ein Arm nur {{tissueArm}}, und jedes Stück Gewebe ist ein Barren, also zerbrich ein Bein: Eines gibt die {{dnBloodgold}} Barren aller {{dnKeys}} Schlüssel in {{legKeysShare}} % der Fälle, und ein Arm füllt nur den Rest auf. Das nächste Bein liegt in der Regel {{kallLegM}} m von Kalls Tor entfernt ({{kallLegMLow}}–{{kallLegMHigh}} m bei der mittleren Hälfte der Seeds).
 
 Gewebe und Blutgold passieren kein hölzernes Portal. Also werden der Hochofen und die Schwarzschmiede hier gebaut, bei deinem Lager, und der Portalstein, auf Boden gesetzt, von dem der Schnee geräumt wurde, ist das, was diese Werkstatt mit deinem Zuhause verbindet.
 
@@ -45,7 +45,7 @@ Gewebe und Blutgold passieren kein hölzernes Portal. Also werden der Hochofen u
 
 Unter einer leeren Halle aus Holz. Die Dörfer des Hohen Nordens stehen nahe bei den Tunneln oder nahe beieinander, also heißt ein Dorf in Sicht, dass ein Eingang nah ist; der Hohe Norden um Kall enthält in der Regel {{kallTunnelsIn}} Gewundene Tunnel, {{kallTunnelsNear}} davon innerhalb von {{bossNearM}} m um sein Tor.
 
-Die Gussform des Verschnörkelten Schlüssels liegt unten. Der Augenlose lässt sie bei {{eyelessMouldChance}} % seiner Tode fallen; er erwacht erst, wenn du nahe kommst, also wählst du den Moment. Sein erster Tod startet die Überfälle der Augenlosen auf dein Lager. Das Geröll und die Kleiderschrankschächte der Tunnel enthalten ebenfalls Gussformen, und Eisenschrott, und ein Schacht ruft so lange Elaking, bis er zerbrochen ist: Zerbrich jeden, an dem du vorbeikommst.
+Die Gussform des Verschnörkelten Schlüssels liegt unten. Der Augenlose lässt sie bei {{eyelessMouldChance}} % seiner Tode fallen; er erwacht erst, wenn du nahe kommst, also wählst du den Moment. Sein erster Tod startet die Überfälle der Augenlosen auf dein Lager. Das Geröll und die Kleiderschrankschächte der Tunnel enthalten ebenfalls Gussformen, und Eisenschrott. Jede Quelle einmal genommen, gibt ein Tunnel in der Regel {{tunnelMoulds}} Gussformen, und die {{dnKeys}}, die die Schlüssel verlangen, bei {{tunnelThreeMoulds}} % der Tunnel, also brauchst du keinen zweiten. Ein Schacht ruft so lange Elaking, bis er zerbrochen ist, und jeder Elaking lässt bei {{elakingMouldChance}} % eine Gussform fallen: Zerbrich jeden Schacht, an dem du vorbeikommst, außer dir fehlen Gussformen. Dann lass einen stehen und töte, was er ruft; etwa {{shaftMouldKills}} Elaking geben alle {{dnKeys}}.
 
 ## Wie viel brauche ich für die Verschnörkelten Schlüssel?
 
@@ -79,7 +79,7 @@ Alle {{kallMorkhallaNeed}} stehen bei {{kallMorkhallaNear}} % der Seeds innerhal
 
 ## Muss ich für das Blut zurück in den Süden?
 
-Ja. Keine Mörkhalla enthält das Blut, das Kalls Tor verlangt. Wenn du das Bösartige Eis einer Mörkhalla zerbrichst, wird eine Jötnar-Invasion in einem der mittleren Länder losgelassen, im Grasland, im Düsterwald, im Sumpfland, im Gebirge oder in den Ebenen, und der Kern der Invasion zerbricht zu einem Bösen Blut. Wo sie landet, wird in dem Moment ausgelost, in dem das Eis zerbricht, also kann dir kein Seed das im Voraus sagen; die eigenen Grenzen des Spiels sind diese:
+Ja. Keine Mörkhalla enthält das Blut, das Kalls Tor verlangt. Wenn du das Bösartige Eis einer Mörkhalla zerbrichst, wird eine Jötnar-Invasion in einem der mittleren Länder losgelassen, im Grasland, im Düsterwald, im Sumpfland, im Gebirge oder in den Ebenen, und der Kern der Invasion zerbricht zu einem Bösen Blut. Wo sie landet, wird in dem Moment ausgelost, in dem das Eis zerbricht, also kann dir kein Seed das im Voraus sagen. Sie landet immer auf trockenem, ziemlich ebenem Boden oberhalb des Ufers, und die eigenen Grenzen des Spiels sind diese:
 
 | Eine Jötnar-Invasion | m |
 |---|---|

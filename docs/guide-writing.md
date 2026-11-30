@@ -4,7 +4,7 @@ The owner, 2026-11-21, after reading half of the Meadows guide: "write the guide
 rewrite every page". Draft 2 followed a full second reading: all seventeen guides with their 167 tables, the
 questions the guides were built from, and the Valheim generator's notes on how the game is played. Draft 3 is that
 plan as the owner and the session agreed it the same day, point by point. Once approved, its rules replace the
-conflicting ones in `.claude/rules/site-text.md` and `docs/guides.md`.
+conflicting ones in `.claude/rules/site-voice.md` and `docs/guides.md`.
 
 ## Agreed with the owner
 

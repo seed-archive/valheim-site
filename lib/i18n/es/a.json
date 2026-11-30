@@ -4,13 +4,45 @@
       "chart": "Gráfico",
       "table": "Tabla"
     },
+    "crafting": {
+      "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} de nutrición} other {×{n}}}",
+      "oneOf": "Uno de",
+      "kept": "No se gasta",
+      "material": "Cambia el producto",
+      "byproducts": "Por el camino también obtienes",
+      "needs": "requiere {needs}",
+      "level": "nivel de la estación {level}",
+      "andMore": "{amount} o más",
+      "skill": "{skill} {level}",
+      "seconds": "{seconds} s",
+      "work": "Trabajo: {work}",
+      "rawTotal": "Lo que hay que recolectar",
+      "tree": "Pasos de fabricación",
+      "madeBy": "Se fabrica con",
+      "usedIn": "Se usa en",
+      "more": "y {count} más",
+      "home": "Su fila en el catálogo",
+      "showMade": "Mostrar estas recetas",
+      "showUsed": "Mostrar recetas con él",
+      "close": "Cerrar",
+      "have": "Espacio {number}",
+      "want": "Lo que quieres fabricar",
+      "station": "Estación",
+      "anyStation": "Cualquier estación",
+      "clear": "Borrar",
+      "count": "{count, plural, one {# receta} other {# recetas}}",
+      "showMore": "Mostrar {count} más"
+    },
     "title": "Seed Archive",
     "game": "Valheim",
     "home": "Inicio",
     "tools": "Herramientas",
     "map": "Mapa de semillas",
     "account": "Cuenta",
-    "menu": "Menú",
+    "header": {
+      "menu": "Menú",
+      "submenu": "Menú de {name}"
+    },
     "signOut": "Cerrar sesión",
     "unavailable": "No se pudo leer el archivo.",
     "privacy": "Privacidad",
@@ -84,13 +116,12 @@
     "tools": {
       "meta": {
         "title": "Herramientas para Valheim: mapa de semillas, evaluación de semillas, árbol de fabricación, viento — Seed Archive",
-        "description": "Mira el mundo entero de una semilla, evalúala, cuenta la madera y el mineral que pide lo que construyes, consulta el viento a cualquier hora y encuentra el nombre que mejora un objeto en la forja."
+        "description": "Mira el mundo entero de una semilla, evalúala, cuenta la madera y el mineral que pide lo que construyes, consulta el viento a cualquier hora y mira cuántas copias cuesta mejorar un objeto en la forja."
       },
-      "title": "Herramientas",
       "map": "<b>¿Cómo veo el mundo de una semilla?</b> Escríbela en el <link>Mapa de semillas</link>.",
       "seedRating": "<b>¿Mi semilla sirve de algo?</b> Escríbela en <link>¿Es buena mi semilla?</link> y mira cómo quedan su isla inicial, los altares de los jefes, los comerciantes y las mazmorras frente a otros mundos.",
       "craftTree": "<b>¿Cuánta madera y cuánto mineral necesita mi partida?</b> Activa lo que vayas a construir en el <link>Árbol de fabricación</link>.",
-      "forgeName": "<b>¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?</b> Ponle nombre a tu personaje en <link>Nidavellir</link>.",
+      "forgeName": "<b>¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?</b> Cuenta las copias de repuesto en <link>Nidavellir</link>.",
       "wind": "<b>¿Hacia dónde sopla el viento?</b> Igual en todos los mundos: mira cualquier hora del año en la herramienta <link>Viento</link>.",
       "bestSeeds": "<b>¿Con qué semilla empiezo?</b> Elige una de las <link>Mejores semillas</link>, ordenadas por la puntuación o por el bioma que te importa."
     },
@@ -119,8 +150,6 @@
         "strip_haldor": "Haldor en la franja",
         "strip_hildir": "Hildir en la franja",
         "strip_eikthyr": "Altar de Eikthyr en la franja",
-        "vegetation_start_birches": "Abedules a menos de {start} m del inicio",
-        "vegetation_start_oaks": "Robles a menos de {start} m del inicio",
         "base_copper2": "{veins, plural, one {# yacimiento de cobre} other {# yacimientos de cobre}} a menos de {veinsM} m de la base",
         "base_sea": "El mar a menos de {seaM} m de la base",
         "vegetation_base_tin": "Estaño en la orilla a menos de {tin} m de la base",
@@ -137,16 +166,17 @@
         "around_theQueen_extractorM": "Un lugar que puede dar un Extractor Dvergr a menos de {extractorM} m de su puerta",
         "around_theQueen_root1": "Una raíz de Yggdrasil a menos de {rootM} m de su puerta",
         "around_fader_fortress4": "{forts, plural, one {# fortaleza carbonizada} other {# fortalezas carbonizadas}} a menos de {fortsM} m de su altar",
-        "around_fader_morgenHole2": "{morgen, plural, one {# agujero pútrido} other {# agujeros pútridos}} a menos de {morgenM} m de su altar",
         "around_kall_morkhalla3": "{mork, plural, other {# Mörkhalla}} a menos de {morkM} m de su altar",
         "around_kall_hole1": "Los Túneles serpenteantes a menos de {tunnelsM} m de su altar",
+        "around_kall_leg1": "Una pierna de gammeltrol petrificado a menos de {legM} m de su altar",
         "strip_bonemass": "Altar de Tuétano en la franja",
         "strip_bogWitch": "La bruja del pantano en la franja",
-        "around_bonemass_crypt3": "{crypts, plural, one {# cripta hundida} other {# criptas hundidas}} a menos de {cryptsM} m de su altar",
+        "around_bonemass_crypt2": "{crypts, plural, one {# cripta hundida} other {# criptas hundidas}} a menos de {cryptsM} m de su altar",
         "around_bonemass_fireHole1": "Un agujero de fuego de surtlings a menos de {holesM} m de su altar",
         "region_bonemass_abominationsMet": "Abominaciones encontradas al recorrer su Pantano (la Coraza de raíces necesita {harness})",
         "around_moder_silver1": "Una veta de plata a menos de {silverM} m de su altar",
         "mistlands_blackCoresMines": "{forgeCores, plural, one {# núcleo negro} other {# núcleos negros}} para la forja negra en {forgeCoresMost, plural, one {la mina infestada más cercana a su puerta} other {las # minas infestadas más cercanas a su puerta}}",
+        "plains_totemHolders": "{totemHolders, plural, one {# tótem fuling} other {# tótems fuling}} en {totemHoldersMost, plural, one {la aldea o el puesto fuling más cercano a su altar} other {las # aldeas y puestos fuling más cercanos a su altar}}",
         "mistlands_fragmentsMines": "{fragments, plural, one {# fragmento del rompedor de sellos} other {# fragmentos del rompedor de sellos}} en {fragmentsMost, plural, one {la mina infestada más cercana a su puerta} other {las # minas infestadas más cercanas a su puerta}}",
         "region_theQueen_blackCores": "Soportes de núcleos negros en sus Tierras Nubladas",
         "region_bonemass_iron": "Chatarra en las criptas hundidas de su Pantano (una partida gasta {iron})",
@@ -438,6 +468,8 @@
       "legend": {
         "fulingVillages": "Aldeas fuling",
         "draugrVillages": "Aldeas y granjas draugr",
+        "northVillages": "Aldeas del Norte profundo",
+        "charredFortresses": "Fortalezas carbonizadas",
         "silver": "Plata",
         "iron": "Hierro del pantano",
         "copper": "Cobre",
@@ -510,7 +542,6 @@
         "title": "Base de datos de objetos, criaturas y piezas de construcción en Valheim — Seed Archive",
         "description": "Cada criatura, arma, pieza de armadura, plato, hidromiel, material y pieza de construcción: qué hace, qué pide y dónde encontrarlo."
       },
-      "title": "Base de datos",
       "group": {
         "world": {
           "meta": {
@@ -621,7 +652,6 @@
           "title": "Forja del Potencial: dónde está y las probabilidades en Valheim — Seed Archive"
         }
       },
-      "title": "Guías",
       "middleHalf": "Mitad central",
       "spreadLegend": "La marca oscura y el número en negrita: por lo general. La barra y los corchetes: la mitad central de las semillas.",
       "meadows": "<b>¿Cómo exploro las Praderas?</b> <link>Praderas</link>: un hogar en la costa, el primer equipo de jabalí y ciervo, las abejas de las casas viejas y las astas de Eikthyr.",

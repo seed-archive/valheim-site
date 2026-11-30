@@ -505,7 +505,7 @@ reader (a group of players in a multiplayer world may be «ihr» only inside a s
   Namen», «Bewerte», «Zeig die Karte», «Wähle», «Schalte aus», «Nimm», «Sieh dir … an».
 - The bold questions of a page are the reader's own, in the first person: «Wie gut ist mein Seed?», «Wie viel Holz
   und Erz braucht mein Run?».
-- The rule "told to the reader as you" (`.claude/rules/site-text.md`) becomes «du».
+- The rule "told to the reader as you" (`.claude/rules/site-voice.md`) becomes «du».
 
 ## 4. Style
 
