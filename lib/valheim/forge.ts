@@ -1,9 +1,10 @@
 // The Forge of Potential's odds, for the guide's `{{name}}` numbers (the game's
 // upgrade idols, `Upgrader0Weapon` to `Upgrader7Armor`: every one has
 // `m_upgradeChance` 0.65, `m_breakChance` 1 and
-// `m_breakReturnIngreientsAmount` 0.35; `InventoryGui`'s upgrader roll).
+// `m_breakReturnIngreientsAmount` 0.65; `InventoryGui`'s upgrader roll). The
+// return is the game's 32-bit float, so a sum is multiplied as the game does.
 const UPGRADE_CHANCE = 0.65;
-const BREAK_RETURN = 0.35;
+const BREAK_RETURN = Math.fround(0.65);
 
 // How much of one material a recipe asks for to reach `level`
 // (`Piece.Requirement.GetAmount`): its amount at level 1, else
@@ -23,14 +24,34 @@ export function multiplier(level: number): number {
   return level >= 4 ? 4 + (level - 4) / 2 : level - 1;
 }
 
+// What a break counts of one material for an item at `level`: the amount of
+// every level from 1 to `level`, the forge's levels by the workbench's rule
+// too (`InventoryGui`, the upgrader's break, `Requirement.GetAmount`).
+export function breakSum(
+  r: { amount: number; perLevel: number },
+  level: number,
+): number {
+  let sum = 0;
+  for (let l = 1; l <= level; l++) {
+    sum += amountAt(r, l);
+  }
+  return sum;
+}
+
+// `Mathf.RoundToInt`: a half rounds to the even neighbour.
+const roundToInt = (x: number) => {
+  const down = Math.floor(x);
+  const rest = x - down;
+  return rest > 0.5 || (rest === 0.5 && down % 2 !== 0) ? down + 1 : down;
+};
+
 // What a break at the Forge of Potential gives back of one material, for an
-// item at `level` (`InventoryGui`, the upgrader's break; Tested 2026-11-23 on an
-// Iron Mace at 4): `ceil((amount at 1 + amount at level) × 0.35)`.
+// item at `level`: `RoundToInt(breakSum × 0.65)`.
 export function breakReturn(
   r: { amount: number; perLevel: number },
   level: number,
 ): number {
-  return Math.ceil((amountAt(r, 1) + amountAt(r, level)) * BREAK_RETURN);
+  return roundToInt(Math.fround(breakSum(r, level) * BREAK_RETURN));
 }
 
 // Everything an item at `level` took of one material: its craft and each

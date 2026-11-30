@@ -1,6 +1,6 @@
 # Forja del Potencial
 
-**¿Puedo mejorar mi equipo más allá de su último nivel?** Sí, en la Forja del Potencial: un intento sube un objeto un nivel o lo destruye, lo decide el nombre de tu personaje, y el nombre correcto nunca lo destruye.
+**¿Puedo mejorar mi equipo más allá de su último nivel?** Sí, en la Forja del Potencial: un intento sube un objeto un nivel o lo destruye, y las destrucciones pueden caer en copias de repuesto, así que el objeto que te quedas nunca se destruye.
 
 ## ¿Dónde está la Forja del Potencial?
 
@@ -22,34 +22,31 @@ Un intento sube el objeto un nivel el {{success}} % de las veces y lo destruye e
 
 ## ¿Qué recupero cuando se rompe?
 
-Mucho menos de lo que pusiste. De cada material, el juego suma lo que pidió el primer nivel del objeto a lo que pide su nivel actual, y te devuelve el {{returned}} % de esa suma, redondeado hacia arriba. Todos los niveles intermedios se pierden, y también el objeto y su ídolo.
+Más de lo que temes. De cada material, el juego suma lo que pide cada nivel del objeto, del primero al actual, y te devuelve el {{returned}} % de esa suma, redondeado al más cercano. El objeto y su ídolo se pierden.
 
 Lo que un nivel «pide» no se duplica cada vez. Una receta indica, para cada material, una cantidad para fabricar y una cantidad por nivel; una mejora cuesta la cantidad por nivel multiplicada por un paso, y el paso es el nivel menos uno hasta el nivel 3, luego 4 en el nivel 4, y medio paso más por cada nivel después. Así que el coste se duplica del nivel 3 al nivel 4 y luego crece solo medio paso por nivel. La tabla de la Espada de hierro muestra cada nivel, su paso y su coste, y luego lo que se recupera.
 
 Figure: breakReturn
 
-Así que una rotura cuesta más cuanto más alto está el objeto: cada nivel entre el primero y el último se pierde entero. Esa es la pérdida que te ahorra el nombre correcto.
+Así que cuanto más alto está el objeto, más devuelve una rotura: cuentan incluso los niveles de la forja, que solo costaron ídolos. Lo que se pierde para siempre es el objeto y cada ídolo que gastó en la subida. Para eso sirven las copias de repuesto de más abajo.
 
 ## ¿Es suerte?
 
-No. El juego saca el resultado de tu primer intento con un objeto en un nivel a partir de tres cosas: el nombre de tu personaje, el objeto y el nivel al que apuntas. Nada más entra en juego: ni tu habilidad, ni el mundo, ni la hora. Tras cada intento, el juego pasa ese objeto y ese nivel a su siguiente tirada y lo guarda con el personaje, así que recargar el mundo no cambia nada, y otro personaje, con otro nombre, obtiene otras respuestas para el mismo objeto.
+No. El juego saca el resultado de tu primer intento con un objeto en un nivel a partir de tres cosas: el segundo en que se creó tu personaje, el objeto y el nivel al que apuntas. El segundo es el que marcaba el reloj de tu ordenador cuando creaste el personaje, guardado en su partida. Nada más entra en juego: ni el nombre, ni tu habilidad, ni el mundo, ni la hora del intento. Tras cada intento, el juego pasa ese objeto y ese nivel a su siguiente tirada y lo guarda con el personaje, así que recargar el mundo no cambia nada, y otro personaje, creado en otro segundo, obtiene otras respuestas para el mismo objeto.
 
-Así que el primer intento se conoce antes de pulsar el botón, si conoces el nombre. Nosotros lo conocemos: la herramienta [Nidavellir](/tools/nidavellir) toma un objeto y un paso, hasta el nivel {{top}}, y da los nombres cuyo primer intento lo sube.
+Así que el primer intento se conoce antes de pulsar el botón, si sabes cuándo se creó el personaje. El juego te lo dice: inícialo con la opción de lanzamiento `-console`, pulsa F5 en tu mundo y escribe `stats`; la línea Created es la hora. La herramienta [Nidavellir](/tools/nidavellir) toma esa hora y un objeto, y muestra la escalera que ese personaje sube hasta el nivel {{top}}: cada intento de cada paso, en orden.
 
 ## ¿Cómo subo un objeto sin romperlo?
 
-Un paso cada vez, cada uno con un personaje nuevo propio. Tu personaje principal recolecta; los nuevos solo llevan el objeto a la forja.
+Con copias de repuesto, subiendo una escalera. Un intento pertenece al nivel al que apunta, no a la copia que lo hace: sea cual sea la copia del objeto que intenta 4 → 5, se lleva el siguiente intento de ese paso. Así un intento que destruye se gasta en una copia de repuesto, y el bueno queda para la copia que sigue. La copia de repuesto debe estar donde empieza el paso: una copia de nivel 1 gasta solo los intentos de 1 → 2, y un intento que destruye en 6 → 7 solo lo gasta una copia de nivel 6. Por eso todas las copias suben juntas.
 
-1. Sube el objeto a su último nivel de la forma habitual, con tu personaje principal.
-2. Llena un cofre en tu base para el nuevo: el objeto, un ídolo de su nivel, un juego de los ingredientes de la receta y ropa lo bastante abrigada para la Montaña.
-3. En la herramienta [Nidavellir](/tools/nidavellir), elige el objeto y el siguiente paso, y crea un personaje nuevo con uno de los nombres que da, escrito exactamente, mayúsculas incluidas.
-4. Entra con él en tu mundo, vacía el cofre y pasa junto a la estación de trabajo que fabrica el objeto, la del nivel que pide su receta.
-5. Ve a la forja y pulsa el botón una vez.
-6. Devuelve todo al cofre. Para el siguiente nivel, vuelve a preguntar a la herramienta y crea el siguiente personaje.
+1. Crea un personaje nuevo para la forja. Si lees su hora de creación con `stats`, la herramienta [Nidavellir](/tools/nidavellir) dice cuántas copias hacer y cuántos ídolos llevar, y dibuja la escalera; cada personaje tiene la suya, así que crea unos cuantos, consulta cada uno y sube con la más barata. Sin la hora el método es el mismo, solo que no conoces la cuenta de antemano: lleva más copias de las que crees.
+2. Con tu personaje principal, haz las copias y sube cada una a su último nivel de la forma habitual.
+3. Llena un cofre en tu base: las copias, los ídolos, un juego de los ingredientes de la receta y ropa lo bastante abrigada para la Montaña.
+4. Con el personaje nuevo, vacía el cofre y pasa junto a la estación de trabajo que fabrica el objeto, la del nivel que pide su receta.
+5. En la forja, cada copia intenta el primer paso una vez: unas se destruyen, las demás suben. Cada copia que subió intenta el paso siguiente una vez, y así sucesivamente. El último paso deja un objeto en el nivel {{top}}.
 
-Un nombre vale para el primer intento de cada objeto en cada nivel, y los intentos de un nivel nunca tocan los de otro; pero un nombre que sube un paso rara vez sube el siguiente, así que la herramienta da un nombre por paso. Un segundo intento del mismo objeto en el mismo nivel es una tirada nueva, y la herramienta ya no la conoce.
-
-Así que un personaje nunca aprende el camino hacia arriba. Cada nivel lleva su propia cuenta de intentos: una segunda copia del mismo objeto llega a cada nivel en su segundo intento, y puede romperse en un nivel que la primera copia superó. Un nombre que llevó una copia hasta el nivel {{top}} puede destruir la siguiente en el primer paso. Cada copia sube con personajes nuevos, uno por paso. Borra el personaje y créalo de nuevo con el mismo nombre, y sus intentos empiezan de cero: el primer intento es el mismo que antes.
+Los intentos de un paso llegan en el orden que muestra la escalera, sea cual sea la copia que los hace, y los intentos de un nivel nunca tocan los de otro, así que la cuenta vale mientras este mismo personaje haga todos los intentos. Un personaje borrado y creado de nuevo es un personaje nuevo, creado en un segundo nuevo, con una escalera nueva.
 
 ## ¿Por qué el personaje nuevo necesita los ingredientes?
 
@@ -61,6 +58,6 @@ A través del mundo, no del personaje: lo que lleva un personaje va adonde vaya 
 
 ## ¿Qué objeto debería traer?
 
-El equipo de tu último bioma es el que vale la pena subir: cualquier cosa más vieja la guardarás antes de que sus niveles de más compensen. Con un nombre de la herramienta, el intento en sí no cuesta nada salvo el ídolo, así que el viaje se planea en torno a los ídolos, uno por cada paso.
+El equipo de tu último bioma es el que vale la pena subir: cualquier cosa más vieja la guardarás antes de que sus niveles de más compensen. Un intento no cuesta nada salvo el ídolo, así que el viaje se planea en torno a los ídolos y las copias de repuesto, un ídolo por cada intento.
 
 Lo que añade un nivel a cada objeto está en su fila, bajo Cada mejora, en [Armas](/catalog/weapons), [Báculos](/catalog/staffs) y [Armaduras](/catalog/armour).
