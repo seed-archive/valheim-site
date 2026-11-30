@@ -18,6 +18,7 @@ import {
   TOP_LEVEL,
   amountAt,
   breakReturn,
+  breakSum,
   multiplier,
   putIn,
 } from "@/lib/valheim/forge";
@@ -143,8 +144,7 @@ async function ReturnTable({ item, name }: { item: Item; name: GameName }) {
               {item.resources.map((r) => (
                 <TableCell key={r.key}>
                   {t("sum", {
-                    first: amountAt(r, 1),
-                    at: amountAt(r, l),
+                    total: breakSum(r, l),
                     pct: FORGE.returned,
                   })}{" "}
                   <b>{breakReturn(r, l)}</b>

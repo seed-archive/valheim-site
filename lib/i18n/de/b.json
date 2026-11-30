@@ -500,34 +500,45 @@
         "idolOnly": "Ab Stufe {from}, an der Schmiede des Potenzials: ein Götze pro Versuch, kein Material. Die grauen Zahlen sind, was die Werkbank für die Stufe verlangen würde; du zahlst sie nie, aber eine Zerstörung wird nach ihnen berechnet.",
         "breaks": "Wenn er zerstört wird",
         "breaksAt": "auf Stufe {level}",
-        "sum": "({first} + {at}) × {pct} % →",
+        "sum": "{total} × {pct} % →",
         "note": "Eine Zerstörung auf {top} gibt also mehr zurück als eine auf {max}, obwohl der Gegenstand nicht mehr Material gekostet hat."
       }
     },
     "forgeName": {
       "meta": {
-        "title": "Schmiede des Potenzials ohne Zerstörung: wähle einen Namen in Valheim — Seed Archive",
-        "description": "Wähle an der Schmiede des Potenzials einen Götzen, einen Gegenstand und einen Schritt und erhalte die Charakternamen, deren erster Versuch ihn aufwertet, statt ihn zu zerstören."
+        "title": "Schmiede des Potenzials ohne Zerstörung: wie viele Exemplare dein Charakter braucht in Valheim — Seed Archive",
+        "description": "Wähle einen Gegenstand für die Schmiede des Potenzials und sieh, wie viele Ersatzexemplare und Götzen ein Gegenstand auf Stufe 10 kostet und welche Versuche zerstören, für deinen Charakter."
       },
       "title": "Nidavellir",
-      "subtitle": "In der nordischen Mythologie ist Nidavellir die Heimat der Zwerge, wo die Brüder Sindri und Brokkr Thors Hammer Mjölnir schmiedeten. Hier ist es der Ort, an dem du den Namen findest, der deinen Gegenstand schmiedet, ohne ihn zu zerstören.",
+      "subtitle": "In der nordischen Mythologie ist Nidavellir die Heimat der Zwerge, wo die Brüder Sindri und Brokkr Thors Hammer Mjölnir schmiedeten. Hier ist es der Ort, an dem du planst, wie dein Charakter einen Gegenstand verfeinert, ohne ihn zu verlieren.",
       "question": "Wie werte ich einen Gegenstand an der Schmiede des Potenzials auf, ohne ihn zu zerstören?",
-      "again": "Ein Name ist kein Glücksbringer: für ein zweites Exemplar desselben Gegenstands ist jede Stufe sein zweiter Versuch und kann zerstören, wo das erste Exemplar aufstieg. Jedes Exemplar braucht eigene, frische Charaktere.",
-      "answer": "Gib dem Charakter, der den Knopf drückt, den richtigen Namen. Den ersten Versuch der Schmiede mit einem Gegenstand auf einer Stufe entscheidet allein der Name des Charakters, also wähle den Götzen, den Gegenstand und den Schritt und nimm einen Namen, dessen erster Versuch ihn aufwertet.",
-      "guide": "Was zur Schmiede gehört, was ein Versuch kostet und warum ein Name entscheidet, steht im Guide <link>Schmiede des Potenzials</link>.",
+      "answer": "Lass die Zerstörungen Ersatzexemplare treffen. Ein Versuch gehört zu dem Schritt, auf den er zielt, nicht zu dem Exemplar, das ihn macht, also steig mit mehreren Exemplaren zugleich auf: wähle den Gegenstand und sieh mit dem Erstellungsdatum deines Charakters, wie viele Exemplare und Götzen ein Gegenstand an der Spitze kostet und welche Versuche zerstören.",
+      "guide": "Was zur Schmiede gehört, was ein Versuch kostet und was ihn entscheidet, steht im Guide <link>Schmiede des Potenzials</link>.",
       "idol": "Götze",
       "item": "Gegenstand",
-      "step": "Schritt",
       "stepLevel": "{from} → {to}",
-      "find": "Finde Namen",
-      "finding": "Suche…",
-      "ingredients": "Zutaten ansehen",
-      "names": "Namen, deren erster Versuch ihn auf Stufe {to} hebt:",
+      "created": "Erstellt am",
+      "createdError": "Gib Datum und Uhrzeit sekundengenau an, so wie stats sie zeigt",
+      "createdOptional": "Optional: ohne sie bekommst du den Weg, aber nicht die Zahl",
+      "noTime": "Ohne das Erstellungsdatum des Charakters ist die Zahl unbekannt, aber der Weg ist derselbe: mach Ersatzexemplare von „{item}“ auf Stufe {from}, versuche es auf jedem Schritt mit jedem Exemplar, nimm die aufgestiegenen zum nächsten Schritt mit und hör auf, wenn eines Stufe {top} erreicht. Die Schritte stehen unten.",
+      "step": "Schritt",
+      "copies": "Exemplare",
+      "tries": "Der Versuch jedes Exemplars, der Reihe nach",
+      "need": "Um ein „{item}“ auf Stufe {top} zu bringen, mach <b>{copies, plural, one {# Exemplar} other {# Exemplare}} auf Stufe {from}</b> und nimm <b>{idols, plural, one {# Götzen} other {# Götzen}}</b> mit.",
+      "show": "Anzeigen",
+      "showing": "Rechne…",
+      "up": "Steigt",
+      "broken": "Zerstört",
+      "where": "<b>Wo du die Uhrzeit findest.</b> Starte Valheim mit der Startoption <b>-console</b> (in Steam: Eigenschaften des Spiels, Startoptionen), betritt mit dem Charakter eine Welt, drück <b>F5</b> und tippe <b>stats</b>. Die Zeile Created nennt Datum und Uhrzeit sekundengenau: gib dieselben unten an. Es ist die Uhrzeit deines Computers, also gilt die Leiter auf dem Computer, auf dem der Charakter spielt. Keine Konsole? Lass die Uhrzeit leer: der Weg ist derselbe, nur die Zahl ist unbekannt.",
       "how": {
-        "title": "Wie du einen Gegenstand mit einem Namen aufwertest",
-        "lead": "Ein Schritt, ein frischer Charakter mit einem Namen von oben, genau so geschrieben. Er nimmt den Gegenstand, seinen Götzen, die Zutaten des Rezepts und warme Kleidung aus einer Truhe in deiner Basis, geht an der Station vorbei, die den Gegenstand herstellt, und drückt einmal den Knopf der Schmiede. Ein Name gilt für den ersten Versuch jedes Gegenstands auf jeder Stufe; lösch den Charakter und leg ihn neu an, und seine Versuche beginnen von vorn.",
-        "why": "Warum die Zutaten: die Schmiede listet nur die Rezepte, die ein Charakter kennt, und ein frischer lernt ein Rezept, indem er alle seine Zutaten hält und an seiner Station steht.",
-        "steps": "Jeder Schritt, von den Stationen bis zum Namen, steht im Abschnitt <steps>Wie werte ich einen Gegenstand auf, ohne ihn zu zerstören?</steps> des Guides, und die Zutaten, die das Rezept jedes Gegenstands verlangt, die, die in die Truhe kommen, stehen in der <catalog>Datenbank</catalog>."
+        "title": "Wie du die Leiter hinaufsteigst",
+        "make": "Mach die Exemplare und werte jedes an seiner Station bis zur letzten Stufe auf.",
+        "chest": "Leg die Exemplare, die Götzen und die Zutaten des Rezepts in eine Truhe; der Charakter für die Schmiede nimmt sie heraus und geht an der Station des Gegenstands vorbei.",
+        "climb": "An der Schmiede versucht jedes Exemplar den ersten Schritt einmal: die durchgestrichenen werden zerstört, die abgehakten steigen auf.",
+        "next": "Jedes aufgestiegene Exemplar versucht den nächsten Schritt. Der letzte Schritt lässt einen Gegenstand an der Spitze.",
+        "cheapest": "Jeder Charakter hat seine eigene Leiter: leg ein paar an, schau jeden nach und steig mit der billigsten auf.",
+        "why": "Ein Versuch gehört zu seinem Schritt, nicht zum Exemplar, also muss ein Ersatzexemplar dort stehen, wo der Schritt beginnt: ein Exemplar auf Stufe 1 nimmt nie einen Versuch von 6 → 7.",
+        "steps": "Der ganze Weg steht im Abschnitt <steps>Wie werte ich einen Gegenstand auf, ohne ihn zu zerstören?</steps> des Guides; die Zutaten in der <catalog>Datenbank</catalog>."
       }
     },
     "materials": {
@@ -571,6 +582,7 @@
         "effect": "Was er bewirkt"
       },
       "lasts": "Hält {minutes} min",
-      "lastsSeconds": "Hält {seconds} s"    }
+      "lastsSeconds": "Hält {seconds} s"
+    }
   }
 }

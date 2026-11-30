@@ -24,74 +24,60 @@ export function camp(seed, _world, x, y) {
 }
 
 /**
- * The forge tool: up to `count` character names whose first Forge of Potential try raises `item` from every level
- * `from` to `to`, one a line.
+ * The forge tool: for the character created at the given local time (as the game's `stats` prints it), how it takes
+ * `item` from `from` to `to` with spare copies. Step by step upward: the count of tries, then each try, 1 raises the
+ * copy and 0 breaks it.
+ * @param {number} year
+ * @param {number} month
+ * @param {number} day
+ * @param {number} hour
+ * @param {number} minute
+ * @param {number} second
  * @param {string} item
  * @param {number} from
  * @param {number} to
- * @param {number} count
- * @returns {string}
+ * @returns {Uint32Array}
  */
-export function forgeNames(item, from, to, count) {
-  let deferred5_0;
-  let deferred5_1;
-  try {
-    const val2 = +from;
-    const val3 = +to;
-    const val4 = +count;
-    const ptr0 = passStringToWasm0(
-      item,
-      wasm.__wbindgen_malloc,
-      wasm.__wbindgen_realloc,
-    );
-    const len0 = WASM_VECTOR_LEN;
-    const ret = wasm.forgeNames(ptr0, len0, val2, val3, val4);
-    deferred5_0 = ret[0];
-    deferred5_1 = ret[1];
-    return getStringFromWasm0(ret[0], ret[1]);
-  } finally {
-    wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
-  }
-}
-
-/**
- * The forge tool: for `name`, 1 or 0 for each of the first `tries` tries of `item` at `level` (1 raises it).
- * @param {string} name
- * @param {string} item
- * @param {number} level
- * @param {number} tries
- * @returns {Uint8Array}
- */
-export function forgeTries(name, item, level, tries) {
-  const val3 = +level;
-  const val4 = +tries;
-  let ptr0, len0, ptr1, len1;
-  try {
-    ptr0 = passStringToWasm0(
-      name,
-      wasm.__wbindgen_malloc,
-      wasm.__wbindgen_realloc,
-    );
-    len0 = WASM_VECTOR_LEN;
-    ptr1 = passStringToWasm0(
-      item,
-      wasm.__wbindgen_malloc,
-      wasm.__wbindgen_realloc,
-    );
-    len1 = WASM_VECTOR_LEN;
-  } catch (e) {
-    if (ptr1) {
-      wasm.__wbindgen_free(ptr1, len1 * 1, 1);
-    }
-    if (ptr0) {
-      wasm.__wbindgen_free(ptr0, len0 * 1, 1);
-    }
-    throw e;
-  }
-  const ret = wasm.forgeTries(ptr0, len0, ptr1, len1, val3, val4);
-  var v5 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
-  wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
-  return v5;
+export function forgeLadder(
+  year,
+  month,
+  day,
+  hour,
+  minute,
+  second,
+  item,
+  from,
+  to,
+) {
+  const val2 = +year;
+  const val3 = +month;
+  const val4 = +day;
+  const val5 = +hour;
+  const val6 = +minute;
+  const val7 = +second;
+  const val8 = +from;
+  const val9 = +to;
+  const ptr0 = passStringToWasm0(
+    item,
+    wasm.__wbindgen_malloc,
+    wasm.__wbindgen_realloc,
+  );
+  const len0 = WASM_VECTOR_LEN;
+  const ret = wasm.forgeLadder(
+    val2,
+    val3,
+    val4,
+    val5,
+    val6,
+    val7,
+    ptr0,
+    len0,
+    val8,
+    val9,
+  );
+  var v10 = getArrayU32FromWasm0(ret[0], ret[1]).slice();
+  wasm.__wbindgen_free(ret[0], ret[1] * 4, 4);
+  return v10;
 }
 
 /**
@@ -353,6 +339,11 @@ function getArrayF64FromWasm0(ptr, len) {
   return getFloat64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
 }
 
+function getArrayU32FromWasm0(ptr, len) {
+  ptr = ptr >>> 0;
+  return getUint32ArrayMemory0().subarray(ptr / 4, ptr / 4 + len);
+}
+
 function getArrayU8FromWasm0(ptr, len) {
   ptr = ptr >>> 0;
   return getUint8ArrayMemory0().subarray(ptr / 1, ptr / 1 + len);
@@ -393,9 +384,15 @@ function getFloat64ArrayMemory0() {
   return cachedFloat64ArrayMemory0;
 }
 
-function getStringFromWasm0(ptr, len) {
-  ptr = ptr >>> 0;
-  return decodeText(getUint8ArrayMemory0().subarray(ptr, ptr + len));
+let cachedUint32ArrayMemory0 = null;
+function getUint32ArrayMemory0() {
+  if (
+    cachedUint32ArrayMemory0 === null ||
+    cachedUint32ArrayMemory0.byteLength === 0
+  ) {
+    cachedUint32ArrayMemory0 = new Uint32Array(wasm.memory.buffer);
+  }
+  return cachedUint32ArrayMemory0;
 }
 
 let cachedUint8ArrayMemory0 = null;
@@ -462,20 +459,6 @@ function passStringToWasm0(arg, malloc, realloc) {
   return ptr;
 }
 
-let cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
-cachedTextDecoder.decode();
-const MAX_SAFARI_DECODE_BYTES = 2146435072;
-let numBytesDecoded = 0;
-function decodeText(bytes) {
-  numBytesDecoded += bytes.length;
-  if (numBytesDecoded >= MAX_SAFARI_DECODE_BYTES) {
-    cachedTextDecoder = new TextDecoder("utf-8", { ignoreBOM: true });
-    cachedTextDecoder.decode();
-    numBytesDecoded = bytes.length;
-  }
-  return cachedTextDecoder.decode(bytes);
-}
-
 const cachedTextEncoder = new TextEncoder();
 
 if (!("encodeInto" in cachedTextEncoder)) {
@@ -499,6 +482,7 @@ function __wbg_finalize_init(instance, module) {
   cachedDataViewMemory0 = null;
   cachedFloat32ArrayMemory0 = null;
   cachedFloat64ArrayMemory0 = null;
+  cachedUint32ArrayMemory0 = null;
   cachedUint8ArrayMemory0 = null;
   wasm.__wbindgen_start();
   return wasm;

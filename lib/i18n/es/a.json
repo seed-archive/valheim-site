@@ -116,12 +116,12 @@
     "tools": {
       "meta": {
         "title": "Herramientas para Valheim: mapa de semillas, evaluación de semillas, árbol de fabricación, viento — Seed Archive",
-        "description": "Mira el mundo entero de una semilla, evalúala, cuenta la madera y el mineral que pide lo que construyes, consulta el viento a cualquier hora y encuentra el nombre que mejora un objeto en la forja."
+        "description": "Mira el mundo entero de una semilla, evalúala, cuenta la madera y el mineral que pide lo que construyes, consulta el viento a cualquier hora y mira cuántas copias cuesta mejorar un objeto en la forja."
       },
       "map": "<b>¿Cómo veo el mundo de una semilla?</b> Escríbela en el <link>Mapa de semillas</link>.",
       "seedRating": "<b>¿Mi semilla sirve de algo?</b> Escríbela en <link>¿Es buena mi semilla?</link> y mira cómo quedan su isla inicial, los altares de los jefes, los comerciantes y las mazmorras frente a otros mundos.",
       "craftTree": "<b>¿Cuánta madera y cuánto mineral necesita mi partida?</b> Activa lo que vayas a construir en el <link>Árbol de fabricación</link>.",
-      "forgeName": "<b>¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?</b> Ponle nombre a tu personaje en <link>Nidavellir</link>.",
+      "forgeName": "<b>¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?</b> Cuenta las copias de repuesto en <link>Nidavellir</link>.",
       "wind": "<b>¿Hacia dónde sopla el viento?</b> Igual en todos los mundos: mira cualquier hora del año en la herramienta <link>Viento</link>.",
       "bestSeeds": "<b>¿Con qué semilla empiezo?</b> Elige una de las <link>Mejores semillas</link>, ordenadas por la puntuación o por el bioma que te importa."
     },

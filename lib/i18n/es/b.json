@@ -500,34 +500,45 @@
         "idolOnly": "Desde el nivel {from}, en la Forja del Potencial: un ídolo por intento, sin material. Los números grises son lo que el banco de trabajo pediría por el nivel; nunca los pagas, pero una destrucción se calcula con ellos.",
         "breaks": "Si se destruye",
         "breaksAt": "en el nivel {level}",
-        "sum": "({first} + {at}) × {pct} % →",
+        "sum": "{total} × {pct} % →",
         "note": "Así, destruirse en {top} devuelve más que destruirse en {max}, aunque el objeto no se llevó más material."
       }
     },
     "forgeName": {
       "meta": {
-        "title": "La Forja del Potencial sin destruir tu objeto: elige un nombre en Valheim — Seed Archive",
-        "description": "Elige un ídolo, un objeto y un paso en la Forja del Potencial, y obtén los nombres de personaje cuyo primer intento lo mejora en vez de destruirlo."
+        "title": "La Forja del Potencial sin destruir tu objeto: cuántas copias necesita tu personaje en Valheim — Seed Archive",
+        "description": "Elige un objeto para la Forja del Potencial y mira cuántas copias de repuesto e ídolos hacen falta para llevar un objeto al nivel 10, y qué intentos lo destruyen, para tu personaje."
       },
       "title": "Nidavellir",
-      "subtitle": "En la mitología nórdica, Nidavellir es el hogar de los enanos, donde los hermanos Sindri y Brokkr forjaron Mjölnir, el martillo de Thor. Aquí es el lugar donde encontrar el nombre que forja tu objeto sin destruirlo.",
+      "subtitle": "En la mitología nórdica, Nidavellir es el hogar de los enanos, donde los hermanos Sindri y Brokkr forjaron Mjölnir, el martillo de Thor. Aquí es el lugar donde planear cómo tu personaje mejora un objeto sin perderlo.",
       "question": "¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?",
-      "again": "Un nombre no es un amuleto de la suerte: para una segunda copia del mismo objeto, cada nivel es su segundo intento, y puede destruirse donde la primera copia subió. Cada copia necesita personajes nuevos propios.",
-      "answer": "Dale el nombre correcto al personaje que pulsa el botón. El primer intento de la forja con un objeto en un nivel lo decide solo el nombre del personaje, así que elige el ídolo, el objeto y el paso, y toma un nombre cuyo primer intento lo mejore.",
-      "guide": "Qué va a la forja, qué cuesta un intento y por qué lo decide un nombre está en la guía <link>Forja del Potencial</link>.",
+      "answer": "Deja que los destrozos caigan en copias de repuesto. Un intento pertenece al paso al que apunta, no a la copia que lo hace, así que sube con varias copias a la vez: elige el objeto y, con la fecha de creación de tu personaje, mira cuántas copias e ídolos cuesta un objeto en la cima y qué intentos lo destruyen.",
+      "guide": "Qué va a la forja, qué cuesta un intento y qué lo decide está en la guía <link>Forja del Potencial</link>.",
       "idol": "Ídolo",
       "item": "Objeto",
-      "step": "Paso",
       "stepLevel": "{from} → {to}",
-      "find": "Buscar nombres",
-      "finding": "Buscando…",
-      "ingredients": "Ver ingredientes",
-      "names": "Nombres cuyo primer intento lo mejora al nivel {to}:",
+      "created": "Fecha de creación",
+      "createdError": "Pon la fecha y la hora al segundo, como las muestra stats",
+      "createdOptional": "Opcional: sin ella tienes el método, pero no la cuenta",
+      "noTime": "Sin la fecha de creación del personaje la cuenta es desconocida, pero el método es el mismo: haz copias de repuesto de «{item}» en el nivel {from}, intenta con cada copia en cada paso, lleva las que subieron al paso siguiente y para cuando una llegue al nivel {top}. Los pasos están abajo.",
+      "step": "Paso",
+      "copies": "Copias",
+      "tries": "El intento de cada copia, en orden",
+      "need": "Para llevar un «{item}» al nivel {top}, haz <b>{copies, plural, one {# copia} other {# copias}} de nivel {from}</b> y lleva <b>{idols, plural, one {# ídolo} other {# ídolos}}</b>.",
+      "show": "Mostrar",
+      "showing": "Calculando…",
+      "up": "Sube",
+      "broken": "Se destruye",
+      "where": "<b>Dónde encontrar la hora.</b> Inicia Valheim con la opción de lanzamiento <b>-console</b> (en Steam: Propiedades del juego, Opciones de lanzamiento), entra en un mundo con el personaje, pulsa <b>F5</b> y escribe <b>stats</b>. La línea Created da la fecha y la hora al segundo: pon las mismas abajo. Es la hora del reloj de tu ordenador, así que la escalera vale en el ordenador donde juega el personaje. ¿Sin consola? Deja la hora vacía: el método es el mismo, solo se desconoce la cuenta.",
       "how": {
-        "title": "Cómo mejorar un objeto con un nombre",
-        "lead": "Un paso, un personaje nuevo con un nombre de los de arriba, escrito exactamente igual. Toma el objeto, su ídolo, los ingredientes de la receta y ropa de abrigo de un cofre de tu base, pasa junto a la estación que fabrica el objeto y pulsa una vez el botón de la forja. Un nombre vale para el primer intento de cada objeto en cada nivel; borra el personaje y créalo de nuevo, y sus intentos empiezan otra vez.",
-        "why": "Por qué los ingredientes: la forja solo muestra las recetas que conoce un personaje, y uno nuevo aprende una receta al llevar todos sus ingredientes y estar junto a su estación.",
-        "steps": "Cada paso, de las estaciones al nombre, está en la sección de la guía <steps>¿Cómo mejoro un objeto sin que se destruya?</steps>, y los ingredientes que pide la receta de cada objeto, los que van en el cofre, están en la <catalog>Base de datos</catalog>."
+        "title": "Cómo subir la escalera",
+        "make": "Haz las copias y mejora cada una hasta su último nivel en su estación.",
+        "chest": "Pon las copias, los ídolos y los ingredientes de la receta en un cofre; el personaje de la forja los saca y pasa junto a la estación del objeto.",
+        "climb": "En la forja, cada copia intenta el primer paso una vez: las tachadas se destruyen, las marcadas suben.",
+        "next": "Cada copia que subió intenta el paso siguiente. El último paso deja un objeto en la cima.",
+        "cheapest": "Cada personaje tiene su propia escalera: crea unos cuantos, consulta cada uno y sube con la más barata.",
+        "why": "Un intento pertenece a su paso, no a la copia, así que una copia de repuesto debe estar donde empieza el paso: una copia de nivel 1 nunca se lleva un intento de 6 → 7.",
+        "steps": "Todo el camino está en la sección de la guía <steps>¿Cómo mejoro un objeto sin que se destruya?</steps>; los ingredientes, en la <catalog>Base de datos</catalog>."
       }
     },
     "materials": {

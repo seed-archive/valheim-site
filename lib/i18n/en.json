@@ -159,12 +159,12 @@
     "tools": {
       "meta": {
         "title": "Tools for Valheim: seed map, seed rating, craft tree, wind — Seed Archive",
-        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and find the name that raises an item at the forge."
+        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and see what your character can raise at the forge."
       },
       "map": "<b>How do I see the world of a seed?</b> Type it into the <link>Seed map</link>.",
       "seedRating": "<b>Is my seed any good?</b> Type it into <link>How good is my seed?</link> and see how its starting island, boss altars, traders and dungeons rank against other worlds.",
       "craftTree": "<b>How much wood and ore does my run need?</b> Switch on what you will build in the <link>Craft tree</link>.",
-      "forgeName": "<b>How do I raise an item at the Forge of Potential without breaking it?</b> Name your character at <link>Nidavellir</link>.",
+      "forgeName": "<b>How do I raise an item at the Forge of Potential without breaking it?</b> Count the spare copies it takes at <link>Nidavellir</link>.",
       "wind": "<b>Which way does the wind blow?</b> The same in every world: see any hour of the year in the <link>Wind</link> tool.",
       "bestSeeds": "<b>Which seed should I start?</b> Pick one of the <link>Best seeds</link>, sorted by the score or by the biome you care about."
     },
@@ -221,34 +221,45 @@
         "idolOnly": "From level {from}, at the Forge of Potential: one idol a try, no material. The grey numbers are what the workbench would ask for the level; you never pay them, but a break is counted by them.",
         "breaks": "If it breaks",
         "breaksAt": "at level {level}",
-        "sum": "({first} + {at}) × {pct}% →",
+        "sum": "{total} × {pct}% →",
         "note": "So a break at {top} gives back more than one at {max}, though the item took no more material."
       }
     },
     "forgeName": {
       "meta": {
-        "title": "Forge of Potential without breaking: pick a name in Valheim — Seed Archive",
-        "description": "Pick an idol, an item and a step at the Forge of Potential, and get the character names whose first try raises it instead of breaking it."
+        "title": "Forge of Potential without breaking: what your character can raise in Valheim — Seed Archive",
+        "description": "Pick an item for the Forge of Potential and see how many spare copies and idols one item at level 10 takes, and which tries break, for your character."
       },
       "title": "Nidavellir",
-      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to find the name that forges your item without breaking it.",
+      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to plan how your character forges an item without losing it.",
       "question": "How do I raise an item at the Forge of Potential without breaking it?",
-      "again": "A name is no luck charm: for a second copy of the same item, every level is its second try, and can break where the first copy rose. Each copy needs fresh characters of its own.",
-      "answer": "Give the character who presses the button the right name. The forge's first try of an item at a level is decided by the character's name alone, so pick the idol, the item and the step, and take a name whose first try raises it.",
-      "guide": "What goes to the forge, what a try takes and why a name decides it are in the guide <link>Forge of Potential</link>.",
+      "answer": "Let the breaks fall on spare copies. A try belongs to the step it aims at, not to the copy that makes it, so climb with several copies at once: pick the item, and with your character's creation time see how many copies and idols one item at the top takes, and which tries break.",
+      "guide": "What goes to the forge, what a try takes and what decides it are in the guide <link>Forge of Potential</link>.",
+      "created": "Created",
+      "createdError": "Set the date and the time to the second, as stats shows them",
+      "createdOptional": "Optional: without it you get the way, not the count",
+      "noTime": "Without the character's creation time the count is unknown, but the way is the same: make spare copies of the {item} at level {from}, try every copy at each step, take the ones that rose to the next step, and stop when one reaches level {top}. The steps are below.",
+      "step": "Step",
+      "copies": "Copies",
+      "tries": "Each copy's try, in order",
+      "need": "To raise one {item} to level {top}, make <b>{copies, plural, one {# copy} other {# copies}} at level {from}</b> and bring <b>{idols, plural, one {# idol} other {# idols}}</b>.",
       "idol": "Idol",
       "item": "Item",
-      "step": "Step",
       "stepLevel": "{from} → {to}",
-      "find": "Find names",
-      "finding": "Finding…",
-      "ingredients": "See ingredients",
-      "names": "Names whose first try raises it to level {to}:",
+      "show": "Show",
+      "showing": "Working…",
+      "up": "Raises",
+      "broken": "Breaks",
+      "where": "<b>Where to find the time.</b> Start Valheim with the launch option <b>-console</b> (in Steam: the game's Properties, Launch options), enter a world with the character, press <b>F5</b> and type <b>stats</b>. The line Created gives the date and the time to the second: set the same below. It is the time on your computer's clock, so the ladder holds on the computer the character plays on. No console? Leave the time empty: the way is the same, only the count is unknown.",
       "how": {
-        "title": "How to raise an item with a name",
-        "lead": "One step, one fresh character with a name from above, written exactly. It takes the item, its idol, the recipe's ingredients and warm clothes from a chest at your base, walks past the station that makes the item, and presses the forge's button once. A name holds for the first try of each item at each level; delete the character and make it again, and its tries start over.",
-        "why": "Why the ingredients: the forge lists only the recipes a character knows, and a fresh one learns a recipe by holding all its ingredients and standing by its station.",
-        "steps": "Every step, from the stations to the name, is in the guide's section <steps>How do I raise an item without breaking it?</steps>, and the ingredients each item's recipe asks for, the ones that go in the chest, are in the <catalog>Database</catalog>."
+        "title": "How to climb the ladder",
+        "make": "Make the copies, each raised to its last level at its station.",
+        "chest": "Put the copies, the idols and the recipe's ingredients in a chest; the forge character takes them out and walks past the item's station.",
+        "climb": "At the forge, every copy tries the first step once: the crossed ones break, the ticked ones rise.",
+        "next": "Every copy that rose tries the next step. The last step leaves one item at the top.",
+        "cheapest": "Each character has its own ladder: make a few, look each up, climb with the cheapest.",
+        "why": "A try belongs to its step, not to the copy, so a spare must stand where the step starts: a copy at level 1 never takes a try of 6 → 7.",
+        "steps": "The whole way is in the guide's section <steps>How do I raise an item without breaking it?</steps>; the ingredients are in the <catalog>Database</catalog>."
       }
     },
     "craftTree": {

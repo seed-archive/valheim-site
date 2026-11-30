@@ -1,6 +1,6 @@
 # Schmiede des Potenzials
 
-**Kann ich meine Ausrüstung über ihre letzte Stufe hinaus aufwerten?** Ja, an der Schmiede des Potenzials: Ein Versuch hebt einen Gegenstand um eine Stufe oder zerstört ihn, je nach Figurenname; der richtige zerstört ihn nie.
+**Kann ich meine Ausrüstung über ihre letzte Stufe hinaus aufwerten?** Ja, an der Schmiede des Potenzials: Ein Versuch hebt einen Gegenstand um eine Stufe oder zerstört ihn, und die Zerstörungen können Ersatzexemplare treffen, also wird der Gegenstand, den du behältst, nie zerstört.
 
 ## Wo ist die Schmiede des Potenzials?
 
@@ -22,34 +22,31 @@ Ein Versuch hebt den Gegenstand in {{success}} % der Fälle eine Stufe an und ze
 
 ## Was bekomme ich zurück, wenn er zerbricht?
 
-Weit weniger, als du hineingesteckt hast. Von jedem Material zählt das Spiel das, was die erste Stufe des Gegenstands gekostet hat, zu dem, was seine aktuelle Stufe verlangt, und gibt {{returned}} % dieser Summe zurück, aufgerundet. Jede Stufe dazwischen ist verloren, und ebenso der Gegenstand und sein Götze.
+Mehr, als du vielleicht fürchtest. Von jedem Material zählt das Spiel zusammen, was jede Stufe des Gegenstands verlangt, von der ersten bis zur aktuellen, und gibt {{returned}} % dieser Summe zurück, auf das Nächste gerundet. Der Gegenstand und sein Götze sind verloren.
 
 Was eine Stufe „verlangt“, verdoppelt sich nicht jedes Mal. Ein Rezept nennt für jedes Material eine Menge für die Herstellung und eine Menge pro Stufe; eine Aufwertung kostet die Menge pro Stufe mal einen Schritt, und der Schritt ist bis Stufe 3 die Stufe minus eins, dann 4 auf Stufe 4 und einen halben Schritt mehr für jede Stufe danach. Also verdoppeln sich die Kosten von Stufe 3 auf Stufe 4 und wachsen dann nur noch um einen halben Schritt pro Stufe. Die Tabelle des Eisenschwerts zeigt jede Stufe, ihren Schritt und ihre Kosten, dann, was zurückkommt.
 
 Figure: breakReturn
 
-Also kostet ein Bruch umso mehr, je höher der Gegenstand steht: Jede Stufe zwischen der ersten und der letzten ist ganz verloren. Das ist der Verlust, den dir der richtige Name erspart.
+Also gibt ein Bruch umso mehr zurück, je höher der Gegenstand steht: Selbst die Stufen der Schmiede, die nur Götzen gekostet haben, zählen mit. Für immer verloren sind der Gegenstand und jeder Götze, den er auf dem Weg nach oben gekostet hat. Dafür sind die Ersatzexemplare weiter unten da.
 
 ## Ist es Glück?
 
-Nein. Das Spiel lost das Ergebnis deines ersten Versuchs mit einem Gegenstand auf einer Stufe aus drei Dingen aus: dem Namen deiner Figur, dem Gegenstand und der Stufe, die du anstrebst. Nichts anderes fließt ein: nicht deine Fertigkeit, nicht die Welt, nicht die Stunde. Nach jedem Versuch rückt das Spiel diesen Gegenstand und diese Stufe zu ihrer nächsten Auslosung weiter und speichert das mit der Figur, also ändert ein Neuladen der Welt nichts, und eine andere Figur mit einem anderen Namen bekommt für denselben Gegenstand andere Antworten.
+Nein. Das Spiel lost das Ergebnis deines ersten Versuchs mit einem Gegenstand auf einer Stufe aus drei Dingen aus: der Sekunde, in der deine Figur erstellt wurde, dem Gegenstand und der Stufe, die du anstrebst. Die Sekunde ist die, die die Uhr deines Computers zeigte, als du die Figur erstellt hast, gespeichert in ihrem Spielstand. Nichts anderes fließt ein: nicht der Name, nicht deine Fertigkeit, nicht die Welt, nicht die Stunde des Versuchs. Nach jedem Versuch rückt das Spiel diesen Gegenstand und diese Stufe zu ihrer nächsten Auslosung weiter und speichert das mit der Figur, also ändert ein Neuladen der Welt nichts, und eine andere Figur, in einer anderen Sekunde erstellt, bekommt für denselben Gegenstand andere Antworten.
 
-Also ist der erste Versuch bekannt, bevor du den Knopf drückst, wenn du den Namen kennst. Wir kennen ihn: Das Tool [Nidavellir](/tools/nidavellir) nimmt einen Gegenstand und einen Schritt, bis Stufe {{top}}, und gibt die Namen, deren erster Versuch ihn anhebt.
+Also ist der erste Versuch bekannt, bevor du den Knopf drückst, wenn du weißt, wann die Figur erstellt wurde. Das Spiel sagt es dir: Starte es mit der Startoption `-console`, drück F5 in deiner Welt und tippe `stats`; die Zeile Created ist die Uhrzeit. Das Tool [Nidavellir](/tools/nidavellir) nimmt diese Uhrzeit und einen Gegenstand und zeigt die Leiter, die diese Figur bis Stufe {{top}} hinaufsteigt: jeden Versuch jedes Schritts, der Reihe nach.
 
 ## Wie hebe ich einen Gegenstand an, ohne ihn zu zerstören?
 
-Einen Schritt nach dem anderen, jeden durch eine eigene neue Figur. Deine Hauptfigur sammelt; die neuen tragen den Gegenstand nur zur Schmiede.
+Mit Ersatzexemplaren, eine Leiter hinauf. Ein Versuch gehört zu der Stufe, auf die er zielt, nicht zu dem Exemplar, das ihn macht: Welches Exemplar des Gegenstands auch 4 → 5 versucht, es nimmt den nächsten Versuch dieses Schritts. So geht ein zerstörender Versuch auf ein Ersatzexemplar, und der gute bleibt für das Exemplar, das weitergeht. Das Ersatzexemplar muss dort stehen, wo der Schritt beginnt: Ein Exemplar auf Stufe 1 verbraucht nur die Versuche von 1 → 2, und einen zerstörenden Versuch bei 6 → 7 verbraucht nur ein Exemplar auf Stufe 6. Darum steigen alle Exemplare gemeinsam auf.
 
-1. Hebe den Gegenstand auf dem üblichen Weg mit deiner Hauptfigur auf seine letzte Stufe.
-2. Füll eine Truhe in deiner Basis für die neue Figur: den Gegenstand, einen Götzen seiner Stufe, einen Satz der Zutaten des Rezepts und Kleidung, die warm genug fürs Gebirge ist.
-3. Wähle im Tool [Nidavellir](/tools/nidavellir) den Gegenstand und den nächsten Schritt und erstelle eine neue Figur mit einem der Namen, die es gibt, genau geschrieben, Großbuchstaben eingeschlossen.
-4. Betritt mit ihr deine Welt, leere die Truhe und geh an der Station vorbei, die den Gegenstand herstellt, an der mit der Stufe, die sein Rezept verlangt.
-5. Geh zur Schmiede und drück den Knopf einmal.
-6. Bring alles zurück in die Truhe. Für die nächste Stufe frag das Tool erneut und erstelle die nächste Figur.
+1. Erstelle eine neue Figur für die Schmiede. Liest du ihre Erstellungszeit mit `stats` ab, nennt das Tool [Nidavellir](/tools/nidavellir), wie viele Exemplare du machen und wie viele Götzen du mitnehmen musst, und zeichnet die Leiter; jede Figur hat ihre eigene, also erstelle ein paar, schau jede nach und steig mit der billigsten auf. Ohne die Uhrzeit ist der Weg derselbe, du kennst nur die Zahl nicht im Voraus: Nimm mehr Exemplare mit, als du denkst.
+2. Mach mit deiner Hauptfigur die Exemplare und hebe jedes auf dem üblichen Weg auf seine letzte Stufe.
+3. Füll eine Truhe in deiner Basis: die Exemplare, die Götzen, einen Satz der Zutaten des Rezepts und Kleidung, die warm genug fürs Gebirge ist.
+4. Leere mit der neuen Figur die Truhe und geh an der Station vorbei, die den Gegenstand herstellt, an der mit der Stufe, die sein Rezept verlangt.
+5. An der Schmiede versucht jedes Exemplar den ersten Schritt einmal: Manche zerbrechen, der Rest steigt auf. Jedes aufgestiegene Exemplar versucht den nächsten Schritt einmal, und so weiter. Der letzte Schritt lässt einen Gegenstand auf Stufe {{top}}.
 
-Ein Name gilt für den ersten Versuch jedes Gegenstands auf jeder Stufe, und die Versuche einer Stufe berühren nie die einer anderen; aber ein Name, der einen Schritt schafft, schafft selten den nächsten, also gibt das Tool einen Namen pro Schritt. Ein zweiter Versuch mit demselben Gegenstand auf derselben Stufe ist eine neue Auslosung, und das Tool kennt sie nicht mehr.
-
-Also lernt eine Figur nie den Weg nach oben. Jede Stufe führt ihre eigene Zählung der Versuche: Ein zweites Exemplar desselben Gegenstands trifft jede Stufe bei ihrem zweiten Versuch und kann auf einer Stufe zerbrechen, die das erste Exemplar geschafft hat. Ein Name, der ein Exemplar auf Stufe {{top}} gebracht hat, kann das nächste beim ersten Schritt zerstören. Jedes Exemplar steigt mit neuen Figuren auf, eine pro Schritt. Lösche die Figur und erstelle sie mit demselben Namen neu, und ihre Versuche beginnen von vorn: Der erste Versuch ist derselbe wie zuvor.
+Die Versuche eines Schritts kommen in der Reihenfolge, die die Leiter zeigt, welches Exemplar sie auch macht, und die Versuche einer Stufe berühren nie die einer anderen, also stimmt die Zahl, solange diese eine Figur jeden Versuch macht. Eine gelöschte und neu erstellte Figur ist eine neue Figur, in einer neuen Sekunde erstellt, mit einer neuen Leiter.
 
 ## Warum braucht die neue Figur die Zutaten?
 
@@ -61,6 +58,6 @@ Die Schmiede listet nur die Rezepte, die eine Figur kennt, und eine neue Figur k
 
 ## Welchen Gegenstand sollte ich mitbringen?
 
-Die Ausrüstung deines letzten Bioms ist die, die es wert ist, angehoben zu werden: Alles Ältere legst du weg, bevor sich seine zusätzlichen Stufen auszahlen. Mit einem Namen aus dem Tool kostet der Versuch selbst nichts außer dem Götzen, also wird die Reise um die Götzen herum geplant, einen für jeden Schritt.
+Die Ausrüstung deines letzten Bioms ist die, die es wert ist, angehoben zu werden: Alles Ältere legst du weg, bevor sich seine zusätzlichen Stufen auszahlen. Ein Versuch kostet nichts außer dem Götzen, also wird die Reise um die Götzen und die Ersatzexemplare herum geplant, einen Götzen für jeden Versuch.
 
 Was eine Stufe jedem Gegenstand hinzufügt, steht in seiner Zeile unter „Jede Aufwertung“, auf [Waffen](/catalog/weapons), [Stäbe](/catalog/staffs) und [Rüstung](/catalog/armour).

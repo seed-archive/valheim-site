@@ -643,12 +643,12 @@
     "tools": {
       "meta": {
         "title": "Tools für Valheim: Seed-Karte, Seed-Bewertung, Herstellungsbaum, Wind — Seed Archive",
-        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und finde den Namen, der einen Gegenstand an der Schmiede verfeinert."
+        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und sieh, wie viele Exemplare das Verfeinern an der Schmiede kostet."
       },
       "map": "<b>Wie sehe ich die Welt eines Seeds?</b> Gib ihn in die <link>Seed-Karte</link> ein.",
       "seedRating": "<b>Taugt mein Seed etwas?</b> Gib ihn in <link>Wie gut ist mein Seed?</link> ein und sieh, wie seine Startinsel, Bossaltäre, Händler und Dungeons im Vergleich zu anderen Welten abschneiden.",
       "craftTree": "<b>Wie viel Holz und Erz braucht mein Run?</b> Schalte im <link>Herstellungsbaum</link> ein, was du bauen wirst.",
-      "forgeName": "<b>Wie verfeinere ich einen Gegenstand an der Schmiede des Potenzials, ohne dass er zerstört wird?</b> Benenne deinen Charakter mit <link>Nidavellir</link>.",
+      "forgeName": "<b>Wie verfeinere ich einen Gegenstand an der Schmiede des Potenzials, ohne dass er zerstört wird?</b> Zähle die Ersatzexemplare mit <link>Nidavellir</link>.",
       "wind": "<b>Aus welcher Richtung weht der Wind?</b> In jeder Welt gleich: Sieh dir jede Stunde des Jahres im Tool <link>Wind</link> an.",
       "bestSeeds": "<b>Mit welchem Seed soll ich anfangen?</b> Wähle einen aus <link>Beste Seeds</link>, sortiert nach der Wertung oder nach dem Biom, das dir wichtig ist."
     },
