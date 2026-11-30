@@ -60,7 +60,7 @@
     "northvillage_turnipfield",
     "northvillage_woodpile"
   ],
-  "gameVersion": "1.0.31",
+  "gameVersion": "1.0.32",
   "kinds": [
     {
       "group": "start",
