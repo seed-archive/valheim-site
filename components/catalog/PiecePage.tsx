@@ -45,6 +45,9 @@ type Use = {
   conversions?: { fromName: string; toName: string }[];
   fuel?: string | null;
   material?: string;
+  // A ship's speeds, m/s: under full sail with the wind astern, at the oars.
+  sail?: number;
+  oars?: number;
 };
 
 // What a use names: a converter's conversions, each "a into b", as a list in
@@ -76,6 +79,8 @@ const uses = (b: Piece, name: GameName, intl: ServerIntl) => {
         items: itemsOf(u, name, intl),
         fuel: u.fuel ? name(u.fuel) : "",
         material: u.material ? t(`material.${u.material}`) : "",
+        sail: u.sail ?? "",
+        oars: u.oars ?? "",
       })}
     </Box>
   ));

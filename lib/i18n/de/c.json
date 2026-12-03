@@ -272,8 +272,9 @@
         "storage": "Lager, Plätze: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal, das Metall durchlässt",
-        "ship": "Schiff",
+        "ship": "Schiff: {sail, number} m/s unter vollem Segel mit Wind von achtern, {oars, number} m/s an den Rudern",
         "cart": "Karren",
+        "health": "Lebenspunkte {value}",
         "map": "Teilt die Karte",
         "seat": "Sitzplatz",
         "display": "Zeigt einen Gegenstand",
@@ -655,7 +656,7 @@
       },
       "title": "Schiffe und Karren",
       "question": "Welches Schiff soll ich bauen?",
-      "lead": "Das Floß, die Karve, das Langschiff oder der Drakkar, der Karren und die Belagerungswaffen: was jedes zum Bau braucht, nach Biom."
+      "lead": "Das Langschiff segelt am schnellsten, der Drakkar trägt am meisten und hält am längsten; Floß und Karve bringen dich am Anfang hinüber. Wie schnell jedes unter Segel und an den Rudern fährt, sein Laderaum, seine Lebenspunkte und was es zum Bau braucht, nach Biom, mit dem Karren und den Belagerungswaffen."
     }
   }
 }
