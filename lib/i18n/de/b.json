@@ -259,14 +259,10 @@
       },
       "head": {
         "item": "Gegenstand",
-        "stats": "Werte",
-        "station": "Station",
-        "materials": "Materialien",
-        "upgrades": "Jede Aufwertung"
+        "stats": "Werte"
       },
       "upgrade": {
         "each": "Jeder Schritt: {gains}",
-        "step": "Qualität {quality}, Stufe {level}:",
         "armor": "Rüstung +{value}",
         "durability": "Haltbarkeit +{value}",
         "block": "Blockwert +{value}",

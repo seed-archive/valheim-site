@@ -256,9 +256,7 @@
       },
       "head": {
         "piece": "Objekt",
-        "uses": "Wofür",
-        "stationNearby": "Station in der Nähe",
-        "materials": "Materialien"
+        "uses": "Wofür"
       },
       "use": {
         "station": "Handwerksstation",
@@ -446,6 +444,24 @@
       "group": {
         "moulds": "Eine Gussform",
         "ancientItems": "Ein uralter Gegenstand für die Schmiede des Potenzials"
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Rezepte nach Station: Werkbank, Schmiede, Kessel in Valheim — Seed Archive",
+        "description": "Jedes Rezept, eine Station nach der anderen: was jede Werkbank, Schmiede, jeder Kessel und Tisch herstellt, die Zutaten, die Stufe und jede Verbesserung."
+      },
+      "title": "Rezepte",
+      "question": "Was kann ich an dieser Station herstellen?",
+      "answer": "Wähle eine Station: jeder Gegenstand und jedes Bau-Objekt, das sie herstellt, mit den Zutaten, der nötigen Stufe der Station und den Kosten jeder Verbesserung.",
+      "station": "Station",
+      "noStation": "Ohne Station",
+      "open": "Rezept",
+      "level": "Stationsstufe {level}",
+      "step": "Qualität {quality} auf Stufe {level}: {cost}",
+      "head": {
+        "result": "Ergebnis",
+        "ingredients": "Zutaten"
       }
     },
     "craftTree": {

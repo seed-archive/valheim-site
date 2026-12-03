@@ -90,6 +90,7 @@ section). To be checked against search suggestions and Search Console once the s
 | `/tools/map` | valheim seed map (this page alone) | valheim world map; boss altar locations; trader locations |
 | `/tools/how-good-is-my-seed` | valheim seed checker (2026-11-24; was best valheim seed) | best valheim seed; good starting seed |
 | `/tools/craft-tree` | valheim progression | what to craft first; valheim crafting order |
+| `/tools/recipes` | valheim recipes | valheim forge recipes; valheim workbench recipes; what can I make at the cauldron |
 | `/tools/best-seeds` | best valheim seeds | seed list; good seed to start |
 | `/database/gear/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
 | `/guides/basics/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
@@ -247,6 +248,7 @@ the bosses' "two ways"):
 | /tools/how-good-is-my-seed | valheim seed checker | Seed checker: how good is my seed in Valheim | Seed checker: type a seed and get a score from 0 to 100 for how near its boss altars, traders, crypts, copper and silver lie, biome by biome. |
 | /tools/best-seeds | best valheim seeds | Best seeds in Valheim, rated biome by biome | The best seeds we have rated, each biome scored from 0 to 100: sort by the biome you care about and open any seed on the map. |
 | /tools/craft-tree | valheim progression | Progression tree: what your crafting costs in Valheim | A progression tree, biome by biome: switch on the gear and stations you will make and get the wood, ore and every raw material they take. |
+| /tools/recipes | valheim recipes | Recipes by station: workbench, forge, cauldron in Valheim | Every recipe, a station at a time: what each workbench, forge, cauldron and table makes, the ingredients, the station level and each upgrade's cost. |
 | /tools/nidavellir | valheim forge of potential without breaking | Forge of Potential without breaking: pick a name in Valheim | keep |
 | /tools/wind | valheim wind | Wind direction, hour by hour, for every world in Valheim | Wind direction is set by the world's clock, not the seed: see which way it blows at any hour of the year and pick the hour to cross under sail. |
 | /bugs | valheim same seed different dungeon | Bugs: why one seed gives different crypts in Valheim | keep |

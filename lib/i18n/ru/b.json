@@ -259,14 +259,10 @@
       },
       "head": {
         "item": "Предмет",
-        "stats": "Характеристики",
-        "station": "Станок",
-        "materials": "Материалы",
-        "upgrades": "Каждое улучшение"
+        "stats": "Характеристики"
       },
       "upgrade": {
         "each": "Каждый шаг: {gains}",
-        "step": "Качество {quality}, уровень {level}:",
         "armor": "Броня +{value}",
         "durability": "Прочность +{value}",
         "block": "Сила блокирования +{value}",

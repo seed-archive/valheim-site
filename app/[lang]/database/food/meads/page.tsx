@@ -11,12 +11,9 @@ import { PageTrail } from "@/components/PageTrail";
 
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
-import {
-  BiomeSections,
-  material,
-  searchText,
-} from "@/components/catalog/BiomeSections";
+import { BiomeSections, searchText } from "@/components/catalog/BiomeSections";
 import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import { effectText, type Effect } from "@/lib/valheim/effects";
 import type { GameName } from "@/lib/i18n/game-names";
@@ -74,11 +71,7 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
               <TableRow
                 key={b.key}
                 id={(m?.key ?? b.key).toLowerCase()}
-                data-search={searchText(
-                  m?.name && name(m.name),
-                  name(b.name),
-                  ...b.resources.map((r) => name(r.name)),
-                )}
+                data-search={searchText(m?.name && name(m.name), name(b.name))}
               >
                 <TableCell>
                   <ItemIcon item={m?.key ?? b.key}>
@@ -121,8 +114,8 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
                     >
                       {t("makes", { count: m?.count ?? 1 })}
                     </Typography>
+                    <RecipeLink item={b.key} station={b.station} />
                   </ItemIcon>
-                  {b.resources.map((r) => material(r, name))}
                 </TableCell>
               </TableRow>
             );

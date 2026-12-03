@@ -256,9 +256,7 @@
       },
       "head": {
         "piece": "Pieza",
-        "uses": "Para qué sirve",
-        "stationNearby": "Estación cercana",
-        "materials": "Materiales"
+        "uses": "Para qué sirve"
       },
       "use": {
         "station": "Estación de trabajo",
@@ -446,6 +444,24 @@
       "group": {
         "moulds": "Un molde",
         "ancientItems": "Un objeto antiguo para la Forja del Potencial"
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Recetas por estación: banco, forja, caldero en Valheim — Seed Archive",
+        "description": "Todas las recetas, estación por estación: lo que fabrica cada banco de trabajo, forja, caldero y mesa, los ingredientes, el nivel y cada mejora."
+      },
+      "title": "Recetas",
+      "question": "¿Qué puedo fabricar en esta estación?",
+      "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora.",
+      "station": "Estación",
+      "noStation": "Sin estación",
+      "open": "Receta",
+      "level": "Nivel de estación {level}",
+      "step": "Calidad {quality} en el nivel {level}: {cost}",
+      "head": {
+        "result": "Resultado",
+        "ingredients": "Ingredientes"
       }
     },
     "craftTree": {
