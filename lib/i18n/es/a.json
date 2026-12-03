@@ -58,6 +58,7 @@
     "language": "Idioma",
     "seedRating": "¿Es buena mi semilla?",
     "craftTree": "Árbol de fabricación",
+    "recipes": "Recetas",
     "forgeName": "Nidavellir",
     "bestSeeds": "Mejores semillas",
     "bugs": "Errores",
@@ -125,6 +126,7 @@
       "map": "Escribe una semilla y mira su mundo entero, con cada jefe, comerciante, mazmorra y veta de mineral en su sitio.",
       "seedRating": "Cómo quedan la isla inicial, los altares de los jefes, los comerciantes y las mazmorras de una semilla frente a otros mundos, con una nota de 0 a 100.",
       "craftTree": "Activa lo que vayas a construir y mira cuánta madera y mineral necesita la partida.",
+      "recipes": "Lo que fabrica cada banco de trabajo, forja, caldero y mesa, con todos los ingredientes y el coste de las mejoras.",
       "forgeName": "Cuántas copias de repuesto e ídolos necesita tu personaje para mejorar un objeto en la Forja del Potencial sin que se destruya.",
       "wind": "De dónde sopla el viento a cualquier hora del año, igual en todos los mundos.",
       "bestSeeds": "Los mundos mejor valorados, ordenados por la puntuación o por el bioma que te importa."

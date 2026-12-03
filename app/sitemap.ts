@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/how-good-is-my-seed",
     "/tools/best-seeds",
     "/tools/craft-tree",
+    "/tools/recipes",
     "/tools/nidavellir",
     "/tools/wind",
     "/bugs",

@@ -10,6 +10,11 @@ export const TOOLS: Entry[] = [
     id: "archive.craftTree",
     line: "pages.tools.craftTree",
   },
+  {
+    href: "/tools/recipes",
+    id: "archive.recipes",
+    line: "pages.tools.recipes",
+  },
   { href: "/tools/wind", id: "archive.wind", line: "pages.tools.wind" },
   {
     href: "/tools/how-good-is-my-seed",

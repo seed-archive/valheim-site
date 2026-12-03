@@ -259,14 +259,10 @@
       },
       "head": {
         "item": "Objeto",
-        "stats": "Estadísticas",
-        "station": "Estación",
-        "materials": "Materiales",
-        "upgrades": "Cada mejora"
+        "stats": "Estadísticas"
       },
       "upgrade": {
         "each": "Cada paso: {gains}",
-        "step": "Calidad {quality}, nivel {level}:",
         "armor": "Armadura +{value}",
         "durability": "Resistencia +{value}",
         "block": "Poder de bloqueo +{value}",

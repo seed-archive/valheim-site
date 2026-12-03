@@ -13,26 +13,20 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { PageTrail } from "@/components/PageTrail";
 import {
   BiomeSections,
-  material,
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
 import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
-import crafting from "@/lib/valheim/crafting.json";
+import { PIECES, type Piece } from "@/lib/valheim/stations";
 
 // The page's words, `pages.buildPieces.<id>`.
 const words = (intl: ServerIntl) => (id: string, values?: Values) =>
   intl.format(`pages.buildPieces.${id}`, values);
-
-type Piece = (typeof crafting.building)[number];
-
-// The hammer's own modes, which the game lists among its pieces but build
-// nothing (the repair mode).
-const HAMMER_MODES = ["piece_repair"];
 
 // One use of a piece as the Valheim generator writes it: its key and the
 // numbers its words fill in.
@@ -95,16 +89,10 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
       <Table size="small" sx={{ tableLayout: { md: "fixed" } }}>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ width: { md: "24%" } }}>
+            <TableCell sx={{ width: { md: "35%" } }}>
               {t("head.piece")}
             </TableCell>
-            <TableCell sx={{ width: { md: "28%" } }}>
-              {t("head.uses")}
-            </TableCell>
-            <TableCell sx={{ width: { md: "16%" } }}>
-              {t("head.stationNearby")}
-            </TableCell>
-            <TableCell>{t("head.materials")}</TableCell>
+            <TableCell>{t("head.uses")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -114,13 +102,7 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
               <TableRow
                 key={b.key}
                 id={b.key.toLowerCase()}
-                data-search={searchText(
-                  name(b.name),
-                  name(b.tool),
-                  b.station && name(b.station),
-                  ...lines,
-                  ...b.resources.map((r) => name(r.name)),
-                )}
+                data-search={searchText(name(b.name), ...lines)}
               >
                 <TableCell>
                   <ItemIcon item={b.key}>
@@ -143,6 +125,7 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
                           .join(". ")}
                       </Typography>
                     ) : null}
+                    <RecipeLink item={b.key} station={b.station} />
                   </ItemIcon>
                 </TableCell>
                 <TableCell>
@@ -153,10 +136,6 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
                         </Box>
                       ))
                     : "—"}
-                </TableCell>
-                <TableCell>{b.station ? name(b.station) : "—"}</TableCell>
-                <TableCell>
-                  {b.resources.map((r) => material(r, name))}
                 </TableCell>
               </TableRow>
             );
@@ -178,9 +157,7 @@ export async function PiecePage(props: {
   const name = await gameNames();
   const intl = await serverIntl();
   const own = (id: string) => intl.format(`pages.${props.words}.${id}`);
-  const list = crafting.building.filter(
-    (b) => b.page === props.page && !HAMMER_MODES.includes(b.key),
-  );
+  const list = PIECES.filter((b) => b.page === props.page);
   return (
     <>
       <ArchiveBar />

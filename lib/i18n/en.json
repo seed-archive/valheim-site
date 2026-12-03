@@ -58,6 +58,7 @@
     "language": "Language",
     "seedRating": "How good is my seed?",
     "craftTree": "Craft tree",
+    "recipes": "Recipes",
     "forgeName": "Nidavellir",
     "bestSeeds": "Best seeds",
     "bugs": "Bugs",
@@ -168,6 +169,7 @@
       "map": "Type a seed and see its whole world, with every boss, trader, dungeon and vein of ore in its place.",
       "seedRating": "How a seed's starting island, boss altars, traders and dungeons rank against other worlds, as a score from 0 to 100.",
       "craftTree": "Switch on what you will build and see how much wood and ore the run takes.",
+      "recipes": "What each workbench, forge, cauldron and table makes, with every ingredient and upgrade cost.",
       "forgeName": "How many spare copies and idols your character needs to raise an item at the Forge of Potential without breaking it.",
       "wind": "Where the wind comes from at any hour of the year, the same in every world.",
       "bestSeeds": "The highest-rated worlds, sorted by the score or by the biome you care about."
@@ -264,6 +266,24 @@
         "cheapest": "Each character has its own ladder: make a few, look each up, climb with the cheapest.",
         "why": "A try belongs to its step, not to the copy, so a spare must stand where the step starts: a copy at level 1 never takes a try of 6 → 7.",
         "steps": "The whole way is in the guide's section <steps>How do I raise an item without breaking it?</steps>; the ingredients are in the <catalog>Database</catalog>."
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Recipes by station: workbench, forge, cauldron in Valheim — Seed Archive",
+        "description": "Every recipe, a station at a time: what each workbench, forge, cauldron and table makes, the ingredients, the station level and each upgrade's cost."
+      },
+      "title": "Recipes",
+      "question": "What can I make at this station?",
+      "answer": "Pick a station: every item and piece it makes, with what goes in, the station level it needs and what each upgrade costs.",
+      "station": "Station",
+      "noStation": "No station",
+      "open": "Recipe",
+      "level": "Station level {level}",
+      "step": "Quality {quality} at level {level}: {cost}",
+      "head": {
+        "result": "Result",
+        "ingredients": "Ingredients"
       }
     },
     "craftTree": {
@@ -887,9 +907,7 @@
       },
       "head": {
         "piece": "Piece",
-        "uses": "What it is for",
-        "stationNearby": "Station nearby",
-        "materials": "Materials"
+        "uses": "What it is for"
       },
       "use": {
         "station": "Crafting station",
@@ -1202,14 +1220,10 @@
       },
       "head": {
         "item": "Item",
-        "stats": "Stats",
-        "station": "Station",
-        "materials": "Materials",
-        "upgrades": "Each upgrade"
+        "stats": "Stats"
       },
       "upgrade": {
         "each": "Each step: {gains}",
-        "step": "Quality {quality}, level {level}:",
         "armor": "Armour +{value}",
         "durability": "Durability +{value}",
         "block": "Block armour +{value}",
