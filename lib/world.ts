@@ -11,6 +11,8 @@ export const MAP_LAYERS = [
   "bosses",
   "traders",
   "buildings",
+  "northVillages",
+  "charredFortresses",
   "dungeons",
   "resources",
   "ore",
@@ -29,6 +31,9 @@ export const DEFAULT_LAYERS: Record<MapLayer, boolean> = {
   resources: false,
   // The villages and farms drawn from above (the owner, 2026-11-19).
   buildings: true,
+  // Each a layer of its own (the owner, 2026-12-03).
+  northVillages: true,
+  charredFortresses: true,
   ore: false,
   trees: true,
   fineWood: false,
