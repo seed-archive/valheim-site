@@ -562,7 +562,6 @@ Hugin, y mi deber es guiarte en tus viajes» (tutorial_stemple1_text), the menus
   capitals («Mejores semillas», «Mapa de semillas de Valheim»). Game terms keep the game's capitals inside a
   sentence («la Forja del Potencial», «el Bosque negro», «Tierras Nubladas»). Days and months are lower case.
 - Accents on capitals always: «Ídolo», «Árbol de fabricación».
-- A page's bold question and the guides list's line for that page use the same Spanish words.
 - "Every minute" in a plural on minutes: `=1 {Cada minuto}` before `one {Cada # minuto}`, so 1 reads without the
   number.
 - Gender agreement: an adjective or article beside a placeholder agrees with what the placeholder always is (a

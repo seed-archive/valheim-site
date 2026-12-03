@@ -42,7 +42,9 @@ the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`), 
 `siteMenu` turns it into the shared package's menu (`@seed-archive/ui/menu`) in the page's language: the header
 (`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the package's
 `SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a linked heading and each page
-in its sentence) are built from it. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
+as its name, a bold link on a line of its own, with its `line` below as its description) are built from it. A `line`
+is a description that stands alone (the portal's `docs/seo.md` → An index line): it starts with a capital, reads as
+one whole phrase, holds no question, colon or tag, is 160 characters or fewer, and does not repeat the page's name. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
 `food`, Materials `materials`, Your base `base`. Every old address answers 308 in one hop to the new one, the
 language kept, or to `/en/…` without one (`MOVED` in `next.config.ts`): `/catalog/<kind>` →
 `/database/<group>/<kind>`, `/catalog` → `/database`, `/guides/farming` → `/guides/basics/farming`,
