@@ -12,10 +12,7 @@ import { PageTrail } from "@/components/PageTrail";
 
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
-import {
-  BiomeSections,
-  searchText,
-} from "@/components/catalog/BiomeSections";
+import { BiomeSections, searchText } from "@/components/catalog/BiomeSections";
 import { Product, Recipes } from "@/components/catalog/Crafting";
 import { CraftingBook } from "@/components/catalog/CraftingBook";
 import { TableSearch } from "@/components/catalog/TableSearch";
@@ -115,7 +112,7 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
                   {/* The base at the mead ketill, then the bottles the
                       fermenter makes of it. */}
                   <Stack spacing={1}>
-                    <Recipes item={b.key} />
+                    <Recipes item={b.key} product={Boolean(m)} />
                     {m ? <Recipes item={m.key} /> : null}
                   </Stack>
                 </TableCell>

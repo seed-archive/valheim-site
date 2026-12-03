@@ -52,8 +52,10 @@ export function Product(props: { item: string; count?: number }) {
 }
 
 // Every recipe that makes an item, one line each (the archive's shared recipe
-// line), or the page's dash when none does.
-export function Recipes(props: { item: string }) {
+// line), or the page's dash when none does. A catalogue row names its item in
+// its first cell, so the line leaves out the arrow and the item; `product`
+// keeps them where the cell's item is not the row's (a mead's base).
+export function Recipes(props: { item: string; product?: boolean }) {
   const { book } = useCrafting();
   const recipes = useMemo(() => madeBy(book, props.item), [book, props.item]);
   if (recipes.length === 0) {
@@ -62,7 +64,7 @@ export function Recipes(props: { item: string }) {
   return (
     <Stack spacing={1}>
       {recipes.map((recipe, i) => (
-        <RecipeLine key={i} recipe={recipe} />
+        <RecipeLine key={i} recipe={recipe} product={props.product ?? false} />
       ))}
     </Stack>
   );
