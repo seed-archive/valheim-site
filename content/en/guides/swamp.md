@@ -91,6 +91,12 @@ An Abomination rises from deep Swamp ground the first time you walk onto it, so 
 
 In a Swamp, and nothing leads to her. She stands in Bonemass's own Swamp on {{swampWitch}}% of seeds, so you meet her while you comb it, or you do not. What she sells is on [What to buy from the traders](/catalog/traders).
 
+## What patches hide in the Swamp?
+
+Here and there the game turns a stretch of the Swamp into a patch of its own, with its own creatures or plants; the last column is how often Bonemass's altar stands in one.
+
+Figure: subbiomes
+
 ## Where is Bonemass's altar?
 
 Where his Vegvísir shows it, in the deep of the Swamp. The altar takes {{witheredBones}} withered bones.

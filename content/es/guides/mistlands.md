@@ -77,6 +77,12 @@ Los dos piden Eitr refinado, así que ninguno llega antes que la savia. La capa 
 
 Con las estaciones en pie, la tierra ofrece dos caminos. Caparazón y acero: la armadura pide el Caparazón de {{killsSeeker, plural, one {# buscador} other {# buscadores}}}, y las armas son el Caminante de la Neblina, Krom, el Demoledor y la Arbalesta. O la ropa tejida en Eitr y los [báculos](/catalog/staffs): poca armadura, y una magia que los buscadores no resisten, alimentada por comida de eitr en lugar de parte de tu salud. La página de [armaduras](/catalog/armour) tiene las dos armaduras.
 
+## ¿Qué rincones esconden las Tierras Nubladas?
+
+Aquí y allá el juego convierte un trozo de las Tierras Nubladas en un rincón propio, con sus propias criaturas o plantas; la última columna dice con qué frecuencia la puerta de la Reina está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está la puerta de la Reina?
 
 Donde la muestra su Vegvísir, y el Vegvísir está en algunas de las salas de las Minas infestadas: las minas que limpias por los fragmentos lo encuentran por el camino. Por lo general, la puerta está a {{homeQueenM}} m de tu hogar, {{homeQueenMLow}}–{{homeQueenMHigh}} m en la mitad central de las semillas, así que es una travesía, no un paseo.

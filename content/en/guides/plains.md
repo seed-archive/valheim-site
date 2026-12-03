@@ -82,6 +82,12 @@ Not always, and it is worth knowing before you settle by his altar:
 
 On {{yagluthTotems}}% of seeds his own Plains hold all {{yagluthTotemsNeed}}, and on {{yagluthTotemsOneLand}}% they can all be walked to with no water between; on the rest the last totems come from a second Plains, however near his altar is. Count the towers and the villages before you build the farm. As a rule his Plains hold {{yagluthVillages}} villages, with {{yagluthTotemsIn}} totems among them; the outposts add their one totem each, {{yagluthTowers}} as a rule.
 
+## What patches hide in the Plains?
+
+Here and there the game turns a stretch of the Plains into a patch of its own, with its own creatures or plants; the last column is how often Yagluth's altar stands in one.
+
+Figure: subbiomes
+
 ## Where is Yagluth's altar?
 
 On the shore you sailed along, and his Vegvísir in the Plains' standing stones and stone towers confirms it. A Fuling village stands within {{campReachMidM}} m of his altar on {{yagluthVillageMid}}% of seeds: clear it before you lay the totems, or it joins the fight.

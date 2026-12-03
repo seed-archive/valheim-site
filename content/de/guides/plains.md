@@ -82,6 +82,12 @@ Nicht immer, und es lohnt sich, das zu wissen, bevor du dich bei seinem Altar ni
 
 Auf {{yagluthTotems}} % der Seeds haben seine eigenen Ebenen alle {{yagluthTotemsNeed}}, und auf {{yagluthTotemsOneLand}} % erreichst du sie alle zu Fuß, ohne Wasser dazwischen; auf den übrigen kommen die letzten Totems aus einem zweiten Gebiet der Ebenen, wie nah sein Altar auch liegt. Zähl die Türme und die Dörfer, bevor du den Hof baust. In der Regel haben seine Ebenen {{yagluthVillages, plural, one {# Dorf} other {# Dörfer}}} mit {{yagluthTotemsIn, plural, one {# Totem} other {# Totems}}} darunter; die Außenposten geben je ihr eines Totem dazu, in der Regel {{yagluthTowers}}.
 
+## Welche Flecken verbergen die Ebenen?
+
+Hier und da macht das Spiel aus einem Stück der Ebenen einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen; die letzte Spalte sagt, wie oft Yagluths Altar in einem steht.
+
+Figure: subbiomes
+
 ## Wo steht Yagluths Altar?
 
 An der Küste, die du entlanggesegelt bist, und sein Vegvisir in den Menhiren und Steintürmen der Ebenen bestätigt es. Auf {{yagluthVillageMid}} % der Seeds steht ein Fuling-Dorf innerhalb von {{campReachMidM}} m um seinen Altar: Räum es, bevor du die Totems ablegst, sonst mischt es im Kampf mit.

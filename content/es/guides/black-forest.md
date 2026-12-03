@@ -74,6 +74,12 @@ Zanahorias e hidromiel. El Cultivador, una herramienta de bronce, convierte las 
 
 En algún lugar de un Bosque negro, dice el cuervo, y no puede decir más: nada en el mundo señala al comerciante. Te lo encuentras mientras recorres el bosque, o no. Las monedas de las cámaras funerarias son para él, y lo primero que compran es Megingjord, el cinturón que te deja cargar mucho más; el resto de sus mercancías está en [Qué comprar a los comerciantes](/catalog/traders).
 
+## ¿Qué rincones esconde el Bosque negro?
+
+Aquí y allá el juego convierte un trozo del Bosque negro en un rincón propio, con sus propias criaturas o plantas; la última columna dice con qué frecuencia el altar del Sabio está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está el altar del Sabio?
 
 Donde lo muestra su Vegvísir, y en el {{homeElderOnLand}} % de las semillas en la misma tierra que tu hogar, un paseo sin agua de por medio. En las demás semillas el Karve va primero.

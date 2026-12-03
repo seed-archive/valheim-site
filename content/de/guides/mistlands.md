@@ -77,6 +77,12 @@ Beide verlangen Verfeinertes Eitr, also kommt keiner von beiden vor dem Harz. De
 
 Mit den Stationen steht das Land dir auf zwei Wegen offen. Chitinpanzer und Stahl: Die Rüstung verlangt den Chitinpanzer von {{killsSeeker, plural, one {# Sucher} other {# Suchern}}}, und die Waffen sind der Nebelbrecher, Krom, der Zerstörer und die Arbalest. Oder Eitr-Gewebe und die [Stäbe](/catalog/staffs): wenig Rüstung und Magie, der die Sucher nicht widerstehen, genährt von Eitr-Essen anstelle eines Teils deiner Gesundheit. Die Seite [Rüstung](/catalog/armour) hat beide Rüstungen.
 
+## Welche Flecken verbergen die Nebellande?
+
+Hier und da macht das Spiel aus einem Stück der Nebellande einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen; die letzte Spalte sagt, wie oft das Tor der Königin in einem steht.
+
+Figure: subbiomes
+
 ## Wo ist das Tor der Königin?
 
 Wo ihr Vegvisir es zeigt, und der Vegvisir steht in manchen Räumen der Befallenen Minen: Die Minen, die du für die Fragmente räumst, finden ihn unterwegs. In der Regel ist das Tor {{homeQueenM}} m von zu Hause entfernt, {{homeQueenMLow}}–{{homeQueenMHigh}} m bei der mittleren Hälfte der Seeds, also ist es eine Seereise, kein Spaziergang.

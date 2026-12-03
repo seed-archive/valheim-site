@@ -64,6 +64,12 @@ Casi siempre. El altar de Moder pide {{moderEggs, plural, one {# Huevo de dragó
 
 Un huevo pesa demasiado para llevar dos a la vez, y ningún portal lo deja pasar, así que cada una de esas distancias se camina de ida y vuelta con un huevo. Encuentra primero el altar y luego trae los huevos de los nidos más cercanos a él, el más lejano por lo general a {{moderNestM}} m. El [mapa de semillas](/tools/map) muestra los nidos alrededor de tu propio altar.
 
+## ¿Qué rincones esconde la Montaña?
+
+Aquí y allá el juego convierte un trozo de la Montaña en un rincón propio, con sus propias criaturas o plantas; la última columna dice con qué frecuencia el altar de Moder está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está el altar de Moder?
 
 Donde lo muestra su Vegvísir, en lo alto de su propia Montaña: por lo general a {{moderAltitudeM}} m sobre el mar, y a {{altarShoreModer}} m de la orilla donde espera tu barco.
