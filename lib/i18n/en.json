@@ -279,6 +279,7 @@
       "station": "Station",
       "noStation": "No station",
       "open": "Recipe",
+      "close": "Close",
       "level": "Station level {level}",
       "step": "Quality {quality} at level {level}: {cost}",
       "head": {

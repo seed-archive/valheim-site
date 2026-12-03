@@ -21,11 +21,16 @@ import {
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import { PageTrail } from "@/components/PageTrail";
+import {
+  CardButton,
+  RecipeCards,
+} from "@/components/tools/recipes/RecipeCards";
 import { StationPicker } from "@/components/tools/recipes/StationPicker";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type ServerIntl } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
+import { craftData } from "@/lib/valheim/craft-book";
 import {
   GEAR,
   PIECES,
@@ -118,7 +123,7 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
             >
               <TableCell>
                 <ItemIcon item={r.key}>
-                  {name(r.row.name)}
+                  <CardButton item={r.key}>{name(r.row.name)}</CardButton>
                   {r.gear && (r.row as Gear).amount > 1
                     ? ` × ${(r.row as Gear).amount}`
                     : ""}
@@ -176,21 +181,25 @@ export default async function RecipesPage() {
             }))}
           />
         </Suspense>
-        <TableSearch>
-          {STATIONS.map((s) => (
-            <Box
-              component="section"
-              key={stationSlug(s)}
-              data-station={stationSlug(s)}
-            >
-              {recipeTable(
-                recipes.filter((r) => r.row.station === s),
-                name,
-                intl,
-              )}
-            </Box>
-          ))}
-        </TableSearch>
+        <RecipeCards
+          data={await craftData({ rows: recipes.map((r) => r.key) })}
+        >
+          <TableSearch>
+            {STATIONS.map((s) => (
+              <Box
+                component="section"
+                key={stationSlug(s)}
+                data-station={stationSlug(s)}
+              >
+                {recipeTable(
+                  recipes.filter((r) => r.row.station === s),
+                  name,
+                  intl,
+                )}
+              </Box>
+            ))}
+          </TableSearch>
+        </RecipeCards>
       </Container>
       <ArchiveFooter />
     </>

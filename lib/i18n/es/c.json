@@ -457,6 +457,7 @@
       "station": "Estación",
       "noStation": "Sin estación",
       "open": "Receta",
+      "close": "Cerrar",
       "level": "Nivel de estación {level}",
       "step": "Calidad {quality} en el nivel {level}: {cost}",
       "head": {
