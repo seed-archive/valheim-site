@@ -256,7 +256,9 @@
       },
       "head": {
         "piece": "Objekt",
-        "uses": "Wofür"
+        "uses": "Wofür",
+        "stationNearby": "Station in der Nähe",
+        "materials": "Materialien"
       },
       "use": {
         "station": "Handwerksstation",

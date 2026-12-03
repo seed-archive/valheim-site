@@ -256,7 +256,9 @@
       },
       "head": {
         "piece": "Pieza",
-        "uses": "Para qué sirve"
+        "uses": "Para qué sirve",
+        "stationNearby": "Estación cercana",
+        "materials": "Materiales"
       },
       "use": {
         "station": "Estación de trabajo",
