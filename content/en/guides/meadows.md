@@ -53,6 +53,12 @@ Stop at {{hivesFor1}}. They keep one fermenter busy, and a second fermenter on t
 
 In the Meadows, but not near you: her camp stands {{homeHildirM}} m from home as a rule, {{homeHildirMLow}}–{{homeHildirMHigh}} m on the middle half of seeds, and the raven only says she is somewhere in land like this. You find her once you range far, not in the first days. What she sells, and the chests she asks you to bring her, are on [What to buy from the traders](/catalog/traders).
 
+## What patches hide in the Meadows?
+
+Here and there the game turns a stretch of the Meadows into a patch of its own, with its own creatures or plants. Eikthyr's altar never stands in one.
+
+Figure: subbiomes
+
 ## Where is Eikthyr's altar?
 
 His Vegvísir stands among the Sacrificial Stones, and reading it puts the altar on your map.

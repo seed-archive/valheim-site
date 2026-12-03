@@ -53,6 +53,12 @@ Quédate en {{hivesFor1}}. Mantienen ocupado un fermentador, y un segundo fermen
 
 En las Praderas, pero no cerca de ti: por lo general, su campamento está a {{homeHildirM}} m del hogar, {{homeHildirMLow}}–{{homeHildirMHigh}} m en la mitad central de las semillas, y el cuervo solo dice que está en algún lugar de una tierra como esta. La encuentras cuando te alejas mucho, no en los primeros días. Lo que vende, y los cofres que te pide que le lleves, están en [Qué comprar a los comerciantes](/catalog/traders).
 
+## ¿Qué rincones esconden las Praderas?
+
+Aquí y allá el juego convierte un trozo de las Praderas en un rincón propio, con sus propias criaturas o plantas. El altar de Eikthyr nunca está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está el altar de Eikthyr?
 
 Su Vegvísir está entre las piedras de sacrificio, y leerlo pone el altar en tu mapa.

@@ -1,0 +1,60 @@
+{
+  "bonemass": [
+    ["lantern", 1.0],
+    ["bones", 2.0],
+    ["hut", 3.0],
+    ["bog", 3.0],
+    ["bat", 0.0],
+    ["abomination", 2.0],
+    ["thistle", 0.0],
+    ["statue", 3.0]
+  ],
+  "eikthyr": [
+    ["mushroom", 0.0],
+    ["lantern", 0.0],
+    ["menhir", 0.0],
+    ["dark", 0.0],
+    ["peaceful", 0.0],
+    ["dandelion", 0.0],
+    ["raspberry", 0.0],
+    ["smalltree", 0.0],
+    ["birch", 0.0],
+    ["greyling", 0.0]
+  ],
+  "kall": [["lantern", 0.0]],
+  "moder": [
+    ["lantern", 0.0],
+    ["wolf", 6.0],
+    ["drake", 6.0],
+    ["fortress", 4.0]
+  ],
+  "theElder": [
+    ["mushroom", 0.0],
+    ["lantern", 0.0],
+    ["troll", 0.0],
+    ["root", 2.0],
+    ["ruin", 1.0],
+    ["rock", 2.0],
+    ["pinetree", 0.0],
+    ["blueberry", 1.0],
+    ["kalhygge", 0.0],
+    ["thistle", 0.0]
+  ],
+  "theQueen": [
+    ["lantern", 0.0],
+    ["bones", 0.0],
+    ["rockless", 7.0],
+    ["trees", 4.0],
+    ["swords", 1.0],
+    ["hare", 1.0],
+    ["broodSwarm", 0.0]
+  ],
+  "yagluth": [
+    ["lantern", 0.0],
+    ["bones", 0.0],
+    ["menhir", 0.0],
+    ["lox", 0.0],
+    ["goblin", 1.0],
+    ["death", 0.0]
+  ]
+}

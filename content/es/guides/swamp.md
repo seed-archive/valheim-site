@@ -91,6 +91,12 @@ Una abominación surge del suelo profundo del Pantano la primera vez que lo pisa
 
 En un Pantano, y nada lleva hasta ella. Está en el propio Pantano de Tuétano en el {{swampWitch}} % de las semillas, así que te la encuentras mientras lo recorres, o no. Lo que vende está en [Qué comprar a los comerciantes](/catalog/traders).
 
+## ¿Qué rincones esconde el Pantano?
+
+Aquí y allá el juego convierte un trozo del Pantano en un rincón propio, con sus propias criaturas o plantas; la última columna dice con qué frecuencia el altar de Tuétano está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está el altar de Tuétano?
 
 Donde lo muestra su Vegvísir, en lo hondo del Pantano. El altar se lleva {{witheredBones, plural, one {# hueso pálido} other {# huesos pálidos}}}.

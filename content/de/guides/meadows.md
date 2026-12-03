@@ -53,6 +53,12 @@ Hör bei {{hivesFor1}} auf. Sie halten einen Fermentierer beschäftigt, und ein 
 
 Im Grasland, aber nicht in deiner Nähe: Ihr Lager steht in der Regel {{homeHildirM}} m von zu Hause entfernt, {{homeHildirMLow}}–{{homeHildirMHigh}} m auf der mittleren Hälfte der Seeds, und der Rabe sagt nur, dass sie irgendwo in Land wie diesem ist. Du findest sie, wenn du weit umherziehst, nicht in den ersten Tagen. Was sie verkauft und die Truhen, die du ihr bringen sollst, stehen in [Was du bei den Händlern kaufst](/catalog/traders).
 
+## Welche Flecken verbirgt das Grasland?
+
+Hier und da macht das Spiel aus einem Stück Grasland einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen. Eikthyrs Altar steht nie in einem.
+
+Figure: subbiomes
+
 ## Wo steht Eikthyrs Altar?
 
 Sein Vegvisir steht zwischen den Opfersteinen, und wenn du ihn liest, kommt der Altar auf deine Karte.

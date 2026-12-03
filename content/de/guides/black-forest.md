@@ -74,6 +74,12 @@ Karotten und Met. Der Pflug, ein Werkzeug aus Bronze, macht aus den wilden Karot
 
 Irgendwo in einem Düsterwald, sagt der Rabe, und mehr kann er nicht sagen: Nichts in der Welt weist auf den Händler hin. Du triffst ihn, während du den Wald durchkämmst, oder eben nicht. Die Münzen aus den Grabkammern sind für ihn, und das Erste, was sie kaufen, ist Megingiard, der Gürtel, mit dem du viel mehr tragen kannst; der Rest seiner Waren steht unter [Was du bei den Händlern kaufst](/catalog/traders).
 
+## Welche Flecken verbirgt der Düsterwald?
+
+Hier und da macht das Spiel aus einem Stück Düsterwald einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen; die letzte Spalte sagt, wie oft der Altar des Uralten in einem steht.
+
+Figure: subbiomes
+
 ## Wo ist der Altar des Uralten?
 
 Dort, wo sein Vegvisir ihn zeigt, und auf {{homeElderOnLand}} % der Seeds auf dem eigenen Land deines Zuhauses, ein Fußweg ohne Wasser dazwischen. Auf den anderen Seeds kommt zuerst die Karve.

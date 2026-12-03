@@ -77,6 +77,12 @@ Both take refined eitr, so neither comes before the sap. The cape saves your lif
 
 With the stations up, the land offers two roads. Carapace and steel: the armour takes {{killsSeeker}} Seekers' carapace, and the weapons are the Mistwalker, Krom, the Demolisher and the arbalest. Or eitr-weave and the [staffs](/catalog/staffs): little armour, and magic that the Seekers do not resist, fed by eitr food in place of some of your health. The [armour](/catalog/armour) page has both armours.
 
+## What patches hide in the Mistlands?
+
+Here and there the game turns a stretch of the Mistlands into a patch of its own, with its own creatures or plants; the last column is how often the Queen's gate stands in one.
+
+Figure: subbiomes
+
 ## Where is the Queen's gate?
 
 Where her Vegvísir shows it, and the Vegvísir stands in some of the Infested Mines' rooms: the mines you clear for the fragments find it on the way. As a rule the gate is {{homeQueenM}} m from home, {{homeQueenMLow}}–{{homeQueenMHigh}} m on the middle half of seeds, so it is a voyage, not a walk.
