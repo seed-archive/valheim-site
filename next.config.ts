@@ -62,6 +62,12 @@ const MOVED: [string, string][] = [
     `/catalog/${page.href.split("/").pop()}`,
     page.href,
   ]),
+  // The crafting and build pieces pages of the old catalogue, split into the
+  // Database's groups (docs/seo.md): the recipes went to Tools → Recipes, the
+  // pieces to the base group. Ahead of the catch-all, which would send them to
+  // pages that do not exist (#67).
+  ["/catalog/crafting", "/tools/recipes"],
+  ["/catalog/build-pieces", "/database/base"],
   ["/catalog/:path+", "/database/:path+"],
   // The bosses, the traders and comfort left the database for the Basics
   // (the owner, 2026-11-25).

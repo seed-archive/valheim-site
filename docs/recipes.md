@@ -33,7 +33,9 @@ Meads page shows the mead, its effect and its base. Each row carries a link to i
 `recipeAddress(key, station)`).
 
 Ingredient links (`recipeHref` of `lib/valheim/recipes.ts`) still lead to the item's Database row, so a row's old
-anchor address keeps working.
+anchor address keeps working. The old catalogue's `/catalog/crafting` leads to Tools → Recipes and
+`/catalog/build-pieces` to the Database's base group (`MOVED` in `next.config.ts`, ahead of the `/catalog/:path+`
+catch-all; `test/redirects.test.ts`).
 
 ## Checks
 
