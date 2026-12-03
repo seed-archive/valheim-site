@@ -67,23 +67,22 @@ const itemsOf = (u: Use, name: GameName, intl: ServerIntl) =>
       ? name(u.items)
       : "";
 
-// What a piece is for, one use a line.
-const uses = (b: Piece, name: GameName, intl: ServerIntl) => {
+// What a piece is for, one use a line, with its numbers and names: the cell
+// shows these lines and the row's search reads the same.
+const useLines = (b: Piece, name: GameName, intl: ServerIntl) => {
   const t = words(intl);
-  return (b.uses as Use[]).map((u) => (
-    <Box key={u.use} component="span" sx={{ display: "block" }}>
-      {t(`use.${u.use}`, {
-        value: u.value ?? "",
-        slots: u.slots ?? "",
-        station: u.station ? name(u.station) : "",
-        items: itemsOf(u, name, intl),
-        fuel: u.fuel ? name(u.fuel) : "",
-        material: u.material ? t(`material.${u.material}`) : "",
-        sail: u.sail ?? "",
-        oars: u.oars ?? "",
-      })}
-    </Box>
-  ));
+  return (b.uses as Use[]).map((u) =>
+    t(`use.${u.use}`, {
+      value: u.value ?? "",
+      slots: u.slots ?? "",
+      station: u.station ? name(u.station) : "",
+      items: itemsOf(u, name, intl),
+      fuel: u.fuel ? name(u.fuel) : "",
+      material: u.material ? t(`material.${u.material}`) : "",
+      sail: u.sail ?? "",
+      oars: u.oars ?? "",
+    }),
+  );
 };
 
 function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
@@ -108,43 +107,54 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((b) => (
-            <TableRow
-              key={b.key}
-              id={b.key.toLowerCase()}
-              data-search={searchText(
-                name(b.name),
-                name(b.tool),
-                b.station && name(b.station),
-                ...(b.uses as Use[]).map((u) => t(`use.${u.use}`)),
-                ...b.resources.map((r) => name(r.name)),
-              )}
-            >
-              <TableCell>
-                <Product item={b.key} />
-                {b.season || intl.has(note(b.key)) ? (
-                  <Typography
-                    component="span"
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block" }}
-                  >
-                    {/* The note that tells twins apart, then the season. */}
-                    {[
-                      intl.has(note(b.key)) ? intl.format(note(b.key)) : null,
-                      b.season ? seasonNote(b.season, intl) : null,
-                    ]
-                      .filter(Boolean)
-                      .join(". ")}
-                  </Typography>
-                ) : null}
-              </TableCell>
-              <TableCell>{b.uses.length ? uses(b, name, intl) : "—"}</TableCell>
-              <TableCell>
-                <Recipes item={b.key} />
-              </TableCell>
-            </TableRow>
-          ))}
+          {rows.map((b) => {
+            const lines = useLines(b, name, intl);
+            return (
+              <TableRow
+                key={b.key}
+                id={b.key.toLowerCase()}
+                data-search={searchText(
+                  name(b.name),
+                  name(b.tool),
+                  b.station && name(b.station),
+                  ...lines,
+                  ...b.resources.map((r) => name(r.name)),
+                )}
+              >
+                <TableCell>
+                  <Product item={b.key} />
+                  {b.season || intl.has(note(b.key)) ? (
+                    <Typography
+                      component="span"
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{ display: "block" }}
+                    >
+                      {/* The note that tells twins apart, then the season. */}
+                      {[
+                        intl.has(note(b.key)) ? intl.format(note(b.key)) : null,
+                        b.season ? seasonNote(b.season, intl) : null,
+                      ]
+                        .filter(Boolean)
+                        .join(". ")}
+                    </Typography>
+                  ) : null}
+                </TableCell>
+                <TableCell>
+                  {lines.length
+                    ? lines.map((line, i) => (
+                        <Box key={i} component="span" sx={{ display: "block" }}>
+                          {line}
+                        </Box>
+                      ))
+                    : "—"}
+                </TableCell>
+                <TableCell>
+                  <Recipes item={b.key} />
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>
