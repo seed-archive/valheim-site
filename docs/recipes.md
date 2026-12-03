@@ -25,6 +25,14 @@ in the Database.
 - **Menu and sitemap.** `lib/tools.ts` (`archive.recipes`, its index line `pages.tools.recipes`) and the hand-kept
   list of `app/sitemap.ts`. The page's words are `pages.recipes.*`.
 
+## The item card
+
+A result's name on Tools → Recipes is a button (`CardButton` of `components/tools/recipes/RecipeCards.tsx`) that
+opens the item's card: a dialog with its name and the shared recipe tree (`RecipeTree` of `@seed-archive/ui/crafting`)
+down to what you gather. The card is the site's own; only the tree is shared. `RecipeCards` holds the book of every
+recipe (`craftData` of `lib/valheim/craft-book.ts`, the whole book, so a tree reaches every ingredient's own
+recipe) once for the page, in a `CraftingProvider`.
+
 ## The Database
 
 The weapon, armour, bow, staff and tool tables (`components/catalog/GearPage.tsx`) show an item and its stats; what
@@ -42,6 +50,3 @@ catch-all; `test/redirects.test.ts`).
 `test/recipes.test.ts`: every recipe's station has a tab, the tabs are named once with `NO_STATION` last, no tab
 holds two rows with one id, and a Database link opens its own station's tab on its row.
 
-## Open
-
-- The item card with the shared recipe tree (`@seed-archive/ui/crafting`) opened from a row, after this page.

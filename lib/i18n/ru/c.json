@@ -457,6 +457,7 @@
       "station": "Станок",
       "noStation": "Без станка",
       "open": "Рецепт",
+      "close": "Закрыть",
       "level": "Уровень станка {level}",
       "step": "Качество {quality} на уровне {level}: {cost}",
       "head": {
