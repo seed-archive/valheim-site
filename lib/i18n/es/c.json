@@ -272,8 +272,9 @@
         "storage": "Almacenamiento, casillas: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal que deja pasar el metal",
-        "ship": "Barco",
+        "ship": "Barco: {sail, number} m/s a toda vela con el viento de popa, {oars, number} m/s a remo",
         "cart": "Carro",
+        "health": "Salud {value}",
         "map": "Comparte el mapa",
         "seat": "Asiento",
         "display": "Muestra un objeto",
@@ -655,7 +656,7 @@
       },
       "title": "Barcos y carros",
       "question": "¿Qué barco construir?",
-      "lead": "La balsa, el Karve, el Barco vikingo o el Drakkar, el carro y las armas de asedio: lo que necesita cada uno para construirse, por bioma."
+      "lead": "El Barco vikingo navega más rápido y el Drakkar carga más y aguanta más; la balsa y el Karve te llevan al otro lado al principio. Lo rápido que va cada uno a vela y a remo, su bodega, su salud y lo que necesita para construirse, por bioma, con el carro y las armas de asedio."
     }
   }
 }

@@ -899,8 +899,9 @@
         "storage": "Storage, slots: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal that lets metal through",
-        "ship": "Ship",
+        "ship": "Ship: {sail, number} m/s under full sail with the wind astern, {oars, number} m/s at the oars",
         "cart": "Cart",
+        "health": "Health {value}",
         "map": "Shares the map",
         "seat": "Seat",
         "display": "Shows an item",
@@ -1124,7 +1125,7 @@
       },
       "title": "Ships and carts",
       "question": "Which ship to build?",
-      "lead": "The raft, the Karve, the Longship or the Drakkar, the cart and the siege engines: what each takes to build, by biome."
+      "lead": "The Longship sails fastest and the Drakkar carries most and lasts longest; the raft and the Karve get you across early. How fast each sails and rows, its hold, its health and what it takes to build, by biome, with the cart and the siege engines."
     },
     "otherPieces": {
       "meta": {
