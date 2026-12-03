@@ -524,7 +524,6 @@ reader (a group of players in a multiplayer world may be «ihr» only inside a s
   «{m} m», «{v} m/s», «{n} min». Percent also takes a no-break space in German: «{v} %», «{pct} %».
 - An ordinal is a number with a point: «die 10. Welt», «Stufe 3».
 - ß and umlauts always (Floß, Bärenhöhle, Jötnar); never ss, ae, oe, ue.
-- A page's bold question and the guides list's line for that page use the same German words.
 
 ## 5. Plurals
 
