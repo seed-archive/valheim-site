@@ -883,7 +883,9 @@
       },
       "head": {
         "piece": "Piece",
-        "uses": "What it is for"
+        "uses": "What it is for",
+        "stationNearby": "Station nearby",
+        "materials": "Materials"
       },
       "use": {
         "station": "Crafting station",
@@ -1068,10 +1070,12 @@
       "hives": "<b>How many beehives a fermenter needs:</b> a mead base takes {honey} honey, a hive makes one honey every {hive, plural, one {{hive} second} other {{hive} seconds}}, and a fermenter turns a base every {ferment, plural, one {{ferment} second} other {{ferment} seconds}}, so one fermenter that never stands idle takes {honey} × {hive} ÷ {ferment} = {hives, plural, one {# hive} other {# hives}}.",
       "head": {
         "mead": "Mead",
-        "effect": "What it does"
+        "effect": "What it does",
+        "base": "Base, at the mead ketill"
       },
       "lasts": "Lasts {minutes} min",
-      "lastsSeconds": "Lasts {seconds} s"
+      "lastsSeconds": "Lasts {seconds} s",
+      "makes": "{count, plural, other {The fermenter makes #}}"
     },
     "stations": {
       "meta": {
@@ -1195,7 +1199,8 @@
       "head": {
         "item": "Item",
         "stats": "Stats",
-        "recipe": "Recipe",
+        "station": "Station",
+        "materials": "Materials",
         "upgrades": "Each upgrade"
       },
       "upgrade": {
@@ -1270,6 +1275,7 @@
         "quality": "Quality up to {value}",
         "set": "Set of {value}"
       },
+      "stationLevel": "{station}, level {level}",
       "noStation": "By hand",
       "season": "Only {from}–{to}"
     },
