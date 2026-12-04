@@ -14,6 +14,27 @@ const PAGES = new Set([
   ...CATALOG_GROUPS.map((g) => g.href),
 ]);
 
+// The one-page Recipes' address with a station (#74): the cauldron's on
+// Cooking, the forge's and by hand on Crafting, never the bare index.
+it.each([
+  ["cauldron", "/:lang/tools/recipes/cooking"],
+  ["forge", "/:lang/tools/recipes/crafting"],
+  ["by-hand", "/:lang/tools/recipes/crafting"],
+])("sends the old recipes page with station %s to %s", async (station, to) => {
+  const redirects = (await nextConfig.redirects?.()) ?? [];
+  const hit = redirects.find(
+    (r) =>
+      r.source.endsWith("/tools/recipes") &&
+      r.has?.some(
+        (h) =>
+          h.type === "query" &&
+          h.key === "station" &&
+          new RegExp(`^${h.value}$`).test(station),
+      ),
+  );
+  expect(hit?.destination).toEqual(to);
+});
+
 it.each([
   ["/catalog/crafting", "/tools/recipes/crafting"],
   ["/catalog/build-pieces", "/database/base"],

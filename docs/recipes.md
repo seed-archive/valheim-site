@@ -60,6 +60,12 @@ anchor address keeps working. The old catalogue's `/catalog/crafting` leads to T
 `/catalog/build-pieces` to the Database's base group (`MOVED` in `next.config.ts`, ahead of the `/catalog/:path+`
 catch-all; `test/redirects.test.ts`).
 
+The group's own address with a station, `/tools/recipes?station=<slug>&want=<item>`, leads to the page that holds
+that station, its query kept: a cooking station's slug to Cooking, any other to Crafting (`recipes` in
+`next.config.ts`, a `has` query rule per page). The station order and slugs live in
+`lib/valheim/station-order.ts`, which imports nothing, because the config's loader resolves no `@/` path and no JSON;
+`lib/valheim/stations.ts` re-exports them.
+
 ## Checks
 
 `test/recipes.test.ts`: every recipe's and conversion's station has a tab on exactly one page, the tabs are named
