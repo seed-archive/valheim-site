@@ -5,28 +5,40 @@ in the Database.
 
 ## Tools → Recipes
 
-`/valheim/<lang>/tools/recipes?station=<station>&want=<item>` (`app/[lang]/tools/recipes/page.tsx`).
+`/valheim/<lang>/tools/recipes` is the group's index (`MenuIndex`) over two pages that work alike,
+`/tools/recipes/crafting` and `/tools/recipes/cooking`, each `?station=<station>&want=<item>`
+(`components/tools/recipes/RecipesPage.tsx`, `RecipeKind`).
 
-- **What it lists.** Every made item of the Valheim generator's crafting data (`crafting.json` → `gear`) and every
-  building piece the Database draws a row for (`building` with a `page`, less the hammer's repair mode). The lists
-  are `GEAR` and `PIECES` of `lib/valheim/stations.ts`.
-- **Stations.** One tab a station, in `STATION_ORDER` (the order a run meets them), only those that make something;
-  recipes with no station (made by hand, or a piece the hammer builds anywhere) stand last under `NO_STATION`. A
-  station's slug in the address is its English name in lower case with dashes (`stationSlug`).
+- **What they list.** Every made item of the Valheim generator's crafting data (`crafting.json` → `gear`), every
+  building piece the Database draws a row for (`building` with a `page`, less the hammer's repair mode), and every
+  conversion of a converting station (`CONVERSIONS` of `lib/valheim/conversions.ts`: the smelter's ore into a bar,
+  the oven's dough into bread), a row each turning one item into another. The lists are `GEAR`, `PIECES` and
+  `CONVERSIONS` of `lib/valheim/stations.ts`.
+- **Which page.** Cooking holds the food stations and the cooking converters (`STATION_ORDER[COOKING]`: the cooking
+  stations, the cauldron, the fermenter, the food preparation table with its fishing baits, the stone oven, the mead
+  ketill); crafting every other station and the converters of metal, coal, flour, thread, eitr and casts
+  (`STATION_ORDER[CRAFTING]`), with by hand last (the coordinator, 2026-12-04, #74). `kindOf(station)` names a
+  station's page.
+- **Stations.** One tab a station, in the page's order (the order a run meets them), only those that make something;
+  recipes with no station (made by hand, or a piece the hammer builds anywhere) stand last on crafting under
+  `NO_STATION`, labelled By hand. A station's slug in the address is its English name in lower case with dashes
+  (`stationSlug`).
 - **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
   (`material` of `components/catalog/BiomeSections.tsx`). Under the result, small notes: the station level when above
   1, the season, and each upgrade step as "quality at level: cost". Rows are sorted by the biome the result belongs
-  to in the run's order, then by the English name; a row's id is its key in lower case; every cell is aligned to
-  the top.
+  to in the run's order, then by the English name. A row carries its item in lower case (`data-item`); an item may
+  have several rows on one station (iron from ore and from scrap). Every cell is aligned to the top.
 - **The pickers**, the same shape as the No Man's Sky section's recipe tool (the owner, 2026-12-04, #72):
   `components/tools/recipes/StationPicker.tsx`, React Hook Form. First the station (a select), then "What you want
   to make" (an autocomplete over that station's items, by name in the page's language), then Clear, which empties
   the item. Every station's table is rendered on the server (`section[data-station]`); the pickers show the chosen
-  station, or the chosen item's row alone, with one style rule, so the page is whole for a crawler and nothing is
+  station, or the chosen item's rows alone, with one style rule, so the page is whole for a crawler and nothing is
   fetched. A choice replaces the address: `?station=` alone, or `?station=…&want=…` with an item. An address with an
   unknown station opens the first one; a `want` that is not the station's item is ignored.
-- **Menu and sitemap.** `lib/tools.ts` (`archive.recipes`, its index line `pages.tools.recipes`) and the hand-kept
-  list of `app/sitemap.ts`. The page's words are `pages.recipes.*`.
+- **Menu and sitemap.** `RECIPES` of `lib/tools.ts`, a group of the Tools menu (`archive.recipes`) with its two
+  entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`), and the
+  hand-kept list of `app/sitemap.ts`. The pages' words are `pages.recipes.*`, each page's own under
+  `pages.recipes.crafting` and `pages.recipes.cooking`.
 
 ## The item card
 
@@ -44,12 +56,13 @@ Meads page shows the mead, its effect and its base. Each row carries a link to i
 `recipeAddress(key, station)`).
 
 Ingredient links (`recipeHref` of `lib/valheim/recipes.ts`) still lead to the item's Database row, so a row's old
-anchor address keeps working. The old catalogue's `/catalog/crafting` leads to Tools → Recipes and
+anchor address keeps working. The old catalogue's `/catalog/crafting` leads to Tools → Recipes → Crafting and
 `/catalog/build-pieces` to the Database's base group (`MOVED` in `next.config.ts`, ahead of the `/catalog/:path+`
 catch-all; `test/redirects.test.ts`).
 
 ## Checks
 
-`test/recipes.test.ts`: every recipe's station has a tab, the tabs are named once with `NO_STATION` last, no tab
-holds two rows with one id, and a Database link opens its own station's tab on its row.
+`test/recipes.test.ts`: every recipe's and conversion's station has a tab on exactly one page, the tabs are named
+once with `NO_STATION` last on crafting, the accepted split holds (the food stations on cooking, the smelters on
+crafting), and a Database link opens its own page, station and item.
 

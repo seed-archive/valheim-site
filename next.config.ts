@@ -66,7 +66,7 @@ const MOVED: [string, string][] = [
   // Database's groups (docs/seo.md): the recipes went to Tools → Recipes, the
   // pieces to the base group. Ahead of the catch-all, which would send them to
   // pages that do not exist (#67).
-  ["/catalog/crafting", "/tools/recipes"],
+  ["/catalog/crafting", "/tools/recipes/crafting"],
   ["/catalog/build-pieces", "/database/base"],
   ["/catalog/:path+", "/database/:path+"],
   // The bosses, the traders and comfort left the database for the Basics

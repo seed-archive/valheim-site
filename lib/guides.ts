@@ -3,7 +3,7 @@ import type { MenuItem } from "@seed-archive/ui/menu";
 // Relative, not `@/`: next.config.ts loads this file, and its loader does not
 // resolve the alias.
 import { localePath } from "./i18n/locales";
-import { TOOLS } from "./tools";
+import { RECIPES, TOOLS } from "./tools";
 
 // The section's pages by menu item (the shared seo.md, Header and footer: at
 // most Catalog, Guides, Quests and Tools; this section has no Quests, the
@@ -184,7 +184,7 @@ const MENUS: Section[] = [
     entries: [],
   },
   { id: "archive.guides", href: "/guides", groups: GUIDE_GROUPS, entries: [] },
-  { id: "archive.tools", href: "/tools", groups: [], entries: TOOLS },
+  { id: "archive.tools", href: "/tools", groups: [RECIPES], entries: TOOLS },
 ];
 
 // The menu as the shared header and index pages take it (`@seed-archive/ui`,

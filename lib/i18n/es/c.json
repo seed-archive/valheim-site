@@ -531,12 +531,27 @@
     },
     "recipes": {
       "meta": {
-        "title": "Recetas por estación: banco, forja, caldero en Valheim — Seed Archive",
-        "description": "Todas las recetas, estación por estación: lo que fabrica cada banco de trabajo, forja, caldero y mesa, los ingredientes, el nivel y cada mejora."
+        "title": "Recetas: fabricación y cocina en Valheim — Seed Archive",
+        "description": "Todas las recetas en dos páginas: fabricación en el banco de trabajo, forjas, fundiciones y mesas, y cocina en el caldero, fogones, horno y barril."
       },
-      "title": "Recetas",
-      "question": "¿Qué puedo fabricar en esta estación?",
-      "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora.",
+      "crafting": {
+        "meta": {
+          "title": "Recetas de fabricación por estación: banco, forja, fundición en Valheim — Seed Archive",
+          "description": "Todas las recetas de fabricación, estación por estación: lo que fabrica cada banco, forja, fundición y mesa, los ingredientes, el nivel y cada mejora."
+        },
+        "title": "Fabricación",
+        "question": "¿Qué puedo fabricar en esta estación?",
+        "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora."
+      },
+      "cooking": {
+        "meta": {
+          "title": "Recetas de cocina por estación: caldero, horno, barril en Valheim — Seed Archive",
+          "description": "Todas las recetas de cocina, estación por estación: lo que hacen el caldero, los fogones, el horno de piedra, el barril de fermentación y la mesa de preparación."
+        },
+        "title": "Cocina",
+        "question": "¿Qué puedo fabricar en esta estación?",
+        "answer": "Elige una estación: cada plato, hidromiel y cebo que hace, con sus ingredientes."
+      },
       "station": "Estación",
       "want": "Qué quieres fabricar",
       "clear": "Borrar",

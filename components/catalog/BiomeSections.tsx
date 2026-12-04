@@ -57,7 +57,7 @@ export function seasonNote(
   });
 }
 
-type Resource = (typeof crafting.gear)[number]["resources"][number];
+type Resource = { key: string; name: string; amount: number };
 
 // One material: its icon, its name (a link to its own recipe when it has one,
 // otherwise to the materials catalogue, which says where it comes from) and

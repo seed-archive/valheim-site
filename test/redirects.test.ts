@@ -6,15 +6,16 @@ import { expect, it } from "vitest";
 
 import nextConfig from "../next.config";
 import { CATALOG_GROUPS } from "@/lib/guides";
-import { TOOLS } from "@/lib/tools";
+import { RECIPES, TOOLS } from "@/lib/tools";
 
 const PAGES = new Set([
   ...TOOLS.map((t) => t.href),
+  ...RECIPES.entries.map((e) => e.href),
   ...CATALOG_GROUPS.map((g) => g.href),
 ]);
 
 it.each([
-  ["/catalog/crafting", "/tools/recipes"],
+  ["/catalog/crafting", "/tools/recipes/crafting"],
   ["/catalog/build-pieces", "/database/base"],
 ])("sends %s to %s, ahead of the catch-all", async (from, to) => {
   const redirects = (await nextConfig.redirects?.()) ?? [];
