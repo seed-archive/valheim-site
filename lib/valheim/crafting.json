@@ -39624,6 +39624,7 @@
       "maxQuality": 1,
       "mead": null,
       "name": "Raw Fish",
+      "oneOf": true,
       "over": null,
       "page": null,
       "resources": [
