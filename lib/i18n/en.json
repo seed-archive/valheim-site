@@ -360,13 +360,15 @@
       "question": "What can I make at this station?",
       "answer": "Pick a station: every item and piece it makes, with what goes in, the station level it needs and what each upgrade costs.",
       "station": "Station",
-      "noStation": "No station",
+      "want": "What you want to make",
+      "clear": "Clear",
+      "noStation": "By hand",
       "open": "Recipe",
       "close": "Close",
       "level": "Station level {level}",
       "step": "Quality {quality} at level {level}: {cost}",
       "head": {
-        "result": "Result",
+        "result": "Item",
         "ingredients": "Ingredients"
       }
     },

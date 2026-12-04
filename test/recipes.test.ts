@@ -40,7 +40,8 @@ it("keeps one row a key on each tab", () => {
 // by hand: each link opens its own station, not the first.
 it.each([
   ["CapeAsh", "Black Forge", "black-forge"],
-  ["piece_workbench", null, NO_STATION],
+  // By hand is `by-hand` on both sites (agreed with No Man's Sky, #72).
+  ["piece_workbench", null, "by-hand"],
 ])("links %s to its station's tab and row", (key, station, slug) => {
   const address = new URL(recipeAddress(key, station), "http://site");
   expect(address.pathname).toEqual("/tools/recipes");
