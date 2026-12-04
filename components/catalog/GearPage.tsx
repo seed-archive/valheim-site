@@ -16,7 +16,7 @@ import {
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
@@ -526,9 +526,8 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
               data-search={searchText(name(g.name), kindOf(g, w))}
             >
               <TableCell>
-                <ItemIcon item={g.key}>
+                <ItemIcon item={g.key} amount={count(g.amount)}>
                   {name(g.name)}
-                  {g.amount > 1 ? ` × ${g.amount}` : ""}
                   <Typography
                     component="span"
                     variant="caption"

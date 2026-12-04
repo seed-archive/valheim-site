@@ -11,7 +11,7 @@ import { PageTrail } from "@/components/PageTrail";
 
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type Values } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
@@ -66,7 +66,15 @@ export default async function BreakablesPage() {
                   <TableCell>
                     {r.metals.map((m) => (
                       <Box key={m.key} sx={{ mb: 0.5 }}>
-                        <ItemIcon item={m.key}>
+                        {/* The amount on the slot's badge. A table may hold a max
+                            below its min; the game then gives the min. A count
+                            of one is left out, as everywhere. */}
+                        <ItemIcon
+                          item={m.key}
+                          amount={
+                            m.max <= m.min ? count(m.min) : `${m.min}–${m.max}`
+                          }
+                        >
                           {m.group ? (
                             t(`group.${m.group}`)
                           ) : (
@@ -74,13 +82,6 @@ export default async function BreakablesPage() {
                               {m.name && name(m.name)}
                             </RowLink>
                           )}
-                          {/* A table may hold a max below its min; the game then
-                              gives the min. "× 1" is left out, as everywhere. */}
-                          {m.max <= m.min
-                            ? m.min > 1
-                              ? ` × ${m.min}`
-                              : ""
-                            : ` × ${m.min}–${m.max}`}
                           {", "}
                           {m.chance === m.chanceMax
                             ? t("chance", { n: m.chance })

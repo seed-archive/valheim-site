@@ -24,8 +24,11 @@ in the Database.
   `NO_STATION`, labelled By hand. A station's slug in the address is its English name in lower case with dashes
   (`stationSlug`).
 - **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
-  (`material` of `components/catalog/BiomeSections.tsx`). Under the result, small notes: the station level when above
-  1, the season, and each upgrade step as "quality at level: cost". Rows are sorted by the biome the result belongs
+  (`material` of `components/catalog/BiomeSections.tsx`). An amount, of an ingredient or of the result, stands on the
+  badge of the item's slot (`ItemIcon`'s `amount`, `SlotTile` of `@seed-archive/ui/slot-tile`), only above one
+  (`count`), never as "× n" after the name; every slot of the site writes its amount the same way. Under the result,
+  small notes: the station level when above 1, the season, and each upgrade step as "quality at level: cost", where
+  the cost has no slots and keeps "Name × n". Rows are sorted by the biome the result belongs
   to in the run's order, then by the English name. A row carries its item in lower case (`data-item`); an item may
   have several rows on one station (iron from ore and from scrap). Every cell is aligned to the top.
 - **The pickers**, the same shape as the No Man's Sky section's recipe tool (the owner, 2026-12-04, #72):
