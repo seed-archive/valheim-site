@@ -273,7 +273,7 @@
         "portal": "Portal",
         "portalMetal": "Portal, das Metall durchlässt",
         "ship": "Schiff: {sail, number} m/s unter vollem Segel mit Wind von achtern, {oars, number} m/s an den Rudern",
-        "cart": "Karren",
+        "cart": "Karren: Im Laufschritt ziehst du ihn leer mit {empty, number} m/s, mit voller Ladung Erz mit {full, number} m/s und so beladen eine Steigung von 10° hinauf mit {uphill, number} m/s",
         "health": "Lebenspunkte {value}",
         "map": "Teilt die Karte",
         "seat": "Sitzplatz",

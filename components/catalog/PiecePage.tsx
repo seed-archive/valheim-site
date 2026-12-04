@@ -42,6 +42,10 @@ type Use = {
   // A ship's speeds, m/s: under full sail with the wind astern, at the oars.
   sail?: number;
   oars?: number;
+  // A cart's speeds at a run, m/s: empty, full of ore, so loaded up a slope.
+  empty?: number;
+  full?: number;
+  uphill?: number;
 };
 
 // What a use names: a converter's conversions, each "a into b", as a list in
@@ -75,6 +79,9 @@ const useLines = (b: Piece, name: GameName, intl: ServerIntl) => {
       material: u.material ? t(`material.${u.material}`) : "",
       sail: u.sail ?? "",
       oars: u.oars ?? "",
+      empty: u.empty ?? "",
+      full: u.full ?? "",
+      uphill: u.uphill ?? "",
     }),
   );
 };

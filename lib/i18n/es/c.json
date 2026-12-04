@@ -273,7 +273,7 @@
         "portal": "Portal",
         "portalMetal": "Portal que deja pasar el metal",
         "ship": "Barco: {sail, number} m/s a toda vela con el viento de popa, {oars, number} m/s a remo",
-        "cart": "Carro",
+        "cart": "Carro: corriendo lo arrastras a {empty, number} m/s vacío, a {full, number} m/s con la carga llena de mineral y a {uphill, number} m/s así cargado cuesta arriba por una pendiente de 10°",
         "health": "Salud {value}",
         "map": "Comparte el mapa",
         "seat": "Asiento",
