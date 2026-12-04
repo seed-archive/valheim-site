@@ -17,7 +17,10 @@ import {
   material,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { count, ItemIcon } from "@/components/catalog/ItemIcon";
+import { OneOf } from "@seed-archive/ui/one-of";
+
+import { count, ItemIcon, slotOf } from "@/components/catalog/ItemIcon";
+import { RowLink } from "@/components/catalog/RowLink";
 import { PageTrail } from "@/components/PageTrail";
 import {
   CardButton,
@@ -63,6 +66,9 @@ type Recipe = {
   level: number;
   season: string | null;
   steps: Step[];
+  // Any one of the ingredients makes it (the fish at the food preparation
+  // table): they stand in the shared "one of" block.
+  oneOf?: boolean;
 };
 
 const fromGear = (g: Gear): Recipe => ({
@@ -76,6 +82,7 @@ const fromGear = (g: Gear): Recipe => ({
   level: g.station ? g.level : 0,
   season: g.season,
   steps: g.upgrades as Step[],
+  oneOf: g.oneOf,
 });
 
 const RECIPES: Recipe[] = [
@@ -177,7 +184,16 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
                 </ItemIcon>
               </TableCell>
               <TableCell>
-                {r.ingredients.map((x) => material(x, name))}
+                {r.oneOf ? (
+                  <OneOf
+                    choices={r.ingredients.map((x) => ({
+                      ...slotOf(x.key, count(x.amount)),
+                      name: <RowLink item={x.key}>{name(x.name)}</RowLink>,
+                    }))}
+                  />
+                ) : (
+                  r.ingredients.map((x) => material(x, name))
+                )}
               </TableCell>
             </TableRow>
           ))}
