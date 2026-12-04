@@ -15,11 +15,9 @@ import {
   BIOMES,
   biomeOf,
   material,
-  searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
 import { ItemIcon } from "@/components/catalog/ItemIcon";
-import { TableSearch } from "@/components/catalog/TableSearch";
 import { PageTrail } from "@/components/PageTrail";
 import {
   CardButton,
@@ -116,10 +114,7 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
             <TableRow
               key={r.key}
               id={r.key.toLowerCase()}
-              data-search={searchText(
-                name(r.row.name),
-                ...r.row.resources.map((x) => name(x.name)),
-              )}
+              sx={{ "& > td": { verticalAlign: "top" } }}
             >
               <TableCell>
                 <ItemIcon item={r.key}>
@@ -178,27 +173,32 @@ export default async function RecipesPage() {
             stations={STATIONS.map((s) => ({
               slug: stationSlug(s),
               label: label(s),
+              items: recipes
+                .filter((r) => r.row.station === s)
+                .map((r) => ({
+                  id: r.key.toLowerCase(),
+                  name: name(r.row.name),
+                }))
+                .sort((a, b) => a.name.localeCompare(b.name, intl.locale)),
             }))}
           />
         </Suspense>
         <RecipeCards
           data={await craftData({ rows: recipes.map((r) => r.key) })}
         >
-          <TableSearch>
-            {STATIONS.map((s) => (
-              <Box
-                component="section"
-                key={stationSlug(s)}
-                data-station={stationSlug(s)}
-              >
-                {recipeTable(
-                  recipes.filter((r) => r.row.station === s),
-                  name,
-                  intl,
-                )}
-              </Box>
-            ))}
-          </TableSearch>
+          {STATIONS.map((s) => (
+            <Box
+              component="section"
+              key={stationSlug(s)}
+              data-station={stationSlug(s)}
+            >
+              {recipeTable(
+                recipes.filter((r) => r.row.station === s),
+                name,
+                intl,
+              )}
+            </Box>
+          ))}
         </RecipeCards>
       </Container>
       <ArchiveFooter />

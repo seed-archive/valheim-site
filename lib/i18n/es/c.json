@@ -538,13 +538,15 @@
       "question": "¿Qué puedo fabricar en esta estación?",
       "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora.",
       "station": "Estación",
-      "noStation": "Sin estación",
+      "want": "Qué quieres fabricar",
+      "clear": "Borrar",
+      "noStation": "A mano",
       "open": "Receta",
       "close": "Cerrar",
       "level": "Nivel de estación {level}",
       "step": "Calidad {quality} en el nivel {level}: {cost}",
       "head": {
-        "result": "Resultado",
+        "result": "Objeto",
         "ingredients": "Ingredientes"
       }
     },

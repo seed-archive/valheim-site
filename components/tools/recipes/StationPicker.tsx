@@ -1,6 +1,9 @@
 "use client";
 
+import Autocomplete from "@mui/material/Autocomplete";
+import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
+import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
@@ -8,74 +11,119 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 
 export interface IStationPickerProps {
-  // Each station's slug and its name in the page's language, in the page's order.
-  stations: { slug: string; label: string }[];
+  // Each station's slug, its name in the page's language and the items it
+  // makes (each its row id and name), in the page's order.
+  stations: {
+    slug: string;
+    label: string;
+    items: { id: string; name: string }[];
+  }[];
 }
 
-type PickerForm = { station: string };
+type PickerForm = { station: string; want: string | null };
 
 // A text for a CSS string: its backslashes and quotes escaped.
 const cssString = (s: string) => s.replace(/["\\]/g, "\\$&");
 
-// The station picker of Tools → Recipes. The tables of every station are
-// rendered on the server, each a `section[data-station]`; the picker shows the
-// chosen one with one style rule, as the table search hides rows. The address
-// holds the station and the wanted item (`?station=…&want=…`, the portal's
-// docs/crafting.md): a Database row links straight to its recipe, whose row is
-// marked and scrolled to.
+// The station and item pickers of Tools → Recipes, the same shape as the No
+// Man's Sky section's (the owner, 2026-12-04, valheim-site#72): the station,
+// then "What you want to make" among its items, and Clear. The tables of every
+// station are rendered on the server, each a `section[data-station]`; the
+// pickers show the chosen station, or the chosen item's row alone, with one
+// style rule. The address holds both (`?station=…&want=…`, the portal's
+// docs/crafting.md), so a Database row links straight to its recipe.
 export function StationPicker({ stations }: IStationPickerProps) {
   const intl = useIntl();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const asked = params.get("station");
-  const want = params.get("want");
+  const asked = stations.find((s) => s.slug === params.get("station"));
+  const station = asked ?? stations[0];
+  const want = station.items.some((i) => i.id === params.get("want"))
+    ? params.get("want")
+    : null;
   const { control } = useForm<PickerForm>({
-    values: {
-      station: stations.some((s) => s.slug === asked)
-        ? (asked as string)
-        : stations[0].slug,
-    },
+    values: { station: station.slug, want },
   });
-  const station = useWatch({ control, name: "station" });
+  const chosen = useWatch({ control, name: "station" });
+  const items = stations.find((s) => s.slug === chosen)?.items ?? [];
   useEffect(() => {
     if (want) {
       document.getElementById(want)?.scrollIntoView({ block: "center" });
     }
-  }, [want, station]);
-  const pick = (slug: string) =>
-    router.replace(`${pathname}?${new URLSearchParams({ station: slug })}`, {
-      scroll: false,
-    });
+  }, [want]);
+  const go = (slug: string, item: string | null) =>
+    router.replace(
+      `${pathname}?${new URLSearchParams(item ? { station: slug, want: item } : { station: slug })}`,
+      { scroll: false },
+    );
+  const shown = `section[data-station="${cssString(chosen)}"]`;
   return (
     <>
       <style>{`
-        section[data-station]:not([data-station="${cssString(station)}"]) { display: none; }
-        ${want ? `tr[id="${cssString(want)}"] { outline: 2px solid; outline-offset: -2px; }` : ""}
+        section[data-station]:not(${shown}) { display: none; }
+        ${want ? `${shown} tr[id]:not([id="${cssString(want)}"]) { display: none; }` : ""}
       `}</style>
-      <Controller
-        name="station"
-        control={control}
-        render={({ field }) => (
-          <TextField
-            {...field}
-            select
-            size="small"
-            label={intl.formatMessage({ id: "pages.recipes.station" })}
-            onChange={(e) => {
-              field.onChange(e.target.value);
-              pick(e.target.value);
-            }}
-            sx={{ minWidth: 260, mb: 2 }}
-          >
-            {stations.map((s) => (
-              <MenuItem key={s.slug} value={s.slug}>
-                {s.label}
-              </MenuItem>
-            ))}
-          </TextField>
-        )}
-      />
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={2}
+        sx={{ mb: 3, alignItems: { sm: "center" } }}
+      >
+        <Controller
+          name="station"
+          control={control}
+          render={({ field }) => (
+            <TextField
+              {...field}
+              select
+              size="small"
+              label={intl.formatMessage({ id: "pages.recipes.station" })}
+              onChange={(e) => {
+                field.onChange(e.target.value);
+                go(e.target.value, null);
+              }}
+              sx={{ minWidth: 240 }}
+            >
+              {stations.map((s) => (
+                <MenuItem key={s.slug} value={s.slug}>
+                  {s.label}
+                </MenuItem>
+              ))}
+            </TextField>
+          )}
+        />
+        <Controller
+          name="want"
+          control={control}
+          render={({ field }) => (
+            <Autocomplete
+              size="small"
+              options={items}
+              getOptionLabel={(o) => o.name}
+              isOptionEqualToValue={(o, v) => o.id === v.id}
+              value={items.find((i) => i.id === field.value) ?? null}
+              onChange={(_, item) => {
+                field.onChange(item?.id ?? null);
+                go(chosen, item?.id ?? null);
+              }}
+              renderInput={(input) => (
+                <TextField
+                  {...input}
+                  label={intl.formatMessage({ id: "pages.recipes.want" })}
+                />
+              )}
+              sx={{ minWidth: 280, flexGrow: 1, maxWidth: 420 }}
+            />
+          )}
+        />
+        <Button
+          variant="outlined"
+          disabled={!want}
+          onClick={() => go(chosen, null)}
+        >
+          {intl.formatMessage({ id: "pages.recipes.clear" })}
+        </Button>
+      </Stack>
     </>
   );
 }

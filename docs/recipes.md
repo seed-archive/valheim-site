@@ -13,15 +13,18 @@ in the Database.
 - **Stations.** One tab a station, in `STATION_ORDER` (the order a run meets them), only those that make something;
   recipes with no station (made by hand, or a piece the hammer builds anywhere) stand last under `NO_STATION`. A
   station's slug in the address is its English name in lower case with dashes (`stationSlug`).
-- **The table.** Result | Ingredients, one ingredient a line, each linked as everywhere in the Database
+- **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
   (`material` of `components/catalog/BiomeSections.tsx`). Under the result, small notes: the station level when above
   1, the season, and each upgrade step as "quality at level: cost". Rows are sorted by the biome the result belongs
-  to in the run's order, then by the English name; a row's id is its key in lower case. The table search above
-  looks through the result's and the ingredients' names.
-- **The picker.** `components/tools/recipes/StationPicker.tsx`, a React Hook Form select. Every station's table is
-  rendered on the server (`section[data-station]`); the picker shows the chosen one with one style rule, so the
-  page is whole for a crawler and nothing is fetched. A choice replaces the address with `?station=` alone. An
-  address with an unknown station opens the first one. `want` marks its row with an outline and scrolls to it.
+  to in the run's order, then by the English name; a row's id is its key in lower case; every cell is aligned to
+  the top.
+- **The pickers**, the same shape as the No Man's Sky section's recipe tool (the owner, 2026-12-04, #72):
+  `components/tools/recipes/StationPicker.tsx`, React Hook Form. First the station (a select), then "What you want
+  to make" (an autocomplete over that station's items, by name in the page's language), then Clear, which empties
+  the item. Every station's table is rendered on the server (`section[data-station]`); the pickers show the chosen
+  station, or the chosen item's row alone, with one style rule, so the page is whole for a crawler and nothing is
+  fetched. A choice replaces the address: `?station=` alone, or `?station=…&want=…` with an item. An address with an
+  unknown station opens the first one; a `want` that is not the station's item is ignored.
 - **Menu and sitemap.** `lib/tools.ts` (`archive.recipes`, its index line `pages.tools.recipes`) and the hand-kept
   list of `app/sitemap.ts`. The page's words are `pages.recipes.*`.
 

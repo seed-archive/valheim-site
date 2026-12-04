@@ -16,7 +16,7 @@ export const STATION_ORDER = [
   "Food Preparation Table",
   "Mead Ketill",
 ];
-export const NO_STATION = "none";
+export const NO_STATION = "by-hand";
 
 // The hammer's own modes, which the game lists among its pieces but build
 // nothing (the repair mode).
