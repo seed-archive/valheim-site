@@ -632,8 +632,8 @@ export function CraftTree() {
                 </Typography>
               ) : null}
               <Box sx={{ display: "flex", alignItems: "center", mb: 1 }}>
-                <ItemIcon item={key}>
-                  <b>{n}</b> {name(nameOf(key))}
+                <ItemIcon item={key} amount={count(n)}>
+                  {name(nameOf(key))}
                 </ItemIcon>
               </Box>
             </Box>
