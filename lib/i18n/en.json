@@ -1028,7 +1028,7 @@
         "portal": "Portal",
         "portalMetal": "Portal that lets metal through",
         "ship": "Ship: {sail, number} m/s under full sail with the wind astern, {oars, number} m/s at the oars",
-        "cart": "Cart",
+        "cart": "Cart: at a run you pull it at {empty, number} m/s empty, {full, number} m/s with its hold full of ore, {uphill, number} m/s so loaded up a 10° slope",
         "health": "Health {value}",
         "map": "Shares the map",
         "seat": "Seat",

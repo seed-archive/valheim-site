@@ -4265,6 +4265,9 @@
           "use": "storage"
         },
         {
+          "empty": 6.8,
+          "full": 5.0,
+          "uphill": 2.1,
           "use": "cart"
         },
         {
