@@ -1,51 +1,69 @@
-// Tools → Recipes (the portal's docs/crafting.md, valheim-site#66): every
-// recipe stands on one station's tab, a Database row's link opens that tab on
-// that row, and no tab holds two rows with one id.
+// Tools → Recipes (the portal's docs/crafting.md → The recipe tool;
+// valheim-site#66, #72, #74): every recipe and every conversion stands on one
+// station's tab of one page, crafting or cooking; the food stations stand on
+// cooking; a Database row's link opens its own page, tab and item.
 
 import { expect, it } from "vitest";
 
 import {
+  CONVERSIONS,
   GEAR,
   NO_STATION,
   PIECES,
-  STATIONS,
+  RecipeKind,
   recipeAddress,
   stationSlug,
+  stationsOf,
 } from "@/lib/valheim/stations";
 
-const RECIPES = [...GEAR, ...PIECES];
-const SLUGS = STATIONS.map(stationSlug);
+const CRAFTING = stationsOf(RecipeKind.CRAFTING);
+const COOKING = stationsOf(RecipeKind.COOKING);
+const STATIONS = [
+  ...GEAR.map((g) => g.station),
+  ...PIECES.map((b) => b.station),
+  ...CONVERSIONS.map((c) => c.stationName),
+];
 
-it("gives every recipe's station a tab", () => {
-  const missing = RECIPES.filter((r) => !STATIONS.includes(r.station));
-  expect(missing.map((r) => r.key)).toEqual([]);
+it("gives every recipe's station a tab on exactly one page", () => {
+  const nowhere = STATIONS.filter(
+    (s) => !CRAFTING.includes(s) && !COOKING.includes(s),
+  );
+  expect([...new Set(nowhere)]).toEqual([]);
+  expect(CRAFTING.filter((s) => COOKING.includes(s))).toEqual([]);
 });
 
-it("names each tab once, by-hand recipes last", () => {
-  expect(new Set(SLUGS).size).toEqual(SLUGS.length);
-  expect(SLUGS[SLUGS.length - 1]).toEqual(NO_STATION);
+it("names each tab once, by hand last on crafting and nowhere on cooking", () => {
+  const crafting = CRAFTING.map(stationSlug);
+  expect(new Set(crafting).size).toEqual(crafting.length);
+  expect(crafting[crafting.length - 1]).toEqual(NO_STATION);
+  expect(COOKING).not.toContain(null);
 });
 
-it("keeps one row a key on each tab", () => {
-  const doubled = STATIONS.flatMap((s) => {
-    const ids = RECIPES.filter((r) => r.station === s).map((r) =>
-      r.key.toLowerCase(),
-    );
-    return ids.filter((id, i) => ids.indexOf(id) !== i);
-  });
-  expect(doubled).toEqual([]);
-});
-
-// A Black Forge recipe, a piece the hammer builds by a workbench, and one made
-// by hand: each link opens its own station, not the first.
+// The split the coordinator accepted (2026-12-04, #74): the food stations and
+// the cooking converters on cooking, the smelters and the rest on crafting.
 it.each([
-  ["CapeAsh", "Black Forge", "black-forge"],
-  // By hand is `by-hand` on both sites (agreed with No Man's Sky, #72).
-  ["piece_workbench", null, "by-hand"],
-])("links %s to its station's tab and row", (key, station, slug) => {
+  ["Cauldron", RecipeKind.COOKING],
+  ["Food Preparation Table", RecipeKind.COOKING],
+  ["Mead Ketill", RecipeKind.COOKING],
+  ["Cooking Station", RecipeKind.COOKING],
+  ["Stone Oven", RecipeKind.COOKING],
+  ["Fermenter", RecipeKind.COOKING],
+  ["Smelter", RecipeKind.CRAFTING],
+  ["Windmill", RecipeKind.CRAFTING],
+  ["Black Forge", RecipeKind.CRAFTING],
+])("puts %s on %s", (station, kind) => {
+  expect(stationsOf(kind)).toContain(station);
+});
+
+// A Black Forge recipe, a piece built by hand, a dish of the cauldron: each
+// link opens its own page and station, not the first.
+it.each([
+  ["CapeAsh", "Black Forge", "/tools/recipes/crafting", "black-forge"],
+  ["piece_workbench", null, "/tools/recipes/crafting", "by-hand"],
+  ["FishWraps", "Cauldron", "/tools/recipes/cooking", "cauldron"],
+])("links %s to its page, tab and item", (key, station, path, slug) => {
   const address = new URL(recipeAddress(key, station), "http://site");
-  expect(address.pathname).toEqual("/tools/recipes");
+  expect(address.pathname).toEqual(path);
   expect(address.searchParams.get("station")).toEqual(slug);
   expect(address.searchParams.get("want")).toEqual(key.toLowerCase());
-  expect(SLUGS).toContain(slug);
 });

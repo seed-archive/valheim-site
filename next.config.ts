@@ -5,6 +5,11 @@ import type { NextConfig } from "next";
 import { CATALOG, catalogHref, FROM_DATABASE } from "./lib/guides";
 import { DEFAULT_LOCALE, LOCALES, PUBLISHED } from "./lib/i18n/locales";
 import { BASE_PATH } from "./lib/site";
+import {
+  RecipeKind,
+  STATION_ORDER,
+  stationSlug,
+} from "./lib/valheim/station-order";
 
 // The domain's root, the portal, and the archive's pages it serves.
 const PORTAL = "https://seedarchive.gg";
@@ -66,7 +71,7 @@ const MOVED: [string, string][] = [
   // Database's groups (docs/seo.md): the recipes went to Tools → Recipes, the
   // pieces to the base group. Ahead of the catch-all, which would send them to
   // pages that do not exist (#67).
-  ["/catalog/crafting", "/tools/recipes"],
+  ["/catalog/crafting", "/tools/recipes/crafting"],
   ["/catalog/build-pieces", "/database/base"],
   ["/catalog/:path+", "/database/:path+"],
   // The bosses, the traders and comfort left the database for the Basics
@@ -145,7 +150,29 @@ const nextConfig: NextConfig = {
       basePath: false as const,
       permanent: true,
     }));
-    return [...icons, ...portal, ...moved, ...bare, ...untranslated];
+    // Tools → Recipes was one page with a station tab (`?station=&want=`) before
+    // it became a group over Crafting and Cooking (#74): an old address with a
+    // station lands on the page that holds that station, its query kept.
+    const cooking = STATION_ORDER[RecipeKind.COOKING]
+      .map(stationSlug)
+      .join("|");
+    const recipes = [
+      { value: `(${cooking})`, kind: RecipeKind.COOKING },
+      { value: ".+", kind: RecipeKind.CRAFTING },
+    ].map(({ value, kind }) => ({
+      source: `/:lang(${published})/tools/recipes`,
+      has: [{ type: "query" as const, key: "station", value }],
+      destination: `/:lang/tools/recipes/${kind}`,
+      permanent: true,
+    }));
+    return [
+      ...icons,
+      ...portal,
+      ...moved,
+      ...recipes,
+      ...bare,
+      ...untranslated,
+    ];
   },
 };
 

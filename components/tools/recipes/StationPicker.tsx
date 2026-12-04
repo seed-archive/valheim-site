@@ -49,7 +49,11 @@ export function StationPicker({ stations }: IStationPickerProps) {
   const items = stations.find((s) => s.slug === chosen)?.items ?? [];
   useEffect(() => {
     if (want) {
-      document.getElementById(want)?.scrollIntoView({ block: "center" });
+      document
+        .querySelector(
+          `section[data-station] tr[data-item="${cssString(want)}"]`,
+        )
+        ?.scrollIntoView({ block: "center" });
     }
   }, [want]);
   const go = (slug: string, item: string | null) =>
@@ -62,7 +66,7 @@ export function StationPicker({ stations }: IStationPickerProps) {
     <>
       <style>{`
         section[data-station]:not(${shown}) { display: none; }
-        ${want ? `${shown} tr[id]:not([id="${cssString(want)}"]) { display: none; }` : ""}
+        ${want ? `${shown} tr[data-item]:not([data-item="${cssString(want)}"]) { display: none; }` : ""}
       `}</style>
       <Stack
         direction={{ xs: "column", sm: "row" }}
