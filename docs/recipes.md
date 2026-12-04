@@ -26,7 +26,11 @@ in the Database.
 - **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
   (`material` of `components/catalog/BiomeSections.tsx`). An amount, of an ingredient or of the result, stands on the
   badge of the item's slot (`ItemIcon`'s `amount`, `SlotTile` of `@seed-archive/ui/slot-tile`), only above one
-  (`count`), never as "× n" after the name; every slot of the site writes its amount the same way. Under the result,
+  (`count`), never as "× n" after the name; every slot of the site writes its amount the same way. A recipe any one
+  of whose ingredients makes it (the generator's `oneOf` in `crafting.json`: raw fish from any fish at the food
+  preparation table) shows them in the shared "one of" block (`OneOf` of `@seed-archive/ui/one-of`, captioned
+  `archive.crafting.oneOf`, each choice a slot from `slotOf` and its row link), and the book sends it as one
+  ingredient of several choices (`RecipeRow`'s last field, `toBook`), which the item card and the tree read. Under the result,
   small notes: the station level when above 1, the season, and each upgrade step as "quality at level: cost", where
   the cost has no slots and keeps "Name × n". Rows are sorted by the biome the result belongs
   to in the run's order, then by the English name. A row carries its item in lower case (`data-item`); an item may
