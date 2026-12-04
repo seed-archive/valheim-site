@@ -13,7 +13,7 @@ in the Database.
 - **Stations.** One tab a station, in `STATION_ORDER` (the order a run meets them), only those that make something;
   recipes with no station (made by hand, or a piece the hammer builds anywhere) stand last under `NO_STATION`. A
   station's slug in the address is its English name in lower case with dashes (`stationSlug`).
-- **The table.** Result | Ingredients, one ingredient a line, each linked as everywhere in the Database
+- **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
   (`material` of `components/catalog/BiomeSections.tsx`). Under the result, small notes: the station level when above
   1, the season, and each upgrade step as "quality at level: cost". Rows are sorted by the biome the result belongs
   to in the run's order, then by the English name; a row's id is its key in lower case; every cell is aligned to
