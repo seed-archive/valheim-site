@@ -17,7 +17,7 @@ import {
   material,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { PageTrail } from "@/components/PageTrail";
 import {
   CardButton,
@@ -171,9 +171,8 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
               sx={{ "& > td": { verticalAlign: "top" } }}
             >
               <TableCell>
-                <ItemIcon item={r.item}>
+                <ItemIcon item={r.item} amount={count(r.amount)}>
                   <CardButton item={r.item}>{name(r.name)}</CardButton>
-                  {r.amount > 1 ? ` × ${r.amount}` : ""}
                   {notes(r, name, intl)}
                 </ItemIcon>
               </TableCell>

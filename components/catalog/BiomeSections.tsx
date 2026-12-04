@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 import { AnchorHeading } from "@/components/catalog/AnchorHeading";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { RowLink } from "@/components/catalog/RowLink";
 import { SellNote } from "@/components/catalog/SellNote";
 import type { GameName } from "@/lib/i18n/game-names";
@@ -61,8 +61,9 @@ type Resource = { key: string; name: string; amount: number };
 
 // One material: its icon, its name (a link to its own recipe when it has one,
 // otherwise to the materials catalogue, which says where it comes from) and
-// the amount when more than one is needed (the owner, 2026-11-17: no "× 1",
-// no upgrade amounts, no "from" a creature). Its name in the page's language.
+// the amount on its slot's badge when more than one is needed (the owner,
+// 2026-11-17: no "× 1", no upgrade amounts, no "from" a creature). Its name in
+// the page's language.
 export function material(r: Resource, name: GameName) {
   if (r.amount <= 0) {
     return null;
@@ -70,9 +71,8 @@ export function material(r: Resource, name: GameName) {
   // One material a line: the icons stand in one column.
   return (
     <Box key={r.key}>
-      <ItemIcon item={r.key}>
+      <ItemIcon item={r.key} amount={count(r.amount)}>
         <RowLink item={r.key}>{name(r.name)}</RowLink>
-        {r.amount > 1 ? ` × ${r.amount}` : ""}
         <SellNote item={r.key} />
       </ItemIcon>
     </Box>

@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { FormattedMessage } from "react-intl";
 
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { useGameName } from "@/lib/i18n/useGameName";
 import tree from "@/lib/valheim/craft-tree.json";
 
@@ -307,9 +307,8 @@ export function CraftTree() {
           cursor: "pointer",
         }}
       >
-        <ItemIcon item={v.key}>
+        <ItemIcon item={v.key} amount={count(PIECE_COUNT[v.key] ?? 1)}>
           {name(nameOf(v.key))}
-          {(PIECE_COUNT[v.key] ?? 1) > 1 ? ` × ${PIECE_COUNT[v.key]}` : ""}
         </ItemIcon>
         {max > 1 ? (
           <Box
@@ -392,8 +391,8 @@ export function CraftTree() {
         }}
       >
         {boss.summon ? (
-          <ItemIcon item={boss.summon.item}>
-            {name(boss.summon.name)} × {boss.summon.count}
+          <ItemIcon item={boss.summon.item} amount={count(boss.summon.count)}>
+            {name(boss.summon.name)}
           </ItemIcon>
         ) : null}
         <Typography

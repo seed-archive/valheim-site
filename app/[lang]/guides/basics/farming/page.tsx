@@ -14,7 +14,7 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { AnchorHeading } from "@/components/catalog/AnchorHeading";
 import { BIOMES } from "@/components/catalog/BiomeSections";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import Link from "@/components/LocaleLink";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
@@ -40,13 +40,13 @@ const byRun = (a: Plant, b: Plant) =>
     BIOMES.indexOf(b.biome ?? "elsewhere") || a.name.localeCompare(b.name);
 
 // An item with its icon, a link to the materials catalogue (which says what
-// it goes into), and "× n" past one; its name in the page's language.
+// it goes into), and its amount on the slot's badge past one; its name in the
+// page's language.
 function material(x: Thing, name: GameName) {
   return (
     <Box key={x.key}>
-      <ItemIcon item={x.key}>
+      <ItemIcon item={x.key} amount={count(x.amount)}>
         <RowLink item={x.key}>{name(x.name)}</RowLink>
-        {x.amount > 1 ? ` × ${x.amount}` : ""}
       </ItemIcon>
     </Box>
   );

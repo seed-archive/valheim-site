@@ -13,7 +13,7 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { SectionLinks } from "@/components/catalog/SectionLinks";
 import { PageTrail } from "@/components/PageTrail";
-import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { RowLink } from "@/components/catalog/RowLink";
 import Link from "@/components/LocaleLink";
 import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
@@ -248,9 +248,11 @@ export default async function TradersPage() {
                       return (
                         <TableRow key={g.key} id={g.key?.toLowerCase()}>
                           <TableCell sx={{ whiteSpace: "nowrap" }}>
-                            <ItemIcon item={g.key ?? ""}>
+                            <ItemIcon
+                              item={g.key ?? ""}
+                              amount={count(g.stack)}
+                            >
                               {name(g.name)}
-                              {g.stack > 1 ? ` × ${g.stack}` : ""}
                             </ItemIcon>
                           </TableCell>
                           <TableCell align="right">{g.price}</TableCell>
@@ -357,11 +359,13 @@ export default async function TradersPage() {
                     <TableRow key={row}>
                       <TableCell>
                         {one ? (
-                          <ItemIcon item={one.key ?? ""}>
+                          <ItemIcon
+                            item={one.key ?? ""}
+                            amount={count(one.stack)}
+                          >
                             <Link href={`#${one.key?.toLowerCase()}`}>
                               {name(one.name)}
                             </Link>
-                            {one.stack > 1 ? ` × ${one.stack}` : ""}
                           </ItemIcon>
                         ) : (
                           <>
