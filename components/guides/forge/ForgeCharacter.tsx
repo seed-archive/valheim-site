@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import MenuItem from "@mui/material/MenuItem";
@@ -16,13 +17,12 @@ import Typography from "@mui/material/Typography";
 import { Check, Close } from "@mui/icons-material";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
-import { MapClient } from "@seed-archive/map/client";
 import { ItemSelect } from "@seed-archive/ui/item-select";
 
 // icons.json ships whole for the calculator's own items until #117.
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { StepCell } from "@/components/guides/forge/styled";
-import { moduleUrl } from "@/lib/site";
+import { useMapClient } from "@/components/valheim/useMapClient";
 // Every forge item, but with two fields the calculator does not read (#118).
 import FORGE_ITEMS from "@/lib/valheim/forge-items.json";
 import { TOP_LEVEL } from "@/lib/valheim/forge";
@@ -34,7 +34,8 @@ type ForgeForm = { created: string; idol: string; item: string };
 type Step = { level: number; tries: boolean[] };
 // No steps: the visitor gave no creation time, so only the way is shown.
 // `created` is the time it was computed for, empty without one.
-type Ladder = { item: Item; created: string; steps: Step[] | null };
+type Asked = { item: Item; created: string };
+type Ladder = Asked & { steps: Step[] | null };
 
 // The date and time to the second, as a browser's date-time field gives it
 // with a step of one second; `stats` shows the same time ("Created:
@@ -78,52 +79,49 @@ function decode(flat: Uint32Array, from: number): Step[] {
 export function ForgeCharacter() {
   const intl = useIntl();
   const name = useGameName();
-  const generator = useRef<MapClient | null>(null);
   const first = ofIdol(IDOLS[0])[0];
   const { control, handleSubmit, setValue } = useForm<ForgeForm>({
     defaultValues: { created: "", idol: IDOLS[0], item: first.key },
   });
   const idol = useWatch({ control, name: "idol" });
   const [item, created] = useWatch({ control, name: ["item", "created"] });
-  const [result, setLadder] = useState<Ladder | null>(null);
+  // The item and the time of the last Show: the ladder is asked for them.
+  const [asked, setAsked] = useState<Asked | null>(null);
+  // One worker: a ladder is one quick call.
+  const gen = useMapClient(1);
+  // A character's ladder never changes, so each is computed once a visit.
+  // The time is optional: without it the way is the same, only its count is
+  // unknown, and nothing is asked of the generator.
+  const steps = useQuery({
+    queryKey: ["forgeLadder", asked?.item.key, asked?.created],
+    enabled: gen !== null && asked !== null && asked.created !== "",
+    staleTime: Infinity,
+    queryFn: async (): Promise<Step[]> => {
+      const { item, created } = asked!;
+      const time = CREATED.exec(created)!.slice(1).map(Number);
+      const flat = await gen!.call<Uint32Array>("forgeLadder", [
+        ...time,
+        item.key,
+        item.maxQuality,
+        TOP_LEVEL,
+      ]);
+      return decode(flat, item.maxQuality);
+    },
+  });
   // A result stands only for the item and the time it was computed for: a
   // change of either hides it until the next Show.
-  const ladder =
-    result && result.item.key === item && result.created === created
-      ? result
+  const ladder: Ladder | null =
+    asked && asked.item.key === item && asked.created === created
+      ? asked.created === ""
+        ? { ...asked, steps: null }
+        : steps.data
+          ? { ...asked, steps: steps.data }
+          : null
       : null;
-  const [busy, setBusy] = useState(false);
+  const busy = steps.isFetching;
 
-  useEffect(() => {
-    // One worker: a ladder is one quick call.
-    const gen = new MapClient(moduleUrl(), 1);
-    generator.current = gen;
-    return () => gen.close();
-  }, []);
-
-  const show = async ({ created, item: key }: ForgeForm) => {
-    const gen = generator.current;
-    if (!gen) {
-      return;
-    }
-    const item = byKey(key);
-    // The time is optional: without it the way is the same, only its count
-    // is unknown.
-    if (!created) {
-      setLadder({ item, created, steps: null });
-      return;
-    }
-    setBusy(true);
-    const time = CREATED.exec(created)!.slice(1).map(Number);
-    const flat = await gen.call<Uint32Array>("forgeLadder", [
-      ...time,
-      item.key,
-      item.maxQuality,
-      TOP_LEVEL,
-    ]);
-    setLadder({ item, created, steps: decode(flat, item.maxQuality) });
-    setBusy(false);
-  };
+  const show = ({ created, item: key }: ForgeForm) =>
+    setAsked({ item: byKey(key), created });
 
   const label = (id: string) =>
     intl.formatMessage({ id: `pages.forgeName.${id}` });

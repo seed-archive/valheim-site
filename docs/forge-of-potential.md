@@ -31,9 +31,10 @@ copies and idols will my character need?".
   level at a workbench `maxQuality`), and the character's creation time, optional, to the second (`CREATED`).
   Changing the idol sets the item to the idol's first one.
 - **Without a time** it shows one sentence, `pages.forgeName.noTime`: the way, with no count.
-- **With a time** it asks the Valheim generator's WebAssembly (`MapClient` of `@seed-archive/map/client`, one
-  worker, the module at `moduleUrl()` of `lib/site.ts`) for `forgeLadder` with the six parts of the time, the item's
-  key, its `maxQuality` and `TOP_LEVEL`. The answer is a flat list, step by step upward: the count of tries of the
+- **With a time** Show asks the Valheim generator's WebAssembly (one worker of `useMapClient`,
+  `docs/server-data.md`) for `forgeLadder` with the six parts of the time, the item's key, its `maxQuality` and
+  `TOP_LEVEL`, in the query `["forgeLadder", item, time]`, kept for the visit: the same item and time asked again
+  answer at once. The button reads "showing" while the query computes. The answer is a flat list, step by step upward: the count of tries of the
   step, then each try, 1 raises the copy and 0 breaks it (`decode`).
 - **Result**: the sentence `pages.forgeName.need` (the copies to make, which is the first step's count of tries,
   and the idols to bring, the sum of all tries), then a table, a row a step: the step, its copies, and each try as

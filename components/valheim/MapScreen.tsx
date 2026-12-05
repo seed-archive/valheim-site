@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Box from "@mui/material/Box";
@@ -26,7 +27,6 @@ import { Controller, useForm } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
 
 import type { Marker, View } from "@seed-archive/map/viewer";
-import { MapClient } from "@seed-archive/map/client";
 import {
   type On,
   readAddress,
@@ -36,8 +36,8 @@ import {
 
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { LootPanel, type LootPlace } from "@/components/valheim/LootPanel";
+import { useMapClient } from "@/components/valheim/useMapClient";
 import { useValheimMap } from "@/components/valheim/useValheimMap";
-import { moduleUrl } from "@/lib/site";
 // The whole of generator.json, through the palette: the map colours every
 // tile and marker in the browser with its kinds and the trees' palette.
 import {
@@ -230,16 +230,11 @@ export function MapScreen(props: {
   const world = useValheimMap(seed, hidden, setLoot);
   // Clicks get a worker of their own: the map's workers queue tiles, and a
   // click should not wait behind them.
-  const picker = useRef<MapClient | null>(null);
-  useEffect(() => {
-    const client = new MapClient(moduleUrl(), MARK_WORKERS);
-    picker.current = client;
-    return () => client.close();
-  }, []);
+  const picker = useMapClient(MARK_WORKERS);
   // The generator's marks in view (ore, resources, fine wood) as markers like
-  // the places': on each settled view, the objects of that square.
+  // the places': on each settled view, the objects of that square. The last
+  // view's marks stay while the next are computed.
   const [view, setView] = useState<View | null>(null);
-  const [marks, setMarks] = useState<{ key: string; marker: Marker }[]>([]);
   const mask = PIN_LAYERS.reduce(
     (m, [key, n]) => (layers[key] ? m | (1 << n) : m),
     0,
@@ -249,92 +244,99 @@ export function MapScreen(props: {
     mask !== 0 &&
     view !== null &&
     view.unitsPerPixel <= MAX_MARK_STEP;
-  useEffect(() => {
-    const client = picker.current;
-    if (!client || !seed || !view || !wanted) {
-      return;
-    }
-    let live = true;
-    // The view in strips, one a worker, computed side by side.
-    const width = (view.x1 - view.x0) / MARK_WORKERS;
-    Promise.all(
-      Array.from({ length: MARK_WORKERS }, (_, k) =>
-        client.call<Float32Array>(
-          "marks_in",
-          [
-            seed,
-            mask,
-            view.x0 + k * width,
-            view.y0,
-            view.x0 + (k + 1) * width,
-            view.y1,
-            view.unitsPerPixel,
-          ],
-          k,
+  const found = useQuery({
+    queryKey: [
+      "map",
+      "marks",
+      seed,
+      mask,
+      view?.x0,
+      view?.y0,
+      view?.x1,
+      view?.y1,
+      view?.unitsPerPixel,
+    ],
+    enabled: picker !== null && wanted,
+    staleTime: Infinity,
+    placeholderData: keepPreviousData,
+    queryFn: async (): Promise<number[]> => {
+      // The view in strips, one a worker, computed side by side.
+      const width = (view!.x1 - view!.x0) / MARK_WORKERS;
+      const parts = await Promise.all(
+        Array.from({ length: MARK_WORKERS }, (_, k) =>
+          picker!.call<Float32Array>(
+            "marks_in",
+            [
+              seed,
+              mask,
+              view!.x0 + k * width,
+              view!.y0,
+              view!.x0 + (k + 1) * width,
+              view!.y1,
+              view!.unitsPerPixel,
+            ],
+            k,
+          ),
         ),
-      ),
-    ).then((parts) => {
-      const raw = parts.flatMap((p) => Array.from(p));
-      if (!live) {
-        return;
+      );
+      return parts.flatMap((p) => Array.from(p));
+    },
+  });
+  const marks = useMemo(() => {
+    const raw = found.data ?? [];
+    const out: { key: string; marker: Marker }[] = [];
+    for (let i = 0; i + 4 < raw.length; i += 5) {
+      const [n, mark, x, y, count] = [
+        raw[i],
+        raw[i + 1],
+        raw[i + 2],
+        raw[i + 3],
+        raw[i + 4],
+      ];
+      const key = PIN_LAYERS.find(([, k]) => k === n)?.[0];
+      const entry = key
+        ? KINDS[key]?.find((e) => "mark" in e && e.mark === mark)
+        : undefined;
+      if (!key || !entry || !("mark" in entry)) {
+        continue;
       }
-      const out: { key: string; marker: Marker }[] = [];
-      for (let i = 0; i + 4 < raw.length; i += 5) {
-        const [n, mark, x, y, count] = [
-          raw[i],
-          raw[i + 1],
-          raw[i + 2],
-          raw[i + 3],
-          raw[i + 4],
-        ];
-        const key = PIN_LAYERS.find(([, k]) => k === n)?.[0];
-        const entry = key
-          ? KINDS[key]?.find((e) => "mark" in e && e.mark === mark)
-          : undefined;
-        if (!key || !entry || !("mark" in entry)) {
-          continue;
-        }
-        out.push({
-          key: entry.key,
-          marker: {
-            layer: key,
-            x,
-            y,
-            icon: markIcon(
-              markColour(key, mark),
-              mark === SILVER ? "#fff" : undefined,
-              ON_TOP.includes(mark),
-            ),
-            card: {
-              kicker: intl.formatMessage({ id: `pages.map.layers.${key}` }),
-              title: intl.formatMessage({
-                id: `pages.map.legend.${entry.key}`,
-              }),
-              meta: `x ${Math.round(x)}, y ${Math.round(y)}`,
-              lines:
-                count > 1
-                  ? [
-                      intl.formatMessage(
-                        {
-                          id: `pages.map.pickCount.${key === "spawners" ? "spawners" : entry.key}`,
-                        },
-                        { n: count },
-                      ),
-                    ]
-                  : // A dungeon's spawners stand in its rooms, not counted.
-                    key === "spawners" && count === 0
-                    ? [intl.formatMessage({ id: "pages.map.spawnersInRooms" })]
-                    : [],
-            },
+      out.push({
+        key: entry.key,
+        marker: {
+          layer: key,
+          x,
+          y,
+          icon: markIcon(
+            markColour(key, mark),
+            mark === SILVER ? "#fff" : undefined,
+            ON_TOP.includes(mark),
+          ),
+          card: {
+            kicker: intl.formatMessage({ id: `pages.map.layers.${key}` }),
+            title: intl.formatMessage({
+              id: `pages.map.legend.${entry.key}`,
+            }),
+            meta: `x ${Math.round(x)}, y ${Math.round(y)}`,
+            lines:
+              count > 1
+                ? [
+                    intl.formatMessage(
+                      {
+                        id: `pages.map.pickCount.${key === "spawners" ? "spawners" : entry.key}`,
+                      },
+                      { n: count },
+                    ),
+                  ]
+                : // A dungeon's spawners stand in its rooms, not counted.
+                  key === "spawners" && count === 0
+                  ? [intl.formatMessage({ id: "pages.map.spawnersInRooms" })]
+                  : [],
           },
-        });
-      }
-      setMarks(out);
-    });
-    return () => {
-      live = false;
-    };
-  }, [view, seed, mask, wanted, intl]);
+        },
+      });
+    }
+    return out;
+  }, [found.data, intl]);
   const allMarkers = useMemo(
     () =>
       wanted
