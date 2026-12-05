@@ -4,6 +4,12 @@
 // or a stylesheet does not get it.
 export const BASE_PATH = "/valheim";
 
+// The Valheim generator's wasm-bindgen glue, as an absolute URL for the
+// workers of the map and the tools that run the generator.
+export function moduleUrl(): string {
+  return `${window.location.origin}${BASE_PATH}/wasm/map.js`;
+}
+
 // The one counter of the whole of Seed Archive, in the portal's Vercel project
 // (the portal's docs/analytics.md): its script and its events go to this path at
 // the domain's root, which the portal serves, so every section counts in one place.

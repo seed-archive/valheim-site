@@ -6,18 +6,21 @@ import { useIntl } from "react-intl";
 import type { Card } from "@seed-archive/map/card";
 import { MapClient, type World } from "@seed-archive/map/client";
 import type { Ground, Marker } from "@seed-archive/map/viewer";
-import { BASE_PATH } from "@/lib/site";
+import { BASE_PATH, moduleUrl } from "@/lib/site";
 import PLACES_GROUND from "@/lib/valheim/places-ground.json";
 import ROOMS_GROUND from "@/lib/valheim/rooms-ground.json";
+// The whole of generator.json: the browser decodes every number the generator
+// returns for the map with it (place kinds, camp rooms, measures).
 import {
   type CampRoom,
   decodeCamp,
   decodeMeasures,
   decodePlaces,
-  moduleUrl,
   type Place,
 } from "@/lib/valheim/generator";
 import { placeIcon } from "@/lib/valheim/icons";
+// The whole of generator.json, through the palette: the browser colours every
+// tile with the kinds and the trees' palette.
 import {
   CAMP_LAYER,
   mapPalette,

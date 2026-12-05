@@ -1,16 +1,10 @@
 import names from "@/lib/valheim/generator.json";
-import { BASE_PATH } from "@/lib/site";
 import type { PlaceGroup } from "@/lib/valheim/places";
 
 // What the Valheim generator's numbers mean. The .wasm returns only numbers
 // (the shared map interface); generator.json, which the generator writes,
 // names them in the same order: place kinds, camp rooms, and the measures of
 // a seed.
-
-// The game's wasm-bindgen glue, as an absolute URL for the map's workers.
-export function moduleUrl(): string {
-  return `${window.location.origin}${BASE_PATH}/wasm/map.js`;
-}
 
 export type Place = {
   group: PlaceGroup;

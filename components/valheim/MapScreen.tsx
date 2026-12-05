@@ -37,7 +37,9 @@ import {
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { LootPanel, type LootPlace } from "@/components/valheim/LootPanel";
 import { useValheimMap } from "@/components/valheim/useValheimMap";
-import { moduleUrl } from "@/lib/valheim/generator";
+import { moduleUrl } from "@/lib/site";
+// The whole of generator.json, through the palette: the map colours every
+// tile and marker in the browser with its kinds and the trees' palette.
 import {
   BUILDING_COLOUR,
   DEEP_SEA,
@@ -53,6 +55,7 @@ import {
   placeColour,
   type PlaceGroup,
 } from "@/lib/valheim/places";
+// The map's switches, one a kind of generator.json (through the palette).
 import { MAP_SWITCHES } from "@/lib/valheim/switches";
 import {
   EXAMPLE_SEED,
@@ -158,10 +161,9 @@ export function MapScreen() {
   // A change of the switches goes into the address too, keeping the rest.
   const write = (next: Record<string, On>) => {
     setOn(next);
-    router.replace(
-      `${pathname}?${withSwitches(params, MAP_SWITCHES, next)}`,
-      { scroll: false },
-    );
+    router.replace(`${pathname}?${withSwitches(params, MAP_SWITCHES, next)}`, {
+      scroll: false,
+    });
   };
   // A layer turned on comes back with all its kinds.
   const setLayer = (layer: MapLayer, turnOn: boolean) => {
@@ -537,7 +539,12 @@ export function MapScreen() {
           labels={world.labels}
           onCursor={onCursor}
         />
-        <LootPanel client={world.client} seed={seed} place={loot} onClose={() => setLoot(null)} />
+        <LootPanel
+          client={world.client}
+          seed={seed}
+          place={loot}
+          onClose={() => setLoot(null)}
+        />
         <Paper
           elevation={3}
           sx={{
