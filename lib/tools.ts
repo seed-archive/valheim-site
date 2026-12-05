@@ -40,9 +40,4 @@ export const TOOLS: Entry[] = [
     id: "archive.bestSeeds",
     line: "pages.tools.bestSeeds",
   },
-  {
-    href: "/tools/nidavellir",
-    id: "archive.forgeName",
-    line: "pages.tools.forgeName",
-  },
 ];

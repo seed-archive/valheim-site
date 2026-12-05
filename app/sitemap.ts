@@ -17,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/tools/recipes",
     "/tools/recipes/crafting",
     "/tools/recipes/cooking",
-    "/tools/nidavellir",
     "/tools/wind",
     "/bugs",
     "/database",

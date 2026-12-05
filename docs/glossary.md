@@ -401,7 +401,7 @@ above stay for a single value.
 | How good is my seed? | Хорош ли мой сид? | site |
 | Best seeds | Лучшие сиды | site |
 | Craft tree | Дерево крафта | site |
-| Nidavellir | Nidavellir (Latin letters) | site |
+| the calculator (of the Forge of Potential guide) | калькулятор | site |
 | Wind | Ветер | site |
 | speedrun, speedrunner, a runner | спидран, спидранер, спидранер | site |
 | the wind ahead of your beam; on either side (of the bow) | впереди траверза; с любого борта | own (nautical) |

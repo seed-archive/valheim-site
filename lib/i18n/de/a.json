@@ -61,7 +61,6 @@
     "recipes": "Rezepte",
     "recipesCrafting": "Herstellen",
     "recipesCooking": "Kochen",
-    "forgeName": "Nidavellir",
     "bestSeeds": "Beste Seeds",
     "bugs": "Bugs",
     "guides": "Guides",
@@ -652,14 +651,13 @@
     "tools": {
       "meta": {
         "title": "Tools für Valheim: Seed-Karte, Seed-Bewertung, Herstellungsbaum, Wind — Seed Archive",
-        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, lies den Wind für jede Stunde ab und sieh, wie viele Exemplare das Verfeinern an der Schmiede kostet."
+        "description": "Sieh dir die ganze Welt eines Seeds an, bewerte ihn, zähle das Holz und Erz, das dein Bau braucht, und lies den Wind für jede Stunde ab."
       },
       "map": "Gib einen Seed ein und sieh seine ganze Welt, mit jedem Boss, Händler, Dungeon und jeder Erzader an ihrem Platz.",
       "seedRating": "Wie Startinsel, Bossaltäre, Händler und Dungeons eines Seeds im Vergleich zu anderen Welten abschneiden, als Wertung von 0 bis 100.",
       "craftTree": "Schalte ein, was du bauen wirst, und sieh, wie viel Holz und Erz der Run braucht.",
       "recipesCrafting": "Was jede Werkbank, Schmiede, jeder Schmelzofen und Tisch herstellt, mit allen Zutaten und den Kosten der Verbesserungen.",
       "recipesCooking": "Was Kessel, Kochstellen, Ofen, Gärbottich und Zubereitungstisch herstellen, und woraus.",
-      "forgeName": "Wie viele Ersatzexemplare und Götzen deine Figur braucht, um einen Gegenstand an der Schmiede des Potenzials ohne Zerstörung zu verfeinern.",
       "wind": "Woher der Wind zu jeder Stunde des Jahres weht, in jeder Welt gleich.",
       "bestSeeds": "Die am höchsten bewerteten Welten, sortiert nach der Wertung oder nach dem Biom, das dir wichtig ist."
     },

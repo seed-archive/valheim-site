@@ -61,7 +61,6 @@
     "recipes": "Recipes",
     "recipesCrafting": "Crafting",
     "recipesCooking": "Cooking",
-    "forgeName": "Nidavellir",
     "bestSeeds": "Best seeds",
     "bugs": "Bugs",
     "guides": "Guides",
@@ -166,14 +165,13 @@
     "tools": {
       "meta": {
         "title": "Tools for Valheim: seed map, seed rating, craft tree, wind — Seed Archive",
-        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and see what your character can raise at the forge."
+        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, and read the wind for any hour."
       },
       "map": "Type a seed and see its whole world, with every boss, trader, dungeon and vein of ore in its place.",
       "seedRating": "How a seed's starting island, boss altars, traders and dungeons rank against other worlds, as a score from 0 to 100.",
       "craftTree": "Switch on what you will build and see how much wood and ore the run takes.",
       "recipesCrafting": "What each workbench, forge, smelter and table makes, with every ingredient and upgrade cost.",
       "recipesCooking": "What the cauldron, cooking stations, oven, fermenter and prep table make, and from what.",
-      "forgeName": "How many spare copies and idols your character needs to raise an item at the Forge of Potential without breaking it.",
       "wind": "Where the wind comes from at any hour of the year, the same in every world.",
       "bestSeeds": "The highest-rated worlds, sorted by the score or by the biome you care about."
     },
@@ -235,15 +233,6 @@
       }
     },
     "forgeName": {
-      "meta": {
-        "title": "Forge of Potential without breaking: what your character can raise in Valheim — Seed Archive",
-        "description": "Pick an item for the Forge of Potential and see how many spare copies and idols one item at level 10 takes, and which tries break, for your character."
-      },
-      "title": "Nidavellir",
-      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to plan how your character forges an item without losing it.",
-      "question": "How do I raise an item at the Forge of Potential without breaking it?",
-      "answer": "Let the breaks fall on spare copies. A try belongs to the step it aims at, not to the copy that makes it, so climb with several copies at once: pick the item, and with your character's creation time see how many copies and idols one item at the top takes, and which tries break.",
-      "guide": "What goes to the forge, what a try takes and what decides it are in the guide <link>Forge of Potential</link>.",
       "created": "Created",
       "createdError": "Set the date and the time to the second, as stats shows them",
       "createdOptional": "Optional: without it you get the way, not the count",
@@ -258,18 +247,7 @@
       "show": "Show",
       "showing": "Working…",
       "up": "Raises",
-      "broken": "Breaks",
-      "where": "<b>Where to find the time.</b> Start Valheim with the launch option <b>-console</b> (in Steam: the game's Properties, Launch options), enter a world with the character, press <b>F5</b> and type <b>stats</b>. The line Created gives the date and the time to the second: set the same below. It is the time on your computer's clock, so the ladder holds on the computer the character plays on. No console? Leave the time empty: the way is the same, only the count is unknown.",
-      "how": {
-        "title": "How to climb the ladder",
-        "make": "Make the copies, each raised to its last level at its station.",
-        "chest": "Put the copies, the idols and the recipe's ingredients in a chest; the forge character takes them out and walks past the item's station.",
-        "climb": "At the forge, every copy tries the first step once: the crossed ones break, the ticked ones rise.",
-        "next": "Every copy that rose tries the next step. The last step leaves one item at the top.",
-        "cheapest": "Each character has its own ladder: make a few, look each up, climb with the cheapest.",
-        "why": "A try belongs to its step, not to the copy, so a spare must stand where the step starts: a copy at level 1 never takes a try of 6 → 7.",
-        "steps": "The whole way is in the guide's section <steps>How do I raise an item without breaking it?</steps>; the ingredients are in the <catalog>Database</catalog>."
-      }
+      "broken": "Breaks"
     },
     "subBiomes": {
       "head": {

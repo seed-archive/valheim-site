@@ -5,7 +5,7 @@
 import { expect, it } from "vitest";
 
 import nextConfig from "../next.config";
-import { CATALOG_GROUPS } from "@/lib/guides";
+import { CATALOG_GROUPS, GUIDES } from "@/lib/guides";
 import { RECIPES, TOOLS } from "@/lib/tools";
 
 const PAGES = new Set([
@@ -47,4 +47,21 @@ it.each([
   expect(own).toBeLessThan(catchAll);
   expect(redirects[own].destination).toEqual(`/en${to}`);
   expect(PAGES.has(to)).toEqual(true);
+});
+
+// The forge tool became the calculator of the Forge of Potential guide: its
+// old address leads to that guide, in the address's language or in English.
+it("sends the old forge tool to the Forge of Potential guide", async () => {
+  const guide = "/guides/basics/forge-of-potential";
+  const redirects = (await nextConfig.redirects?.()) ?? [];
+  const bare = redirects.find((r) => r.source === "/tools/nidavellir");
+  const localized = redirects.find((r) =>
+    r.source.endsWith(")/tools/nidavellir"),
+  );
+  expect(bare?.destination).toEqual(`/en${guide}`);
+  expect(bare?.permanent).toEqual(true);
+  expect(localized?.destination).toEqual(`/:lang${guide}`);
+  expect(localized?.permanent).toEqual(true);
+  expect(GUIDES.map((g) => g.href)).toContain(guide);
+  expect(TOOLS.map((t) => t.href)).not.toContain("/tools/nidavellir");
 });

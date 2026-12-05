@@ -80,6 +80,8 @@ const MOVED: [string, string][] = [
   ["/database/world/bosses", catalogHref("bosses")],
   ["/database/world/traders", catalogHref("traders")],
   ["/database/base/comfort", catalogHref("comfort")],
+  // The forge tool became the calculator of the Forge of Potential guide.
+  ["/tools/nidavellir", "/guides/basics/forge-of-potential"],
 ];
 
 const nextConfig: NextConfig = {

@@ -69,7 +69,7 @@ export function putIn(
   return sum;
 }
 
-// The highest level the Forge name tool raises a piece to (the owner,
+// The highest level the guide's calculator raises a piece to (the owner,
 // 2026-11-23: the forge has no cap, "пусть 10 заточит и хватит").
 export const TOP_LEVEL = 10;
 
