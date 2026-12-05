@@ -58,9 +58,10 @@
     "language": "Language",
     "seedRating": "How good is my seed?",
     "craftTree": "Craft tree",
-    "recipes": "Recipes",
-    "recipesCrafting": "Crafting",
-    "recipesCooking": "Cooking",
+    "groupSeeds": "World and seeds",
+    "groupCrafting": "Crafting",
+    "recipesCrafting": "Crafting recipes",
+    "recipesCooking": "Cooking recipes",
     "bestSeeds": "Best seeds",
     "bugs": "Bugs",
     "guides": "Guides",
@@ -338,7 +339,7 @@
           "title": "Crafting recipes by station: workbench, forge, smelter in Valheim — Seed Archive",
           "description": "Every crafting recipe, a station at a time: what each workbench, forge, smelter and table makes, the ingredients, the station level and each upgrade's cost."
         },
-        "title": "Crafting",
+        "title": "Crafting recipes",
         "question": "What can I make at this station?",
         "answer": "Pick a station: every item and piece it makes, with what goes in, the station level it needs and what each upgrade costs."
       },
@@ -347,7 +348,7 @@
           "title": "Cooking recipes by station: cauldron, oven, fermenter in Valheim — Seed Archive",
           "description": "Every cooking recipe, a station at a time: what the cauldron, the cooking stations, the oven, the fermenter and the prep table make, and from what."
         },
-        "title": "Cooking",
+        "title": "Cooking recipes",
         "question": "What can I make at this station?",
         "answer": "Pick a station: every dish, mead and bait it makes, with what goes in."
       },

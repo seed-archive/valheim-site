@@ -9,7 +9,6 @@ import { describe, expect, it } from "vitest";
 import nextConfig from "../next.config";
 import { GUIDES, PAGES } from "@/lib/guides";
 import { DEFAULT_LOCALE, PUBLISHED } from "@/lib/i18n/locales";
-import { TOOLS } from "@/lib/tools";
 
 type Redirect = Awaited<
   ReturnType<NonNullable<typeof nextConfig.redirects>>
@@ -181,5 +180,5 @@ it("sends the old forge tool to the Forge of Potential guide", () => {
   expect(localized?.destination).toEqual(`/:lang${guide}`);
   expect(localized?.permanent).toEqual(true);
   expect(GUIDES.map((g) => g.href)).toContain(guide);
-  expect(TOOLS.map((t) => t.href)).not.toContain("/tools/nidavellir");
+  expect(PAGES).not.toContain("/tools/nidavellir");
 });

@@ -535,7 +535,7 @@
           "title": "Recetas de fabricación por estación: banco, forja, fundición en Valheim — Seed Archive",
           "description": "Todas las recetas de fabricación, estación por estación: lo que fabrica cada banco, forja, fundición y mesa, los ingredientes, el nivel y cada mejora."
         },
-        "title": "Fabricación",
+        "title": "Recetas de fabricación",
         "question": "¿Qué puedo fabricar en esta estación?",
         "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora."
       },
@@ -544,7 +544,7 @@
           "title": "Recetas de cocina por estación: caldero, horno, barril en Valheim — Seed Archive",
           "description": "Todas las recetas de cocina, estación por estación: lo que hacen el caldero, los fogones, el horno de piedra, el barril de fermentación y la mesa de preparación."
         },
-        "title": "Cocina",
+        "title": "Recetas de cocina",
         "question": "¿Qué puedo fabricar en esta estación?",
         "answer": "Elige una estación: cada plato, hidromiel y cebo que hace, con sus ingredientes."
       },

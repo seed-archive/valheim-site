@@ -426,6 +426,8 @@ prose («auf „Albtraum“», «mit „Keine Karte“»).
 | How good is my seed? | Wie gut ist mein Seed? | site |
 | Best seeds | Beste Seeds | site |
 | Craft tree | Herstellungsbaum | site (from skill_crafting «Herstellung») |
+| World and seeds, Crafting (the Tools menu's groups) | Welt und Seeds, Herstellen | site |
+| Crafting recipes, Cooking recipes | Herstellungsrezepte, Kochrezepte | site |
 | Wind | Wind | site |
 | speedrun, speedrunner, a runner | Speedrun, Speedrunner, Speedrunner | site |
 | run (a speedrun, a playthrough) | Run (der Run, die Runs) | site |
