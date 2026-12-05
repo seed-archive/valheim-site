@@ -1,42 +1,47 @@
-import type { Entry, Group } from "@/lib/guides";
+import type { Group } from "@/lib/guides";
 
-// Tools → Recipes, a group over two pages (the portal's docs/crafting.md → The
-// recipe tool, rule 1): crafting, and cooking for the food stations.
-export const RECIPES: Group = {
-  id: "archive.recipes",
-  entries: [
-    {
-      href: "/tools/crafting",
-      id: "archive.recipesCrafting",
-      line: "pages.tools.recipesCrafting",
-    },
-    {
-      href: "/tools/cooking",
-      id: "archive.recipesCooking",
-      line: "pages.tools.recipesCooking",
-    },
-  ],
-};
-
-// The section's tools: the Tools menu, its index page and the sitemap; `line`
+// The section's tools in two groups (the portal's docs/seo.md → Groups: all or
+// none, at least two): the tools of a seed and its world, and those of
+// crafting. They feed the Tools menu, its index page and the sitemap; `line`
 // is the message id of a tool's sentence on the index.
-export const TOOLS: Entry[] = [
-  // In the order of the title review (the owner, 2026-11-24, docs/seo.md).
-  { href: "/tools/map", id: "archive.map", line: "pages.tools.map" },
+export const TOOL_GROUPS: Group[] = [
   {
-    href: "/tools/craft-tree",
-    id: "archive.craftTree",
-    line: "pages.tools.craftTree",
+    id: "archive.groupSeeds",
+    entries: [
+      { href: "/tools/map", id: "archive.map", line: "pages.tools.map" },
+      {
+        href: "/tools/how-good-is-my-seed",
+        id: "archive.seedRating",
+        line: "pages.tools.seedRating",
+      },
+      {
+        href: "/tools/best-seeds",
+        id: "archive.bestSeeds",
+        line: "pages.tools.bestSeeds",
+      },
+      { href: "/tools/wind", id: "archive.wind", line: "pages.tools.wind" },
+    ],
   },
-  { href: "/tools/wind", id: "archive.wind", line: "pages.tools.wind" },
+  // The recipes are two pages (the portal's docs/crafting.md → The recipe
+  // tool, rule 1): crafting, and cooking for the food stations.
   {
-    href: "/tools/how-good-is-my-seed",
-    id: "archive.seedRating",
-    line: "pages.tools.seedRating",
-  },
-  {
-    href: "/tools/best-seeds",
-    id: "archive.bestSeeds",
-    line: "pages.tools.bestSeeds",
+    id: "archive.groupCrafting",
+    entries: [
+      {
+        href: "/tools/craft-tree",
+        id: "archive.craftTree",
+        line: "pages.tools.craftTree",
+      },
+      {
+        href: "/tools/crafting",
+        id: "archive.recipesCrafting",
+        line: "pages.tools.recipesCrafting",
+      },
+      {
+        href: "/tools/cooking",
+        id: "archive.recipesCooking",
+        line: "pages.tools.recipesCooking",
+      },
+    ],
   },
 ];

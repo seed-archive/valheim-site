@@ -70,6 +70,23 @@ it.each(GROUPS.map((g) => [g.label, g]))(
   },
 );
 
+// Groups, all or none, at least two (the portal's docs/seo.md): a menu item of
+// more than three pages puts every page in a group, two groups or more, each
+// of two pages or more.
+const PLAIN_MAX = 3;
+it.each(MENU.map((item) => [item.href, item]))(
+  "groups %s all or not at all",
+  (_href, item) => {
+    const groups = item.groups ?? [];
+    const plain = item.children ?? [];
+    const grouped = pagesOf(item).length > PLAIN_MAX;
+    const lonely = groups.filter((g) => g.children.length < 2).length;
+    expect(grouped ? plain.length : groups.length).toEqual(0);
+    expect(grouped ? groups.length >= 2 : true).toEqual(true);
+    expect(lonely).toEqual(0);
+  },
+);
+
 it.each(MENU.map((item) => [item.href, item]))(
   "puts every page of %s right under it, one slug a page",
   (href, item) => {

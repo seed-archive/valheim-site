@@ -446,6 +446,8 @@ A status named in prose stands in «» with the word «estado» before it: «el 
 | How good is my seed? | ¿Es buena mi semilla? | site |
 | Best seeds | Mejores semillas | site |
 | Craft tree | Árbol de fabricación | site (the game's tag: «Fabricación», tag_crafting) |
+| World and seeds, Crafting (the Tools menu's groups) | Mundo y semillas, Fabricación | site |
+| Crafting recipes, Cooking recipes | Recetas de fabricación, Recetas de cocina | site |
 | Wind | Viento | site |
 | speedrun, speedrunner, a runner | speedrun (el speedrun), speedrunner (el/la speedrunner, plural speedrunners) | site (the community's anglicism) |
 | the wind ahead of your beam; on either side (of the bow) | viento por delante del través; por cualquier banda | own (nautical) |

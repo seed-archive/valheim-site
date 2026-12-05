@@ -3,7 +3,7 @@ import type { MenuItem } from "@seed-archive/ui/menu";
 // Relative, not `@/`: next.config.ts loads this file, and its loader does not
 // resolve the alias.
 import { localePath } from "./i18n/locales";
-import { RECIPES, TOOLS } from "./tools";
+import { TOOL_GROUPS } from "./tools";
 
 // The section's pages by menu item (the shared seo.md, Header and footer: at
 // most Catalog, Guides, Quests and Tools; this section has no Quests, the
@@ -136,24 +136,19 @@ export const GUIDE_GROUPS: Group[] = [
 export const GUIDES = GUIDE_GROUPS.flatMap((group) => group.entries);
 
 // The menu items, in the order every game shows them, each an index page of
-// its own: its pages straight under it, then its groups.
-type Section = { id: string; href: string; entries: Entry[]; groups: Group[] };
+// its own over its groups: every page of an item stands in a group, at least
+// two groups an item (the portal's docs/seo.md → Groups: all or none, at least
+// two).
+type Section = { id: string; href: string; groups: Group[] };
 const MENUS: Section[] = [
-  {
-    id: "archive.catalog",
-    href: "/database",
-    entries: [],
-    groups: CATALOG_GROUPS,
-  },
-  { id: "archive.guides", href: "/guides", entries: [], groups: GUIDE_GROUPS },
-  { id: "archive.tools", href: "/tools", entries: TOOLS, groups: [RECIPES] },
+  { id: "archive.catalog", href: "/database", groups: CATALOG_GROUPS },
+  { id: "archive.guides", href: "/guides", groups: GUIDE_GROUPS },
+  { id: "archive.tools", href: "/tools", groups: TOOL_GROUPS },
 ];
+const pagesOf = (menu: Section) => menu.groups.flatMap((g) => g.entries);
 
 // Every page of the menu, for the sitemap and the old groups' redirects.
-export const PAGES = MENUS.flatMap((menu) => [
-  ...menu.entries,
-  ...menu.groups.flatMap((group) => group.entries),
-]).map((e) => e.href);
+export const PAGES = MENUS.flatMap(pagesOf).map((e) => e.href);
 
 // The menu as the shared header and index pages take it (`@seed-archive/ui`,
 // Menu): every name in the page's language, every address in it; a group is a
@@ -170,7 +165,6 @@ export function siteMenu(
   return MENUS.map((menu) => ({
     label: label(menu.id),
     href: localePath(lang, menu.href),
-    children: menu.entries.map(page),
     groups: menu.groups.map((group) => ({
       label: label(group.id),
       children: group.entries.map(page),
@@ -188,8 +182,7 @@ export function trailOf(id: string): Step[] {
     if (menu.id === id) {
       return [HOME, { id }];
     }
-    const pages = [...menu.entries, ...menu.groups.flatMap((g) => g.entries)];
-    if (pages.some((e) => e.id === id)) {
+    if (pagesOf(menu).some((e) => e.id === id)) {
       return [HOME, { id: menu.id, href: menu.href }, { id }];
     }
   }

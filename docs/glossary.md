@@ -401,6 +401,8 @@ above stay for a single value.
 | How good is my seed? | Хорош ли мой сид? | site |
 | Best seeds | Лучшие сиды | site |
 | Craft tree | Дерево крафта | site |
+| World and seeds, Crafting (the Tools menu's groups) | Мир и сиды, Крафт | site |
+| Crafting recipes, Cooking recipes | Рецепты крафта, Рецепты готовки | site |
 | the calculator (of the Forge of Potential guide) | калькулятор | site |
 | Wind | Ветер | site |
 | speedrun, speedrunner, a runner | спидран, спидранер, спидранер | site |
