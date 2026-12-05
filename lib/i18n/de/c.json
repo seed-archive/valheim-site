@@ -535,7 +535,7 @@
           "title": "Herstellungsrezepte nach Station: Werkbank, Schmiede, Schmelzofen in Valheim — Seed Archive",
           "description": "Jedes Herstellungsrezept, eine Station nach der anderen: was Werkbank, Schmiede, Schmelzofen und Tisch herstellen, die Zutaten, die Stufe und jede Verbesserung."
         },
-        "title": "Herstellen",
+        "title": "Herstellungsrezepte",
         "question": "Was kann ich an dieser Station herstellen?",
         "answer": "Wähle eine Station: jeder Gegenstand und jedes Bau-Objekt, das sie herstellt, mit den Zutaten, der nötigen Stufe der Station und den Kosten jeder Verbesserung."
       },
@@ -544,7 +544,7 @@
           "title": "Kochrezepte nach Station: Kessel, Ofen, Gärbottich in Valheim — Seed Archive",
           "description": "Jedes Kochrezept, eine Station nach der anderen: was Kessel, Kochstellen, Steinofen, Gärbottich und Zubereitungstisch herstellen, und woraus."
         },
-        "title": "Kochen",
+        "title": "Kochrezepte",
         "question": "Was kann ich an dieser Station herstellen?",
         "answer": "Wähle eine Station: jedes Gericht, jeder Met und jeder Köder, den sie herstellt, mit den Zutaten."
       },

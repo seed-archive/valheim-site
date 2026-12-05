@@ -3,11 +3,11 @@
 The section follows the archive's crafting standard (the portal's `docs/crafting.md`): recipes live in Tools, items
 in the Database.
 
-## Tools → Recipes
+## Tools → Crafting recipes and Cooking recipes
 
-Recipes is a group of the Tools menu, a heading over two pages that work alike, `/tools/crafting` and
-`/tools/cooking`, each `?station=<station>&want=<item>` (`components/tools/recipes/RecipesPage.tsx`, `RecipeKind`).
-The group has no page; a page's breadcrumbs read Home › Tools › the page.
+Two pages that work alike, `/tools/crafting` and `/tools/cooking`, each `?station=<station>&want=<item>`
+(`components/tools/recipes/RecipesPage.tsx`, `RecipeKind`), stand in the Tools menu's Crafting group beside the craft
+tree. A page's breadcrumbs read Home › Tools › the page.
 
 - **What they list.** Every made item of the Valheim generator's crafting data (`crafting.json` → `gear`), every
   building piece the Database draws a row for (`building` with a `page`, less the hammer's repair mode), and every
@@ -42,8 +42,8 @@ The group has no page; a page's breadcrumbs read Home › Tools › the page.
   station, or the chosen item's rows alone, with one style rule, so the page is whole for a crawler and nothing is
   fetched. A choice replaces the address: `?station=` alone, or `?station=…&want=…` with an item. An address with an
   unknown station opens the first one; a `want` that is not the station's item is ignored.
-- **Menu and sitemap.** `RECIPES` of `lib/tools.ts`, a group of the Tools menu (`archive.recipes`) with its two
-  entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`); the
+- **Menu and sitemap.** The Crafting group of `TOOL_GROUPS` in `lib/tools.ts` (`archive.groupCrafting`) holds the
+  two entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`); the
   sitemap takes them from the menu (`PAGES`). The pages' words are `pages.recipes.*`, each page's own under
   `pages.recipes.crafting` and `pages.recipes.cooking`.
 

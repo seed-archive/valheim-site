@@ -13,12 +13,12 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Section              | Path                         | What it is                                                 |
 | -------------------- | ---------------------------- | ---------------------------------------------------------- |
 | Home                 | `/`                          | the section's start page (being built)                     |
-| Tools                | `/tools`                     | the tools' index, the menu item's word in the header links it (the shared header, 2026-11-30)        |
+| Tools                | `/tools`                     | the tools' index, the menu item's word in the header links it, its groups as headings: World and seeds (the seed map, How good is my seed?, Best seeds, Wind), Crafting (the craft tree, Crafting recipes, Cooking recipes) |
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
 | Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world |
-| Recipes (group)      | `/tools/crafting`, `/tools/cooking` | every recipe a station at a time, crafting and cooking (`docs/recipes.md`) |
+| Crafting recipes, Cooking recipes | `/tools/crafting`, `/tools/cooking` | every recipe a station at a time, crafting and cooking (Crafting group, `docs/recipes.md`) |
 | Forge of Potential   | `/guides/forge-of-potential` | where the forge stands, what goes to it, what a try takes, the odds, what decides a try, the way with a fresh character, and the calculator (its figure `ladder`): an idol, an item and, optionally, a character's creation time (the game's `stats` command) give the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone. `/tools/nidavellir` answers 308 to the guide |
 | Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it, its groups as headings: Biomes, Basics, Challenges |
 | Database             | `/database`                  | the database's index («Справочник» in Russian, «Base de datos», «Datenbank»), its groups as headings: World, Gear, Food and drink, Materials, Your base; every page in a sentence |
@@ -35,20 +35,22 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 **A page stands right under its menu item** (the shared `docs/seo.md` → A group is a divider only):
 `/database/<kind>`, `/guides/<slug>`, `/tools/<tool>`, so a slug is unique within its menu item. A menu item is a
 page of its own, an index of its pages (`/database`, `/guides`, `/tools`); a group (the guides' Biomes, Basics and
-Challenges, the database's World, Gear, Food and drink, Materials and Your base, the tools' Recipes) is only a
-heading over its pages in the header's menu and on that index: no page, no address, no breadcrumb. The breadcrumbs
-read Home › Database › Weapons. The menu is `lib/guides.ts` (`CATALOG_GROUPS`, `GUIDE_GROUPS`, `MENUS`) and
-`lib/tools.ts`, each entry with its menu id, its address and its sentence's message id (`line`); `PAGES` lists every
+Challenges, the database's World, Gear, Food and drink, Materials and Your base, the tools' World and seeds and
+Crafting) is only a heading over its pages in the header's menu and on that index: no page, no address, no
+breadcrumb. Every page of a menu item stands in a group, two groups or more, none of one page (the shared
+`docs/seo.md` → Groups: all or none, at least two). The breadcrumbs read Home › Database › Weapons. The menu is
+`lib/guides.ts` (`CATALOG_GROUPS`, `GUIDE_GROUPS`, `MENUS`) and
+`lib/tools.ts` (`TOOL_GROUPS`), each entry with its menu id, its address and its sentence's message id (`line`); `PAGES` lists every
 page of it for the sitemap and the redirects. The breadcrumbs come from it (`trailOf`,
 `components/PageTrail.tsx`'s `crumb`), so a page names only its menu id. `siteMenu` turns it into the shared
 package's menu (`@seed-archive/ui/menu`, a group a `MenuGroup` in its item's `groups`) in the page's language: the
 header (`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the
-package's `SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, its pages straight under it, then each
-group as a heading and each page as its name, a bold link on a line of its own, with its `line` below as its
+package's `SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a heading and each
+page as its name, a bold link on a line of its own, with its `line` below as its
 description) are built from it. A `line` is a description that stands alone (the portal's `docs/seo.md` → An index
 line): it starts with a capital, reads as one whole phrase, holds no question, colon or tag, is 160 characters or
 fewer, and does not repeat the page's name. `test/menu.test.ts` holds every entry to a page of the section and a
-message, every page right under its menu item and every slug unique within it.
+message, every page right under its menu item and every slug unique within it, and the groups all or none.
 
 **Old addresses** answer 308 in one hop to the page that stands now, the language kept, or to `/en/…` without one
 (`next.config.ts`, `test/redirects.test.ts`):
