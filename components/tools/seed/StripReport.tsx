@@ -13,7 +13,11 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import { loadRanks, type Ranks } from "@/lib/scan";
 import type { SeedMeasures } from "@/lib/valheim/generator";
+// The whole of report.json: the rating applies every one of its rules; the
+// generator's seed-stats.json and guide-values.json ship whole for ten
+// numbers until #116.
 import { beaten, measured, score } from "@/lib/valheim/score";
+// The same rules, by block.
 import {
   ABOUT,
   AT_MOST,

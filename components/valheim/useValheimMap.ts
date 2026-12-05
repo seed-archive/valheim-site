@@ -7,7 +7,10 @@ import type { Card } from "@seed-archive/map/card";
 import { MapClient, type World } from "@seed-archive/map/client";
 import type { Ground, Marker } from "@seed-archive/map/viewer";
 import { BASE_PATH, moduleUrl } from "@/lib/site";
+// The whole of places-ground.json: the map draws the ground picture of any
+// place kind the visitor zooms to.
 import PLACES_GROUND from "@/lib/valheim/places-ground.json";
+// The whole of rooms-ground.json: the same for any camp's rooms.
 import ROOMS_GROUND from "@/lib/valheim/rooms-ground.json";
 // The whole of generator.json: the browser decodes every number the generator
 // returns for the map with it (place kinds, camp rooms, measures).

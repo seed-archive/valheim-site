@@ -109,7 +109,10 @@ type SeedForm = { seed: string };
 // The map page: the map fills everything under the header, its controls sit on
 // it, and there is no footer (the owner, 2026-11-15, as valheim.tools does it;
 // the coordinator allowed the exception: seed-archive/docs/seo.md, Header and footer).
-export function MapScreen() {
+export function MapScreen(props: {
+  // The catalogue's English names of the loot's items, read on the server.
+  lootNames: Record<string, string>;
+}) {
   const intl = useIntl();
   const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
   // The seed, the place and what is on live in the address (the shared
@@ -543,6 +546,7 @@ export function MapScreen() {
           client={world.client}
           seed={seed}
           place={loot}
+          names={props.lootNames}
           onClose={() => setLoot(null)}
         />
         <Paper

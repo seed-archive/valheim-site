@@ -16,6 +16,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useIntl } from "react-intl";
 
+// The whole of wind.json: the browser draws any of the year's weeks from it.
 import wind from "@/lib/valheim/wind.json";
 
 // A week of game days a page (the owner, 2026-11-23: seven days, weeks 1–52).
