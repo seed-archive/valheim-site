@@ -333,10 +333,6 @@
       }
     },
     "recipes": {
-      "meta": {
-        "title": "Recipes: crafting and cooking in Valheim — Seed Archive",
-        "description": "Every recipe on two pages: crafting at the workbench, forges, smelters and tables, and cooking at the cauldron, cooking stations, oven and fermenter."
-      },
       "crafting": {
         "meta": {
           "title": "Crafting recipes by station: workbench, forge, smelter in Valheim — Seed Archive",
@@ -854,38 +850,6 @@
       "meta": {
         "title": "Database of items, creatures and build pieces in Valheim — Seed Archive",
         "description": "Every creature, weapon, armour piece, dish, mead, material and build piece: what it does, what it takes and where to find it."
-      },
-      "group": {
-        "world": {
-          "meta": {
-            "title": "World: bosses, creatures, dungeons, traders and raids in Valheim — Seed Archive",
-            "description": "Every boss and creature, the damage each takes, the dungeons and camps, the traders and the raids: what the world sets against you and what it gives."
-          }
-        },
-        "gear": {
-          "meta": {
-            "title": "Gear: weapons, armour, bows, staffs and tools in Valheim — Seed Archive",
-            "description": "Every weapon, armour piece, bow, staff and tool: what it does and what it takes to make."
-          }
-        },
-        "food": {
-          "meta": {
-            "title": "Food and drink: dishes and meads in Valheim — Seed Archive",
-            "description": "Every dish and mead: what it gives you and what it takes to make."
-          }
-        },
-        "materials": {
-          "meta": {
-            "title": "Materials: resources, breakables and trophies in Valheim — Seed Archive",
-            "description": "Every material and trophy, where it comes from and what it goes into, and the objects worth breaking for what they drop."
-          }
-        },
-        "base": {
-          "meta": {
-            "title": "Your base: stations, ships, building and comfort in Valheim — Seed Archive",
-            "description": "Crafting stations, ships, wood, stone and Deep North building pieces, furniture and comfort: what each piece takes and what it gives your base."
-          }
-        }
       }
     },
     "events": {
@@ -1496,18 +1460,6 @@
         "index": {
           "title": "Guides for Valheim: biomes, basics and challenge runs — Seed Archive",
           "description": "Every biome in the order you meet it, the basics the game never explains, and the challenge runs: speedrun, no map, Hardcore and the reverse run."
-        },
-        "basics": {
-          "title": "Basics: base, metal, taming, farming, the forge in Valheim — Seed Archive",
-          "description": "Where to build your base, how much metal a run takes, boss arenas, taming, farming and the Forge of Potential: what the biome chapters send you to."
-        },
-        "biomes": {
-          "title": "Biomes in order: a guide to each land in Valheim — Seed Archive",
-          "description": "Meadows to Deep North in the order you meet them: what each land asks of you, where it hides it, how much there is and how far it lies from home."
-        },
-        "challenges": {
-          "title": "Challenges: speedrun, no map, Hardcore, reverse in Valheim — Seed Archive",
-          "description": "The same world played other ways: the speedrun and its start, no death, no map, no portals, Hard and Hardcore, and the reverse run from the Deep North."
         },
         "bossArenas": {
           "title": "Boss arenas: how to stop spawns at the altar in Valheim — Seed Archive"

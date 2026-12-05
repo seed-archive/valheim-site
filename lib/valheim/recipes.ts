@@ -59,7 +59,7 @@ const firstKey = (x: unknown[]) => (x[0] as { key?: string } | undefined)?.key;
 const isSeedPlant = (key: string) =>
   key.toLowerCase().startsWith("sapling_seed");
 // The farming guide, where each plant has its row.
-const FARMING = "/guides/basics/farming";
+const FARMING = "/guides/farming";
 farming.forEach((p) => {
   if (!isSeedPlant(p.key)) {
     put(p.key, FARMING);

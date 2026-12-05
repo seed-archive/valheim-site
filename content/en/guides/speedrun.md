@@ -80,7 +80,7 @@ Two packs. Moder's nests, Bonemass's crypts and the Queen's giant lie close to t
 
 ## What is the speedrun route, boss by boss?
 
-Each biome is one leg of the route. The [Biomes](/guides/biomes) tell them for the player who explores; here is the same land on the clock.
+Each biome is one leg of the route. The [Biomes](/guides) tell them for the player who explores; here is the same land on the clock.
 
 ### Meadows
 

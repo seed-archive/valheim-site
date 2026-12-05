@@ -1,8 +1,10 @@
 // The section's menu, as the shared header and index pages take it
-// (`@seed-archive/ui`, Menu): every entry, a menu item's, a group's or a
-// page's, leads to a page of the section, and its name and sentence are
-// messages that exist. The translations test holds each language to the
-// English keys.
+// (`@seed-archive/ui`, Menu): every entry, a menu item's or a page's, leads to
+// a page of the section, and its name and sentence are messages that exist. A
+// group is a divider only: a heading with no address, its pages right under
+// the menu item, so a page's slug is unique within its menu item (the
+// portal's docs/seo.md → A group is a divider only). The translations test
+// holds each language to the English keys.
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -19,9 +21,13 @@ const LANG = "ru";
 
 // Labels stay message ids, so each can be looked up.
 const MENU = siteMenu((id) => id, LANG);
-const all = (items: MenuItem[]): MenuItem[] =>
-  items.flatMap((item) => [item, ...all(item.children ?? [])]);
-const ENTRIES = all(MENU);
+// A menu item's pages: those straight under it and those of its groups.
+const pagesOf = (item: MenuItem): MenuItem[] => [
+  ...(item.children ?? []),
+  ...(item.groups ?? []).flatMap((group) => group.children),
+];
+const ENTRIES = MENU.flatMap((item) => [item, ...pagesOf(item)]);
+const GROUPS = MENU.flatMap((item) => item.groups ?? []);
 
 it("puts the database, the guides and the tools in the bar", () => {
   const bar = MENU.map((item) => item.href);
@@ -48,8 +54,32 @@ it.each(ENTRIES.map((e) => [e.href, e]))(
   },
 );
 
-it("gives every page under a group a sentence", () => {
-  const pages = ENTRIES.filter((e) => !e.children);
+it("gives every page under a menu item a sentence", () => {
+  const pages = MENU.flatMap(pagesOf);
   const silent = pages.filter((e) => !e.line).map((e) => e.href);
   expect(silent).toEqual([]);
 });
+
+it.each(GROUPS.map((g) => [g.label, g]))(
+  "%s is a heading with a name and pages, no page of its own",
+  (_label, group) => {
+    const named = group.label in EN;
+    expect(named).toEqual(true);
+    expect(Object.keys(group)).not.toContain("href");
+    expect(group.children.length).toBeGreaterThan(0);
+  },
+);
+
+it.each(MENU.map((item) => [item.href, item]))(
+  "puts every page of %s right under it, one slug a page",
+  (href, item) => {
+    const paths = pagesOf(item).map((page) => page.href);
+    const deeper = paths.filter(
+      (path) => path.split("/").length !== href.split("/").length + 1,
+    );
+    const slugs = paths.map((path) => path.split("/").pop());
+    const clashes = slugs.filter((slug, i) => slugs.indexOf(slug) !== i);
+    expect(deeper).toEqual([]);
+    expect(clashes).toEqual([]);
+  },
+);
