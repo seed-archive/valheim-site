@@ -17,43 +17,52 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
-| Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world (2026-11-23, was the guide `/guides/basics/wind`) |
-| Forge of Potential   | `/guides/basics/forge-of-potential` | where the forge stands, what goes to it, what a try takes, the odds, what decides a try, the way with a fresh character, and the calculator (its figure `ladder`): an idol, an item and, optionally, a character's creation time (the game's `stats` command) give the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone. `/tools/nidavellir`, the calculator's own page until 2026-12-05, answers 308 to the guide |
-| Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it (the shared header, 2026-11-30)       |
-| Database             | `/database`                  | the database's index (the menu item Catalog, at `/catalog`, until 2026-11-24; «Справочник» in Russian, «Base de datos», «Datenbank»): its groups, each linking its own page, and every page in a sentence |
-| Database groups      | `/database/{world,gear,food,materials,base}` | a contents page a group of the menu: World, Gear, Food and drink, Materials, Your base (2026-11-24) |
-| How to kill each boss | `/guides/basics/bosses`     | each boss's health, weaknesses, attacks, trophy power, the best weapon by then and another way (Basics since 2026-11-25; in the database at `/database/world/bosses` from 2026-11-19) |
-| What to buy from the traders | `/guides/basics/traders` | everything Haldor, Hildir and the Bog Witch sell, and what each item is for (Basics since 2026-11-25; was `/database/world/traders`) |
-| Challenges (section) | `/guides/challenges`, its guides `/guides/challenges/{a-speedrunners-start,speedrun,other-rules,hardcore,reverse-run}` | the other ways of playing, each told biome by biome: the speedrunner's start and route, no death, no map, no portals, the harder worlds, the reverse run (`docs/guides.md` → The menu) |
-| Biomes (section)     | `/guides/biomes`, its guides `/guides/biomes/<biome>`, Meadows to Deep North | a chapter a biome for the player who explores: how the land is explored, how much it gives and how far it lies from his home (`docs/guide-writing.md`) |
-| Basics (section)     | `/guides/basics`, its guides `/guides/basics/{bosses,boss-arenas,traders,comfort,taming,farming,where-to-build,how-much-metal,forge-of-potential}`, in the menu in this order, by search demand, by judgement, with the boss arenas beside the bosses (the owner, 2026-11-25) | references the chapters send the reader to (2026-11-21; Taming animals 2026-11-23; Farming and the Forge of Potential moved under it from `/guides/<slug>` 2026-11-24; Comfort, the traders and the bosses from the database 2026-11-25, how-to guides rather than tables) |
-| Staffs               | `/database/gear/staffs`      | every staff by biome with what a cast does and costs: the blast, the splinters, the summons with their health and blows, the shield (Gear group, 2026-11-23) |
-| What to break        | `/database/materials/breakables` | the objects worth smashing: metal, hides, jute, chains, coins, moulds, the chance a break gives each, where they stand (Materials group, 2026-11-20) |
-| Comfort              | `/guides/basics/comfort`     | the best piece of each kind, and how long Rested lasts (Basics since 2026-11-25; in the database at `/database/base/comfort` from 2026-11-19) |
+| Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world |
+| Recipes (group)      | `/tools/crafting`, `/tools/cooking` | every recipe a station at a time, crafting and cooking (`docs/recipes.md`) |
+| Forge of Potential   | `/guides/forge-of-potential` | where the forge stands, what goes to it, what a try takes, the odds, what decides a try, the way with a fresh character, and the calculator (its figure `ladder`): an idol, an item and, optionally, a character's creation time (the game's `stats` command) give the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone. `/tools/nidavellir` answers 308 to the guide |
+| Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it, its groups as headings: Biomes, Basics, Challenges |
+| Database             | `/database`                  | the database's index («Справочник» in Russian, «Base de datos», «Datenbank»), its groups as headings: World, Gear, Food and drink, Materials, Your base; every page in a sentence |
+| How to kill each boss | `/guides/bosses`            | each boss's health, weaknesses, attacks, trophy power, the best weapon by then and another way (Basics group) |
+| What to buy from the traders | `/guides/traders`    | everything Haldor, Hildir and the Bog Witch sell, and what each item is for (Basics group) |
+| Challenges (group)   | `/guides/{a-speedrunners-start,speedrun,other-rules,hardcore,reverse-run}` | the other ways of playing, each told biome by biome: the speedrunner's start and route, no death, no map, no portals, the harder worlds, the reverse run (`docs/guides.md` → The menu) |
+| Biomes (group)       | `/guides/<biome>`, Meadows to Deep North | a chapter a biome for the player who explores: how the land is explored, how much it gives and how far it lies from his home (`docs/guide-writing.md`) |
+| Basics (group)       | `/guides/{bosses,boss-arenas,traders,comfort,taming,farming,where-to-build,how-much-metal,forge-of-potential}`, in the menu in this order, by search demand, by judgement, with the boss arenas beside the bosses | references the chapters send the reader to: how-to guides rather than tables |
+| Staffs               | `/database/staffs`           | every staff by biome with what a cast does and costs: the blast, the splinters, the summons with their health and blows, the shield (Gear group) |
+| What to break        | `/database/breakables`       | the objects worth smashing: metal, hides, jute, chains, coins, moulds, the chance a break gives each, where they stand (Materials group) |
+| Comfort              | `/guides/comfort`            | the best piece of each kind, and how long Rested lasts (Basics group) |
 | Bugs                 | `/bugs`                      | the game's bugs a player meets: world generation on a seed, and the Helmet of the Protector the forge never takes (2026-11-23); in the footer |
 
-**A page's address follows the menu, level by level** (the owner, 2026-11-24; the shared `docs/seo.md`):
-`/database/<group>/<kind>`, `/guides/<section>/<slug>`, `/tools/<tool>`. Every level is a page of its own, an index
-of the level below (`/database`, `/database/gear`, `/guides`, `/guides/basics`, `/tools`), and the breadcrumbs name
-every level as a link: Home › Database › Gear › Weapons. The menu is `lib/guides.ts` (`CATALOG_GROUPS`,
-`GUIDE_GROUPS`) and `lib/tools.ts`, each entry with its menu id, its address and its sentence's message id (`line`);
-the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`), so a page names only its menu id.
-`siteMenu` turns it into the shared package's menu (`@seed-archive/ui/menu`) in the page's language: the header
-(`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the package's
-`SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a linked heading and each page
-as its name, a bold link on a line of its own, with its `line` below as its description) are built from it. A `line`
-is a description that stands alone (the portal's `docs/seo.md` → An index line): it starts with a capital, reads as
-one whole phrase, holds no question, colon or tag, is 160 characters or fewer, and does not repeat the page's name. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
-`food`, Materials `materials`, Your base `base`. Every old address answers 308 in one hop to the new one, the
-language kept, or to `/en/…` without one (`MOVED` in `next.config.ts`): `/catalog/<kind>` →
-`/database/<group>/<kind>`, `/catalog` → `/database`, `/guides/farming` → `/guides/basics/farming`,
-`/guides/forge-of-potential` → `/guides/basics/forge-of-potential`, the bosses, the traders and comfort
-(`/database/world/{bosses,traders}`, `/database/base/comfort`, `/catalog/{bosses,traders,comfort}`, `/guides/bosses`,
-`/guides/comfort`) → `/guides/basics/{bosses,traders,comfort}` (2026-11-25; `FROM_DATABASE` in `lib/guides.ts`), and
-every older move straight to its final address. The section has no Quests menu (the owner, 2026-11-17): "Where to go
-first" repeated the Meadows and Black Forest guides and was removed, and the bosses moved to the guides, on 2026-11-19
-to the catalogue, and on 2026-11-25 back to the guides, in the Basics, with the traders and comfort. A
-full-screen tool such as the map keeps only the header: no breadcrumb, no footer.
+**A page stands right under its menu item** (the shared `docs/seo.md` → A group is a divider only):
+`/database/<kind>`, `/guides/<slug>`, `/tools/<tool>`, so a slug is unique within its menu item. A menu item is a
+page of its own, an index of its pages (`/database`, `/guides`, `/tools`); a group (the guides' Biomes, Basics and
+Challenges, the database's World, Gear, Food and drink, Materials and Your base, the tools' Recipes) is only a
+heading over its pages in the header's menu and on that index: no page, no address, no breadcrumb. The breadcrumbs
+read Home › Database › Weapons. The menu is `lib/guides.ts` (`CATALOG_GROUPS`, `GUIDE_GROUPS`, `MENUS`) and
+`lib/tools.ts`, each entry with its menu id, its address and its sentence's message id (`line`); `PAGES` lists every
+page of it for the sitemap and the redirects. The breadcrumbs come from it (`trailOf`,
+`components/PageTrail.tsx`'s `crumb`), so a page names only its menu id. `siteMenu` turns it into the shared
+package's menu (`@seed-archive/ui/menu`, a group a `MenuGroup` in its item's `groups`) in the page's language: the
+header (`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the
+package's `SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, its pages straight under it, then each
+group as a heading and each page as its name, a bold link on a line of its own, with its `line` below as its
+description) are built from it. A `line` is a description that stands alone (the portal's `docs/seo.md` → An index
+line): it starts with a capital, reads as one whole phrase, holds no question, colon or tag, is 160 characters or
+fewer, and does not repeat the page's name. `test/menu.test.ts` holds every entry to a page of the section and a
+message, every page right under its menu item and every slug unique within it.
+
+**Old addresses** answer 308 in one hop to the page that stands now, the language kept, or to `/en/…` without one
+(`next.config.ts`, `test/redirects.test.ts`):
+- an old group's index to its menu item's index (`/guides/basics` → `/guides`, `/tools/recipes` → `/tools`), and an
+  old page under a group to the page (`/guides/basics/<page>` → `/guides/<page>`, `/database/gear/<kind>` →
+  `/database/<kind>`) (`OLD_GROUPS`). Food and drink and Materials share their slug with a page, so `/database/food`
+  and `/database/materials` are those pages, not redirects;
+- the moves of single pages, ahead of the groups' rules (`MOVED`): `/catalog/<kind>` → `/database/<kind>`,
+  `/catalog` → `/database`, the good start renamed, the bosses, the traders and comfort from the database to the
+  guides (`/database/world/{bosses,traders}`, `/database/base/comfort`, `/catalog/{bosses,traders,comfort}`,
+  `FROM_DATABASE` in `lib/guides.ts`), the forge tool to the Forge of Potential guide;
+- Tools → Recipes with a station (`?station=`) to the page that holds that station, ahead of the group's rule.
+
+The section has no Quests menu. A full-screen tool such as the map keeps only the header: no breadcrumb, no footer.
 
 Until the section has its first real pages, every page is `noindex` (`app/layout.tsx`).
 
@@ -71,11 +80,8 @@ are what a guide sends the player to use.
 **The rule of the menu's order.** The Biomes run in the order a run meets them: Meadows, Black Forest, Swamp,
 Mountain, Plains, Mistlands, Ashlands, Deep North. A later change of the order keeps it or says why it breaks it.
 
-**Section pages** (the owner, 2026-11-20, as the No Man's Sky menu has): each section of the Guides is a page of its
-own, `/guides/challenges` and `/guides/biomes`, a contents list of its guides, and the guides stand under it
-(`docs/guides.md` → The menu). A section page's `<title>` is `<Section>: <what it holds> in Valheim — Seed
-Archive` ("Basics: base, metal, taming, farming, the forge in Valheim"; the owner, 2026-11-24), like every other
-page; "Biomes in order: a guide to each land in Valheim" is its Biomes form.
+**Groups are headings**: the Guides' Biomes, Basics and Challenges divide the guides on `/guides` and in the header's
+menu, and have no page of their own (`docs/guides.md` → The menu).
 
 ## The semantic core
 
@@ -89,17 +95,16 @@ section). To be checked against search suggestions and Search Console once the s
 | `/tools/map` | valheim seed map (this page alone) | valheim world map; boss altar locations; trader locations |
 | `/tools/how-good-is-my-seed` | valheim seed checker (2026-11-24; was best valheim seed) | best valheim seed; good starting seed |
 | `/tools/craft-tree` | valheim progression | what to craft first; valheim crafting order |
-| `/tools/recipes` | valheim recipes | valheim forge recipes; valheim workbench recipes; what can I make at the cauldron |
+| `/tools/crafting` | valheim recipes | valheim forge recipes; valheim workbench recipes |
+| `/tools/cooking` | valheim cooking recipes | what can I make at the cauldron |
 | `/tools/best-seeds` | best valheim seeds | seed list; good seed to start |
-| `/database/gear/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
-| `/guides/basics/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
+| `/database/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
+| `/guides/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
 | `/tools/wind` | valheim wind | wind direction; sailing; moder power |
-| `/guides/basics/forge-of-potential` | valheim forge of potential (Search Console, 2026-12-05: its chances and odds, where to find it) | forge of potential without breaking; calculator; upgrade past the last level; idols; refinement |
-| `/guides` | valheim guides | valheim walkthrough |
+| `/guides/forge-of-potential` | valheim forge of potential (Search Console, 2026-12-05: its chances and odds, where to find it) | forge of potential without breaking; calculator; upgrade past the last level; idols; refinement |
+| `/guides` | valheim guides | valheim walkthrough; valheim biome order; valheim challenges |
 | a-speedrunners-start (was a-good-start until 2026-11-21) | valheim speedrun seed | starting island; best seed for a speedrun |
 | speedrun | valheim speedrun | speedrun route; speedrun seed |
-| `/guides/challenges` | valheim challenges | valheim speedrun; hardcore |
-| `/guides/biomes` | valheim biomes | valheim biome order; valheim walkthrough |
 | other-rules | valheim no map | no portals; hardcore; no death |
 | reverse-run | valheim reverse run | deep north first; bosses backwards |
 | meadows | eikthyr location | valheim beehive; antler pickaxe |
@@ -110,11 +115,11 @@ section). To be checked against search suggestions and Search Console once the s
 | mistlands | infested mines | sealbreaker; dvergr extractor; eitr; the queen |
 | ashlands | charred fortress | bell fragments; fader; drakkar |
 | deep-north | valheim deep north | morkhalla; intricate key; kall summon |
-| `/guides/basics/bosses` (was `/database/world/bosses`) | valheim bosses | boss order; how to summon each boss |
-| `/database/world/creatures` | valheim creatures | creature drops |
-| `/guides/basics/traders` (was `/database/world/traders`) | valheim traders | haldor items; hildir; bog witch |
-| `/guides/basics/comfort` (was `/database/base/comfort`) | valheim comfort | rested buff; comfort level |
-| `/database/materials/breakables` | valheim what to break | fenris hair; ancient pot; red jute; how to get silver |
+| `/guides/bosses` | valheim bosses | boss order; how to summon each boss |
+| `/database/creatures` | valheim creatures | creature drops |
+| `/guides/traders` | valheim traders | haldor items; hildir; bog witch |
+| `/guides/comfort` | valheim comfort | rested buff; comfort level |
+| `/database/breakables` | valheim what to break | fenris hair; ancient pot; red jute; how to get silver |
 | `/database` | valheim items | valheim database; valheim creatures; build pieces |
 | `/bugs` | valheim same seed different dungeon | burial chamber layout |
 
@@ -143,20 +148,19 @@ player's question and holds the page's primary query ("What to break for silver,
   Asksvin on lava); it links the weapons it names (the Abyssal Harpoon, the Butcher Knife), the traders, Yagluth
   and Hildir's Sealed Tower. Staffs ← Weapons, the Mistlands chapter and forge-of-potential; it links Food and
   feasts (eitr comes from food alone). Bugs ← forge-of-potential, the map's loot panel and the footer.
-- **Guides and database.** Each biome guide links the bosses page at its boss (`/guides/basics/bosses#<boss>`),
-  the traders page (`/guides/basics/traders`) where it names a trader, and the meads, weapons and materials it
+- **Guides and database.** Each biome guide links the bosses page at its boss (`/guides/bosses#<boss>`),
+  the traders page (`/guides/traders`) where it names a trader, and the meads, weapons and materials it
   relies on; the database links the bosses page from a boss's trophy, the weapons' matrix and the creatures page
   (Kall), the traders page from what a trader sells (`SellNote`, the materials, the creatures page, Food), and the
   wind tool links Moder there.
-- **Index pages.** The database's index links each group's page and every page; each group's page links its pages;
-  the header's group names link the group pages too.
+- **Index pages.** A menu item's index links every page under it, under its group's heading; a group's name, on the
+  index and in the header's menu, links nothing.
 - **The prefix and the anchors.** `withBase` in `lib/content.ts` prefixes the Markdown's links; `anchorHeadings` gives
   every heading its id, so a guide's question is linkable.
-- **Short links in the Markdown.** A guide's text links a page by its short path, `/guides/<slug>` or
-  `/catalog/<kind>`, the same in every language (`test/guide-translations.test.ts` compares them);
-  `longGuideLinks` in `lib/guides.ts` makes it the page's full address from the menu (`/guides/basics/farming`,
-  `/database/gear/weapons`), so a move needs no edit of the texts; `/catalog/{bosses,traders,comfort}` resolve to
-  their Basics pages (`FROM_DATABASE`, 2026-11-25). Code links the full address
+- **Links in the Markdown.** A guide's text links a guide by its address, `/guides/<slug>`, and a database page by
+  its short name, `/catalog/<kind>`, the same in every language (`test/guide-translations.test.ts` compares them);
+  `longGuideLinks` in `lib/guides.ts` makes a `/catalog/<kind>` link the page's address (`/database/weapons`), and
+  `/catalog/{bosses,traders,comfort}` resolve to their guides (`FROM_DATABASE`). Code links the full address
   (`catalogHref(kind)` where the page comes from the data, as `recipeHref` and `creatureHref` do).
 
 ## Titles reviewed (2026-11-24, applied 2026-11-24)

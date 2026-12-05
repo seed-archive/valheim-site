@@ -550,38 +550,6 @@
       "meta": {
         "title": "Base de datos de objetos, criaturas y piezas de construcción en Valheim — Seed Archive",
         "description": "Cada criatura, arma, pieza de armadura, plato, hidromiel, material y pieza de construcción: qué hace, qué pide y dónde encontrarlo."
-      },
-      "group": {
-        "world": {
-          "meta": {
-            "title": "Mundo: jefes, criaturas, mazmorras, comerciantes y asaltos en Valheim — Seed Archive",
-            "description": "Cada jefe y cada criatura, el daño que recibe cada uno, las mazmorras y los campamentos, los comerciantes y los asaltos: lo que el mundo pone contra ti y lo que te da."
-          }
-        },
-        "gear": {
-          "meta": {
-            "title": "Equipo: armas, armaduras, arcos, báculos y herramientas en Valheim — Seed Archive",
-            "description": "Cada arma, pieza de armadura, arco, báculo y herramienta: qué hace y qué pide para fabricarla."
-          }
-        },
-        "food": {
-          "meta": {
-            "title": "Comida y bebida: platos e hidromieles en Valheim — Seed Archive",
-            "description": "Cada plato e hidromiel: qué te da y qué pide para prepararlo."
-          }
-        },
-        "materials": {
-          "meta": {
-            "title": "Materiales: recursos, objetos rompibles y trofeos en Valheim — Seed Archive",
-            "description": "Cada material y trofeo, de dónde sale y para qué sirve, y los objetos que vale la pena romper por lo que sueltan."
-          }
-        },
-        "base": {
-          "meta": {
-            "title": "Tu base: estaciones, barcos, construcción y comodidad en Valheim — Seed Archive",
-            "description": "Estaciones de trabajo, barcos, piezas de construcción en madera, en piedra y del Norte profundo, decoración y comodidad: qué pide cada pieza y qué da a tu base."
-          }
-        }
       }
     },
     "speedrun": {
@@ -593,18 +561,6 @@
         "index": {
           "title": "Guías para Valheim: biomas, lo básico y desafíos — Seed Archive",
           "description": "Cada bioma en el orden en que lo encuentras, lo básico que el juego nunca explica y los desafíos: speedrun, «Sin mapa», «Brutal» y la partida inversa."
-        },
-        "basics": {
-          "title": "Lo básico: base, metal, doma, cultivo y la forja en Valheim — Seed Archive",
-          "description": "Dónde construir tu base, cuánto metal necesita una partida, las arenas de los jefes, la doma, el cultivo y la Forja del Potencial: a lo que te remiten los capítulos de bioma."
-        },
-        "biomes": {
-          "title": "Biomas en orden: una guía de cada tierra en Valheim — Seed Archive",
-          "description": "De las Praderas al Norte profundo en el orden en que los encuentras: qué te pide cada tierra, dónde lo esconde, cuánto hay y a qué distancia queda de tu hogar."
-        },
-        "challenges": {
-          "title": "Desafíos: speedrun, sin mapa, Brutal, partida inversa en Valheim — Seed Archive",
-          "description": "El mismo mundo jugado de otro modo: el speedrun y su inicio, sin muertes, mapa ni portales, Difícil y Brutal, y la partida inversa desde el Norte profundo."
         },
         "bossArenas": {
           "title": "Arenas de los jefes: cómo evitar que aparezcan criaturas junto al altar en Valheim — Seed Archive"

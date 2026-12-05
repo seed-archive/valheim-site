@@ -530,10 +530,6 @@
       }
     },
     "recipes": {
-      "meta": {
-        "title": "Rezepte: Herstellen und Kochen in Valheim — Seed Archive",
-        "description": "Jedes Rezept auf zwei Seiten: Herstellen an Werkbank, Schmieden, Schmelzöfen und Tischen, Kochen im Kessel, an Kochstellen, im Ofen und im Gärbottich."
-      },
       "crafting": {
         "meta": {
           "title": "Herstellungsrezepte nach Station: Werkbank, Schmiede, Schmelzofen in Valheim — Seed Archive",

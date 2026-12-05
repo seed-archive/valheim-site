@@ -58,9 +58,9 @@ it.each([
 // A Black Forge recipe, a piece built by hand, a dish of the cauldron: each
 // link opens its own page and station, not the first.
 it.each([
-  ["CapeAsh", "Black Forge", "/tools/recipes/crafting", "black-forge"],
-  ["piece_workbench", null, "/tools/recipes/crafting", "by-hand"],
-  ["FishWraps", "Cauldron", "/tools/recipes/cooking", "cauldron"],
+  ["CapeAsh", "Black Forge", "/tools/crafting", "black-forge"],
+  ["piece_workbench", null, "/tools/crafting", "by-hand"],
+  ["FishWraps", "Cauldron", "/tools/cooking", "cauldron"],
 ])("links %s to its page, tab and item", (key, station, path, slug) => {
   const address = new URL(recipeAddress(key, station), "http://site");
   expect(address.pathname).toEqual(path);

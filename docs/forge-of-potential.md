@@ -6,8 +6,8 @@ counts the spare copies and idols of one character is a figure of this page, not
 
 ## The page
 
-- Address: `/guides/basics/forge-of-potential` (`app/[lang]/guides/basics/forge-of-potential/page.tsx`), in the
-  Basics group of the guides menu (`GUIDE_GROUPS` in `lib/guides.ts`, label `archive.guideForge`).
+- Address: `/guides/forge-of-potential` (`app/[lang]/guides/forge-of-potential/page.tsx`), in the Basics group
+  of the guides menu (`GUIDE_GROUPS` in `lib/guides.ts`, label `archive.guideForge`).
 - Text: `content/<locale>/guides/forge-of-potential.md`, drawn by `MarkdownGuide`. The first line is the `h1`, the
   second the bold question with its answer; the answer is the page's description (`readGuide`'s `fact`).
 - Title: the message `pages.guides.meta.forge.title`.

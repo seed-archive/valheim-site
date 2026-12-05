@@ -53,9 +53,7 @@ export default async function WindPage() {
         <Typography>
           {intl.rich("pages.wind.dead", {
             ...WIND,
-            link: (chunks) => (
-              <Link href="/guides/basics/bosses#moder">{chunks}</Link>
-            ),
+            link: (chunks) => <Link href="/guides/bosses#moder">{chunks}</Link>,
           })}
         </Typography>
       </Container>

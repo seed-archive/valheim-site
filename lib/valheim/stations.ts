@@ -45,7 +45,7 @@ export const stationsOf = (kind: RecipeKind): (string | null)[] => [
 
 // A recipe's row on its page: its station's tab and the item.
 export const recipeAddress = (key: string, station: string | null) =>
-  `/tools/recipes/${kindOf(station)}?${new URLSearchParams({
+  `/tools/${kindOf(station)}?${new URLSearchParams({
     station: stationSlug(station),
     want: key.toLowerCase(),
   })}`;

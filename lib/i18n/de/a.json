@@ -432,18 +432,6 @@
           "title": "Guides für Valheim: Biome, Grundlagen und Herausforderungs-Runs — Seed Archive",
           "description": "Jedes Biom in der Reihenfolge, in der du es erreichst, die Grundlagen, die das Spiel nie erklärt, und die Herausforderungs-Runs: Speedrun, ohne Karte, Albtraum und der Rückwärts-Run."
         },
-        "basics": {
-          "title": "Grundlagen: Basis, Metall, Zähmen, Landwirtschaft, die Schmiede in Valheim — Seed Archive",
-          "description": "Wo du deine Basis baust, wie viel Metall ein Run braucht, Boss-Arenen, Zähmen, Landwirtschaft und die Schmiede des Potenzials: wohin dich die Biom-Kapitel schicken."
-        },
-        "biomes": {
-          "title": "Biome der Reihe nach: ein Guide zu jedem Land in Valheim — Seed Archive",
-          "description": "Grasland bis Hoher Norden in der Reihenfolge, in der du sie erreichst: was jedes Land von dir verlangt, wo es das versteckt, wie viel es davon gibt und wie weit es von deinem Zuhause liegt."
-        },
-        "challenges": {
-          "title": "Herausforderungen: Speedrun, ohne Karte, Albtraum, rückwärts in Valheim — Seed Archive",
-          "description": "Dieselbe Welt anders gespielt: Speedrun und sein Start, ohne Tod, ohne Karte, ohne Portale, Schwierig und Albtraum und der Rückwärts-Run ab dem Hohen Norden."
-        },
         "bossArenas": {
           "title": "Boss-Arenen: So verhinderst du Spawns am Altar in Valheim — Seed Archive"
         },
@@ -673,38 +661,6 @@
       "meta": {
         "title": "Datenbank der Gegenstände, Kreaturen und Bau-Objekte in Valheim — Seed Archive",
         "description": "Jede Kreatur, Waffe, jedes Rüstungsteil, Gericht, jeder Met, jedes Material und Bau-Objekt: was es bewirkt, was es kostet und wo du es findest."
-      },
-      "group": {
-        "world": {
-          "meta": {
-            "title": "Welt: Bosse, Kreaturen, Dungeons, Händler und Überfälle in Valheim — Seed Archive",
-            "description": "Jeder Boss und jede Kreatur, der Schaden, den jeder nimmt, die Dungeons und Lager, die Händler und die Überfälle: was die Welt dir entgegenstellt und was sie dir gibt."
-          }
-        },
-        "gear": {
-          "meta": {
-            "title": "Ausrüstung: Waffen, Rüstung, Bögen, Stäbe und Werkzeuge in Valheim — Seed Archive",
-            "description": "Jede Waffe, jedes Rüstungsteil, jeder Bogen, Stab und jedes Werkzeug: was es bewirkt und was du brauchst, um es herzustellen."
-          }
-        },
-        "food": {
-          "meta": {
-            "title": "Essen und Trinken: Gerichte und Met in Valheim — Seed Archive",
-            "description": "Jedes Gericht und jeder Met: was es dir gibt und was du brauchst, um es zuzubereiten."
-          }
-        },
-        "materials": {
-          "meta": {
-            "title": "Materialien: Rohstoffe, Zerschlagbares und Trophäen in Valheim — Seed Archive",
-            "description": "Jedes Material und jede Trophäe, woher es kommt und wofür du es brauchst, und die Objekte, die sich zu zerschlagen lohnen, für das, was sie fallen lassen."
-          }
-        },
-        "base": {
-          "meta": {
-            "title": "Deine Basis: Stationen, Schiffe, Bauen und Gemütlichkeit in Valheim — Seed Archive",
-            "description": "Handwerksstationen, Schiffe, Bau-Objekte aus Holz, aus Stein und des Hohen Nordens, Möbel und Gemütlichkeit: was jedes Objekt kostet und was es deiner Basis gibt."
-          }
-        }
       }
     }
   }

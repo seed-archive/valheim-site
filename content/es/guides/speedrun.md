@@ -80,7 +80,7 @@ Dos grupos. Los nidos de Moder, las criptas de Tuétano y el gigante de la Reina
 
 ## ¿Cuál es la ruta del speedrun, jefe a jefe?
 
-Cada bioma es un tramo de la ruta. Los [Biomas](/guides/biomes) los cuentan para el jugador que explora; aquí está la misma tierra con el reloj en marcha.
+Cada bioma es un tramo de la ruta. Los [Biomas](/guides) los cuentan para el jugador que explora; aquí está la misma tierra con el reloj en marcha.
 
 ### Praderas
 

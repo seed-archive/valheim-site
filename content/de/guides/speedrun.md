@@ -80,7 +80,7 @@ Zwei Gruppen. Moders Nester, die Krypten von Knochenwanst und der Riese der Kön
 
 ## Wie verläuft die Speedrun-Route, Boss für Boss?
 
-Jedes Biom ist eine Etappe der Route. Die [Biome](/guides/biomes) erzählen sie für den Spieler, der erkundet; hier ist dasselbe Land auf Zeit.
+Jedes Biom ist eine Etappe der Route. Die [Biome](/guides) erzählen sie für den Spieler, der erkundet; hier ist dasselbe Land auf Zeit.
 
 ### Grasland
 

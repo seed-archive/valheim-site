@@ -36,13 +36,11 @@ A good start), Biomes second.
   group); every link to them follows. Not released, so no redirects.
 - **Out of the menu, to be folded in**: Farming into the Plains, the Forge of Potential into the Mountain; their pages
   stay at their addresses until then.
-- `lib/guides.ts` → `GUIDE_GROUPS` (`archive.groupBiomes`, `archive.groupChallenges`).
-- **Section pages** (the owner, 2026-11-20, as No Man's Sky): each section is a contents page, `/guides/challenges` and
-  `/guides/biomes`, its guides under it (`/guides/biomes/swamp`); breadcrumb Home › Guides › section › guide
-  (`sectionOf` in `lib/guides.ts`, used by `MarkdownGuide`); a section's name in the menu opens its page. The text
-  keeps short links, `/guides/<slug>`, made long by `longGuideLinks` when a guide is read. The old Challenges guide
-  (no death, no map, no portals) took the slug `other-rules`, since its section took `/guides/challenges`. Farming and
-  the Forge of Potential stay at `/guides/<slug>` until they are folded in.
+- `lib/guides.ts` → `GUIDE_GROUPS` (`archive.groupBiomes`, `archive.groupBasics`, `archive.groupChallenges`).
+- **Groups are headings only** (the portal's `docs/seo.md` → A group is a divider only): Biomes, Basics and
+  Challenges divide the guides on `/guides` and in the header's menu; every guide stands at `/guides/<slug>`, its
+  breadcrumbs Home › Guides › guide (`trailOf` in `lib/guides.ts`). The text links a guide by that address. The old
+  addresses under a group answer 308 to the guide (`docs/seo.md` → Old addresses).
 
 ## The story: rebuilt 2026-11-19 (uncommitted)
 

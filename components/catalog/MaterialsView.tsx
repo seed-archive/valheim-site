@@ -81,7 +81,7 @@ function sources(m: Material, name: GameName, intl: ServerIntl) {
   }
   if (m.fished) {
     parts.push(
-      <Link key="fished" href="/database/world/creatures#fishing">
+      <Link key="fished" href="/database/creatures#fishing">
         {t("fished")}
       </Link>,
     );
@@ -104,7 +104,7 @@ function sources(m: Material, name: GameName, intl: ServerIntl) {
   );
   m.soldBy.forEach((s) =>
     parts.push(
-      <Link key={s} href={`/guides/basics/traders#${s.toLowerCase()}`}>
+      <Link key={s} href={`/guides/traders#${s.toLowerCase()}`}>
         {name(traderName.get(s) ?? s)}
       </Link>,
     ),
@@ -237,7 +237,7 @@ export async function MaterialsView(props: {
                                     ? [
                                         <Link
                                           key="power"
-                                          href={`/guides/basics/bosses#${bossSlug(bossOf(m)!.name)}`}
+                                          href={`/guides/bosses#${bossSlug(bossOf(m)!.name)}`}
                                         >
                                           {t("power")}
                                         </Link>,
@@ -252,7 +252,7 @@ export async function MaterialsView(props: {
                                 "unit",
                               )}
                               {idolOf(m.key) ? (
-                                <Link href="/guides/basics/forge-of-potential">
+                                <Link href="/guides/forge-of-potential">
                                   {t(`idol.${idolOf(m.key)}`)}
                                 </Link>
                               ) : null}

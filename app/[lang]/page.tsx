@@ -40,18 +40,14 @@ export default async function Home() {
         </Typography>
         <Typography color="text.secondary" sx={{ mb: 4 }}>
           {intl.rich("pages.home.lead", {
-            basics: (text) => <Link href="/guides/basics">{text}</Link>,
-            meadows: (text) => (
-              <Link href="/guides/biomes/meadows">{text}</Link>
-            ),
-            deepNorth: (text) => (
-              <Link href="/guides/biomes/deep-north">{text}</Link>
-            ),
+            basics: (text) => <Link href="/guides">{text}</Link>,
+            meadows: (text) => <Link href="/guides/meadows">{text}</Link>,
+            deepNorth: (text) => <Link href="/guides/deep-north">{text}</Link>,
             map: (text) => <Link href="/tools/map">{text}</Link>,
             rating: (text) => (
               <Link href="/tools/how-good-is-my-seed">{text}</Link>
             ),
-            challenges: (text) => <Link href="/guides/challenges">{text}</Link>,
+            challenges: (text) => <Link href="/guides">{text}</Link>,
             catalog: (text) => <Link href="/database">{text}</Link>,
           })}
         </Typography>
@@ -63,7 +59,7 @@ export default async function Home() {
                 <Card variant="outlined" sx={{ height: "100%" }}>
                   <CardActionArea
                     component={Link}
-                    href={`/guides/biomes/${slug}`}
+                    href={`/guides/${slug}`}
                     sx={{ height: "100%" }}
                   >
                     <CardMedia

@@ -10,8 +10,8 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { useSiteMenu } from "@/components/archive/useSiteMenu";
 import { localePath } from "@/lib/i18n/locales";
 
-// The index page of a menu item or a group (`href`, the section's own path):
-// the shared package's index between the section's header and footer.
+// The index page of a menu item (`href`, the section's own path): the shared
+// package's index between the section's header and footer.
 export function MenuIndex({ href }: { href: string }) {
   const intl = useIntl();
   const { lang } = useParams<{ lang?: string }>();
