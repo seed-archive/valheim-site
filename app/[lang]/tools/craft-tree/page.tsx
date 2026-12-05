@@ -5,8 +5,11 @@ import Typography from "@mui/material/Typography";
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { PageTrail } from "@/components/PageTrail";
 import { CraftTree } from "@/components/tools/craft/CraftTree";
+import { forBrowser } from "@/components/tools/craft/graph";
 import { serverIntl } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/metadata";
+import tree from "@/lib/valheim/craft-tree.json";
+import traders from "@/lib/valheim/traders.json";
 
 export function generateMetadata() {
   return pageMetadata("pages.craftTree.meta", "/tools/craft-tree");
@@ -14,6 +17,10 @@ export function generateMetadata() {
 
 // How to read the tree, one line each, in the page's order.
 const HOW = ["bands", "click", "stations", "quality", "column"];
+
+// The tree's data cut to what the graph reaches, read here so the browser gets
+// only that (#91).
+const DATA = forBrowser(tree, traders);
 
 // A full-screen tool: the shared header, no footer (site-text.md).
 export default async function CraftTreePage() {
@@ -51,7 +58,7 @@ export default async function CraftTreePage() {
             </Typography>
           ))}
         </Box>
-        <CraftTree />
+        <CraftTree data={DATA} />
       </Container>
     </>
   );

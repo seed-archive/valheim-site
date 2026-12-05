@@ -31,8 +31,8 @@ export async function generateMetadata(
     metadataBase: new URL(`${SECTION_URL}/${lang}`),
     title: intl.format("pages.home.meta.title"),
     description: intl.format("pages.home.meta.description"),
-    // The home page's (a client page, it sets no metadata); every other page
-    // sets its own.
+    // The home page's (it sets no metadata of its own); every other page sets
+    // its own.
     alternates: alternates("/", lang),
     openGraph: {
       siteName: intl.format("archive.title"),

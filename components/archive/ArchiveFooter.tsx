@@ -10,7 +10,6 @@ import { FormattedMessage } from "react-intl";
 
 import NextLink from "@/components/LocaleLink";
 import { localePath } from "@/lib/i18n/locales";
-import generator from "@/lib/valheim/generator.json";
 
 // The game's footer (D12): its own sections, and the archive's legal pages,
 // which live in the portal at the domain's root (plain links), in the page's
@@ -45,11 +44,12 @@ export function ArchiveFooter() {
           </Link>
         </Stack>
         {/* The game version the section's data is read from (the owner,
-            2026-11-28), written by the Valheim generator. */}
+            2026-11-28), written by the Valheim generator and inlined at build
+            (next.config.ts). */}
         <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
           <FormattedMessage
             id="archive.gameVersion"
-            values={{ version: generator.gameVersion }}
+            values={{ version: process.env.GAME_VERSION }}
           />
         </Typography>
       </Container>

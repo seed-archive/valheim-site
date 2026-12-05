@@ -2,35 +2,28 @@
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  type FC,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { FormattedMessage } from "react-intl";
 
 import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { useGameName } from "@/lib/i18n/useGameName";
-import tree from "@/lib/valheim/craft-tree.json";
 
 import {
-  BANDS,
-  BOSSES,
-  DEFAULT_ON,
-  GRAPH,
-  GROUP_OF,
+  type CraftGraph,
+  craftGraph,
+  type CraftTreeData,
   type Group,
-  closure,
-  items,
-  levelFor,
-  maxQualityWith,
-  nameOf,
-  rawTotals,
-  recipes,
-  stationAt,
   type Vertex,
 } from "./graph";
 
 type Edge = { from: string; to: string; d: string };
-
-// How many of a piece the run builds (five spits on one fire, the owner).
-const PIECE_COUNT = tree.pieceCount as Record<string, number>;
 
 // How the raw materials are listed: most first, by name, or by home biome in
 // the run's order (most first within a biome).
@@ -50,7 +43,13 @@ const anchor = (biome: string) =>
 // each row ordered under the vertices it needs (the mean place of its needs in
 // the rows above), so the edges run short and cross little; a group's members
 // sit together at their mean place.
-const ROWS: Vertex[][][] = (() => {
+function rowsOf({
+  BANDS,
+  BOSSES,
+  GRAPH,
+  GROUP_OF,
+  nameOf,
+}: CraftGraph): Vertex[][][] {
   const place = new Map<string, number>();
   return BANDS.map((_, b) => {
     // The bosses stand apart, on the line under the band.
@@ -86,10 +85,10 @@ const ROWS: Vertex[][][] = (() => {
       return row;
     });
   });
-})();
+}
 
 // A row cut into runs: a group's members together, every other vertex alone.
-function segments(row: Vertex[]) {
+function segments(row: Vertex[], GROUP_OF: CraftGraph["GROUP_OF"]) {
   const out: { group: Group | null; items: Vertex[] }[] = [];
   for (const v of row) {
     const g = GROUP_OF.get(v.key) ?? null;
@@ -107,7 +106,30 @@ function segments(row: Vertex[]) {
 // a vertex off switches off everything that needs it; switching one on
 // switches on everything it needs; raising an item's quality switches on the
 // station level it needs. The column sums the raw materials.
-export function CraftTree() {
+export interface ICraftTreeProps {
+  // The tree's data, cut on the server to what the graph reaches.
+  data: CraftTreeData;
+}
+
+export const CraftTree: FC<ICraftTreeProps> = ({ data }) => {
+  const graph = useMemo(() => craftGraph(data), [data]);
+  const {
+    recipes,
+    items,
+    pieceCount,
+    BANDS,
+    BOSSES,
+    nameOf,
+    levelFor,
+    stationAt,
+    GRAPH,
+    GROUP_OF,
+    closure,
+    DEFAULT_ON,
+    maxQualityWith,
+    rawTotals,
+  } = graph;
+  const bandRows = useMemo(() => rowsOf(graph), [graph]);
   // The game's names in the page's language; every list here stays sorted by
   // the English name ("by name" included).
   const name = useGameName();
@@ -123,8 +145,11 @@ export function CraftTree() {
     const out = new Map<string, number>();
     quality.forEach((q, k) => out.set(k, Math.min(q, maxQualityWith(k, on))));
     return out;
-  }, [quality, on]);
-  const raw = useMemo(() => rawTotals(on, effective), [on, effective]);
+  }, [quality, on, maxQualityWith]);
+  const raw = useMemo(
+    () => rawTotals(on, effective),
+    [on, effective, rawTotals],
+  );
   const [order, setOrder] = useState<Order>("amount");
   const biomeAt = (k: string) => {
     const i = BANDS.indexOf(items[k]?.biome ?? "");
@@ -247,7 +272,7 @@ export function CraftTree() {
       observer.observe(box.current);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [GRAPH]);
 
   // A link from outside to a biome's band: the browser jumps before the tree
   // is laid out and the router scrolls back to the top, so jump again after
@@ -307,7 +332,7 @@ export function CraftTree() {
           cursor: "pointer",
         }}
       >
-        <ItemIcon item={v.key} amount={count(PIECE_COUNT[v.key] ?? 1)}>
+        <ItemIcon item={v.key} amount={count(pieceCount[v.key] ?? 1)}>
           {name(nameOf(v.key))}
         </ItemIcon>
         {max > 1 ? (
@@ -482,7 +507,7 @@ export function CraftTree() {
                 <FormattedMessage id={`pages.craftTree.biome.${biome}`} />
               </Box>
             </Typography>
-            {ROWS[b].map((row, r) => (
+            {bandRows[b].map((row, r) => (
               <Box
                 key={r}
                 sx={{
@@ -495,7 +520,7 @@ export function CraftTree() {
                   mb: 7,
                 }}
               >
-                {segments(row).map((seg) =>
+                {segments(row, GROUP_OF).map((seg) =>
                   seg.group ? (
                     <Box
                       key={seg.group.id}
@@ -642,4 +667,4 @@ export function CraftTree() {
       </Box>
     </Box>
   );
-}
+};
