@@ -150,6 +150,11 @@ const pagesOf = (menu: Section) => menu.groups.flatMap((g) => g.entries);
 // Every page of the menu, for the sitemap and the old groups' redirects.
 export const PAGES = MENUS.flatMap(pagesOf).map((e) => e.href);
 
+// The message ids of a menu item's index (its pages' sentences), the only
+// messages its client index reads beyond the global ones.
+export const indexLines = (href: string): string[] =>
+  pagesOf(MENUS.find((m) => m.href === href)!).map((e) => e.line);
+
 // The menu as the shared header and index pages take it (`@seed-archive/ui`,
 // Menu): every name in the page's language, every address in it; a group is a
 // `MenuGroup`, a heading with no address.

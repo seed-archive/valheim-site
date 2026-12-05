@@ -4,6 +4,8 @@ import { BreakReturnTable } from "@/components/guides/BreakReturnTable";
 import { ForgeCharacter } from "@/components/guides/forge/ForgeCharacter";
 import { MarkdownGuide } from "@/components/guides/MarkdownGuide";
 import { readGuide } from "@/lib/content";
+import { messagesOf } from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { pageMetadata } from "@/lib/metadata";
 import { FORGE } from "@/lib/valheim/forge";
 import SEED_STATS from "@/lib/valheim/seed-stats.json";
@@ -29,7 +31,11 @@ export default async function ForgeOfPotentialPage() {
       crumb="archive.guideForge"
       figures={{
         breakReturn: <BreakReturnTable />,
-        ladder: <ForgeCharacter />,
+        ladder: (
+          <MessagesProvider messages={await messagesOf(["pages.forgeName"])}>
+            <ForgeCharacter />
+          </MessagesProvider>
+        ),
       }}
     />
   );

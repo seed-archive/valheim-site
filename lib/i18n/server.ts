@@ -10,6 +10,8 @@ import {
   MESSAGES,
   messagesLocale,
   type MessagesLocale,
+  type NestedMessages,
+  pickMessages,
 } from "@/lib/i18n";
 
 export type Values = Record<string, PrimitiveType>;
@@ -73,3 +75,10 @@ export const englishIntl: ServerIntl = bind("en");
 export const serverIntl = cache(async (): Promise<ServerIntl> =>
   bind(messagesLocale(await lang())),
 );
+
+// A route's own namespaces of the page's language, for `MessagesProvider`
+// (`@seed-archive/ui/localization`) around the page's client part: the root
+// gives only `GLOBAL_MESSAGES`, so no page carries the whole catalogue.
+export async function messagesOf(paths: string[]): Promise<NestedMessages> {
+  return pickMessages(MESSAGES[messagesLocale(await lang())], paths);
+}

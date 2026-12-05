@@ -17,6 +17,7 @@ import {
   material,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { OneOf } from "@seed-archive/ui/one-of";
 
 import { count, ItemIcon, slotOf } from "@/components/catalog/ItemIcon";
@@ -30,7 +31,7 @@ import {
 import { StationPicker } from "@/components/tools/recipes/StationPicker";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
-import { serverIntl, type ServerIntl } from "@/lib/i18n/server";
+import { messagesOf, serverIntl, type ServerIntl } from "@/lib/i18n/server";
 import { craftData } from "@/lib/valheim/craft-book";
 import {
   CONVERSIONS,
@@ -223,7 +224,7 @@ export async function RecipesPage({ kind }: IRecipesPageProps) {
   const id =
     kind === RecipeKind.CRAFTING ? "recipesCrafting" : "recipesCooking";
   return (
-    <>
+    <MessagesProvider messages={await messagesOf(["pages.recipes"])}>
       <ArchiveBar />
       <Container
         component="main"
@@ -273,6 +274,6 @@ export async function RecipesPage({ kind }: IRecipesPageProps) {
         </RecipeCards>
       </Container>
       <ArchiveFooter />
-    </>
+    </MessagesProvider>
   );
 }

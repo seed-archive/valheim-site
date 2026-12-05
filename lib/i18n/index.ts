@@ -41,6 +41,40 @@ export const MESSAGES = {
 } satisfies Record<string, NestedMessages>;
 export type MessagesLocale = keyof typeof MESSAGES;
 
+// The parts of a catalogue at dotted paths (`archive`, `pages.notFound`), as one
+// nested catalogue the intl providers take. A path the catalogue lacks is an
+// error, never an empty part.
+export function pickMessages(
+  messages: NestedMessages,
+  paths: string[],
+): NestedMessages {
+  const out: NestedMessages = {};
+  for (const path of paths) {
+    const keys = path.split(".");
+    let from: string | NestedMessages = messages;
+    let to = out;
+    keys.forEach((key, i) => {
+      if (typeof from !== "object" || !(key in from)) {
+        throw new Error(`No messages at "${path}"`);
+      }
+      from = from[key];
+      if (i === keys.length - 1) {
+        to[key] = from;
+      } else {
+        const next = to[key];
+        to = to[key] = typeof next === "object" ? next : {};
+      }
+    });
+  }
+  return out;
+}
+
+// The namespaces every page reads, given by the root layout: the header,
+// footer and menu (`archive`), and the shared package's own (its `archive.*`
+// and the 404 page's `pages.notFound`). A page adds its own with
+// `MessagesProvider` (`messagesOf` in lib/i18n/server.ts).
+export const GLOBAL_MESSAGES = ["archive", "pages.notFound"];
+
 // The tag each language formats with (lists, numbers, plurals). English is
 // British, as the section writes it ("armour"): a list reads "a, b and c",
 // with no comma before the last word (our own choice, as the pages were

@@ -21,7 +21,13 @@ import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
-import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
+import {
+  messagesOf,
+  serverIntl,
+  type ServerIntl,
+  type Values,
+} from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { PIECES, type Piece } from "@/lib/valheim/stations";
 
 // The page's words, `pages.buildPieces.<id>`.
@@ -180,12 +186,14 @@ export async function PiecePage(props: {
         <Typography sx={{ mb: 2 }}>
           <b>{own("question")}</b> {own("lead")}
         </Typography>
-        <TableSearch>
-          <BiomeSections
-            list={list}
-            table={(rows) => pieceTable(rows, name, intl)}
-          />
-        </TableSearch>
+        <MessagesProvider messages={await messagesOf(["pages.crafting"])}>
+          <TableSearch>
+            <BiomeSections
+              list={list}
+              table={(rows) => pieceTable(rows, name, intl)}
+            />
+          </TableSearch>
+        </MessagesProvider>
       </Container>
       <ArchiveFooter />
     </>

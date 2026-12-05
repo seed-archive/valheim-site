@@ -18,7 +18,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import type { MapClient } from "@seed-archive/map/client";
 import { useGameName } from "@/lib/i18n/useGameName";
-import { BUG_ANCHORS } from "@/components/bugs/BugsPage";
+import { BUG_ANCHORS } from "@/components/bugs/anchors";
 // The whole of generator.json: the browser decodes the loot the generator
 // returns for any place the visitor opens on the map with it.
 import { decodeLoot, type Certainty, type LootLine } from "@/lib/valheim/loot";
