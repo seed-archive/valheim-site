@@ -1,8 +1,8 @@
-import Box from "@mui/material/Box";
 import type { ReactNode } from "react";
 
 import { SlotTile, type SlotTileProps } from "@seed-archive/ui/slot-tile";
 
+import { ItemRow } from "@/components/catalog/styled";
 import { BASE_PATH } from "@/lib/site";
 import icons from "@/lib/valheim/icons.json";
 
@@ -43,12 +43,9 @@ export function ItemIcon(props: {
   children?: ReactNode;
 }) {
   return (
-    <Box
-      component="span"
-      sx={{ display: "inline-flex", alignItems: "center", gap: 1, mr: 1.5 }}
-    >
+    <ItemRow>
       <SlotTile {...slotOf(props.item, props.amount)} />
       <span>{props.children}</span>
-    </Box>
+    </ItemRow>
   );
 }

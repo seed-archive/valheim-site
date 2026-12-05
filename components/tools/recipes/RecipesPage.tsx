@@ -21,6 +21,7 @@ import { OneOf } from "@seed-archive/ui/one-of";
 
 import { count, ItemIcon, slotOf } from "@/components/catalog/ItemIcon";
 import { RowLink } from "@/components/catalog/RowLink";
+import { Block, TopRow } from "@/components/catalog/styled";
 import { PageTrail } from "@/components/PageTrail";
 import {
   CardButton,
@@ -123,15 +124,10 @@ function notes(r: Recipe, name: GameName, intl: ServerIntl) {
     r.season ? seasonNote(r.season, intl) : null,
   ].filter(Boolean);
   return (
-    <Typography
-      component="span"
-      variant="caption"
-      color="text.secondary"
-      sx={{ display: "block" }}
-    >
+    <Typography component={Block} variant="caption" color="text.secondary">
       {head.join(". ")}
       {r.steps.map((s) => (
-        <Box key={s.quality} component="span" sx={{ display: "block" }}>
+        <Block key={s.quality}>
           {t("step", {
             quality: s.quality,
             level: s.level,
@@ -142,7 +138,7 @@ function notes(r: Recipe, name: GameName, intl: ServerIntl) {
               "unit",
             ),
           })}
-        </Box>
+        </Block>
       ))}
     </Typography>
   );
@@ -172,11 +168,7 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
         </TableHead>
         <TableBody>
           {rows.map((r) => (
-            <TableRow
-              key={r.id}
-              data-item={r.item.toLowerCase()}
-              sx={{ "& > td": { verticalAlign: "top" } }}
-            >
+            <TopRow key={r.id} data-item={r.item.toLowerCase()}>
               <TableCell>
                 <ItemIcon item={r.item} amount={count(r.amount)}>
                   <CardButton item={r.item}>{name(r.name)}</CardButton>
@@ -195,7 +187,7 @@ function recipeTable(list: Recipe[], name: GameName, intl: ServerIntl) {
                   r.ingredients.map((x) => material(x, name))
                 )}
               </TableCell>
-            </TableRow>
+            </TopRow>
           ))}
         </TableBody>
       </Table>
