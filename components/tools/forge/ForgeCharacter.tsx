@@ -20,7 +20,7 @@ import { MapClient } from "@seed-archive/map/client";
 
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { StepCell } from "@/components/tools/forge/styled";
-import { moduleUrl } from "@/lib/valheim/generator";
+import { moduleUrl } from "@/lib/site";
 import FORGE_ITEMS from "@/lib/valheim/forge-items.json";
 import { TOP_LEVEL } from "@/lib/valheim/forge";
 import { useGameName } from "@/lib/i18n/useGameName";

@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 import { CATALOG, catalogHref, FROM_DATABASE } from "./lib/guides";
 import { DEFAULT_LOCALE, LOCALES, PUBLISHED } from "./lib/i18n/locales";
 import { BASE_PATH } from "./lib/site";
+import generator from "./lib/valheim/generator.json";
 import {
   RecipeKind,
   STATION_ORDER,
@@ -87,6 +88,10 @@ const nextConfig: NextConfig = {
   // The root layout sits under [lang], so an address no route answers gets
   // app/global-not-found.tsx (D20).
   experimental: { globalNotFound: true },
+  // The game version the section's data is read from, for the footer on every
+  // page: inlined at build as one string, so the browser never loads the
+  // generator's whole data file for it (#90).
+  env: { GAME_VERSION: generator.gameVersion },
   async redirects() {
     // The archive's own pages live in the portal: with or without this
     // section's prefix, they lead there, in the address's language or in

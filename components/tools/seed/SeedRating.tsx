@@ -19,10 +19,12 @@ import { PageTrail } from "@/components/PageTrail";
 import { EXAMPLE_SEED, SEED_MAX, SEED_PATTERN } from "@/lib/world";
 import { MapClient } from "@seed-archive/map/client";
 import { StripReport } from "@/components/tools/seed/StripReport";
+import { moduleUrl } from "@/lib/site";
+// The whole of generator.json: the browser decodes every number the generator
+// returns for the seed with it (place kinds, measures).
 import {
   decodeMeasures,
   decodePlaces,
-  moduleUrl,
   type SeedMeasures,
 } from "@/lib/valheim/generator";
 import { BIOMES, find, type Found } from "@/lib/valheim/strip";
