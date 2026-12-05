@@ -17,6 +17,7 @@ import { Check, Close } from "@mui/icons-material";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
 import { MapClient } from "@seed-archive/map/client";
+import { ItemSelect } from "@seed-archive/ui/item-select";
 
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { StepCell } from "@/components/guides/forge/styled";
@@ -139,9 +140,8 @@ export function ForgeCharacter() {
             name="idol"
             control={control}
             render={({ field }) => (
-              <TextField
+              <ItemSelect
                 {...field}
-                select
                 label={label("idol")}
                 sx={{ minWidth: 240 }}
                 onChange={(e) => {
@@ -154,16 +154,15 @@ export function ForgeCharacter() {
                     <ItemIcon item={i}>{name(idolName(i))}</ItemIcon>
                   </MenuItem>
                 ))}
-              </TextField>
+              </ItemSelect>
             )}
           />
           <Controller
             name="item"
             control={control}
             render={({ field }) => (
-              <TextField
+              <ItemSelect
                 {...field}
-                select
                 label={label("item")}
                 sx={{ minWidth: 240 }}
               >
@@ -172,7 +171,7 @@ export function ForgeCharacter() {
                     <ItemIcon item={i.key}>{name(i.name)}</ItemIcon>
                   </MenuItem>
                 ))}
-              </TextField>
+              </ItemSelect>
             )}
           />
           <Controller
