@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { BreakReturnTable } from "@/components/guides/BreakReturnTable";
+import { ForgeCharacter } from "@/components/guides/forge/ForgeCharacter";
 import { MarkdownGuide } from "@/components/guides/MarkdownGuide";
 import { readGuide } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,7 +27,10 @@ export default async function ForgeOfPotentialPage() {
     <MarkdownGuide
       guide={await guide()}
       crumb="archive.guideForge"
-      figures={{ breakReturn: <BreakReturnTable /> }}
+      figures={{
+        breakReturn: <BreakReturnTable />,
+        ladder: <ForgeCharacter />,
+      }}
     />
   );
 }

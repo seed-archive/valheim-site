@@ -1,6 +1,6 @@
 # Forja del Potencial
 
-**¿Puedo mejorar mi equipo más allá de su último nivel?** Sí, en la Forja del Potencial: un intento sube un objeto un nivel o lo destruye, y las destrucciones pueden caer en copias de repuesto, así que el objeto que te quedas nunca se destruye.
+**¿Qué hace la Forja del Potencial y cuáles son las probabilidades?** Mejora el equipo más allá de su último nivel: un intento añade un nivel el {{success}} % de las veces y destruye el objeto el {{shatter}} %. Está en una Montaña, y puedes hacer que cada destrucción recaiga en una copia de repuesto.
 
 ## ¿Dónde está la Forja del Potencial?
 
@@ -32,15 +32,21 @@ Así que cuanto más alto está el objeto, más devuelve una rotura: cuentan inc
 
 ## ¿Es suerte?
 
-No. El juego saca el resultado de tu primer intento con un objeto en un nivel a partir de tres cosas: el segundo en que se creó tu personaje, el objeto y el nivel al que apuntas. El segundo es el que marcaba el reloj de tu ordenador cuando creaste el personaje, guardado en su partida. Nada más entra en juego: ni el nombre, ni tu habilidad, ni el mundo, ni la hora del intento. Tras cada intento, el juego pasa ese objeto y ese nivel a su siguiente tirada y lo guarda con el personaje, así que recargar el mundo no cambia nada, y otro personaje, creado en otro segundo, obtiene otras respuestas para el mismo objeto.
+No. El juego saca el resultado de tu primer intento con un objeto en un nivel a partir de tres cosas: el segundo en que se creó tu personaje, el objeto y el nivel al que apuntas. El segundo es el que marcaba el reloj de tu PC cuando creaste el personaje, guardado en su partida. Nada más entra en juego: ni el nombre, ni tu habilidad, ni el mundo, ni la hora del intento. Tras cada intento, el juego pasa ese objeto y ese nivel a su siguiente tirada y lo guarda con el personaje, así que recargar el mundo no cambia nada, y otro personaje, creado en otro segundo, obtiene otras respuestas para el mismo objeto.
 
-Así que el primer intento se conoce antes de pulsar el botón, si sabes cuándo se creó el personaje. El juego te lo dice: inícialo con la opción de lanzamiento `-console`, pulsa F5 en tu mundo y escribe `stats`; la línea Created es la hora. La herramienta [Nidavellir](/tools/nidavellir) toma esa hora y un objeto, y muestra la escalera que ese personaje sube hasta el nivel {{top}}: cada intento de cada paso, en orden.
+Así que el primer intento se conoce antes de pulsar el botón, si sabes cuándo se creó el personaje. El juego te lo dice: inícialo con la opción de lanzamiento `-console`, pulsa F5 en tu mundo y escribe `stats`; la línea Created es la hora. La calculadora de abajo toma esa hora y un objeto, y muestra la escalera que ese personaje sube hasta el nivel {{top}}: cada intento de cada paso, en orden.
+
+## ¿Cuántas copias y cuántos ídolos necesitará mi personaje?
+
+Elige el ídolo y el objeto, y pon la fecha y la hora de la línea Created, al segundo. La tabla es la escalera de ese personaje, una fila por paso: una marca de verificación es un intento que sube de nivel una copia, una cruz, uno que la destruye, y encima de la tabla se indica cuántas copias hay que hacer y cuántos ídolos hay que llevar. Esa hora sale del reloj de tu PC, así que la escalera vale en el PC donde juegas con ese personaje. ¿No puedes leer la hora? Deja el campo vacío: el método es el mismo, solo se desconoce cuántas copias y cuántos ídolos harán falta.
+
+Figure: ladder
 
 ## ¿Cómo subo un objeto sin romperlo?
 
 Con copias de repuesto, subiendo una escalera. Un intento pertenece al nivel al que apunta, no a la copia que lo hace: sea cual sea la copia del objeto que intenta 4 → 5, se lleva el siguiente intento de ese paso. Así un intento que destruye se gasta en una copia de repuesto, y el bueno queda para la copia que sigue. La copia de repuesto debe estar donde empieza el paso: una copia de nivel 1 gasta solo los intentos de 1 → 2, y un intento que destruye en 6 → 7 solo lo gasta una copia de nivel 6. Por eso todas las copias suben juntas.
 
-1. Crea un personaje nuevo para la forja. Si lees su hora de creación con `stats`, la herramienta [Nidavellir](/tools/nidavellir) dice cuántas copias hacer y cuántos ídolos llevar, y dibuja la escalera; cada personaje tiene la suya, así que crea unos cuantos, consulta cada uno y sube con la más barata. Sin la hora el método es el mismo, solo que no conoces la cuenta de antemano: lleva más copias de las que crees. Un objeto, desde su último nivel en el banco de trabajo hasta {{top}}, se lleva de media {{forgeIdolsMean}} ídolos, como mínimo {{forgeIdolsLeast}} y como máximo {{forgeIdolsMost}}, según el personaje.
+1. Crea un personaje nuevo para la forja. Si lees su hora de creación con `stats`, la calculadora de arriba dice cuántas copias hacer y cuántos ídolos llevar, y dibuja la escalera; cada personaje tiene la suya, así que crea unos cuantos, consulta cada uno y sube con la más barata. Sin la hora el método es el mismo, solo que no conoces la cuenta de antemano: lleva más copias de las que crees. Un objeto, desde su último nivel en el banco de trabajo hasta {{top}}, se lleva de media {{forgeIdolsMean}} ídolos, como mínimo {{forgeIdolsLeast}} y como máximo {{forgeIdolsMost}}, según el personaje.
 2. Con tu personaje principal, haz las copias y sube cada una a su último nivel de la forma habitual.
 3. Llena un cofre en tu base: las copias, los ídolos, un juego de los ingredientes de la receta y ropa lo bastante abrigada para la Montaña.
 4. Con el personaje nuevo, vacía el cofre y pasa junto a la estación de trabajo que fabrica el objeto, la del nivel que pide su receta.

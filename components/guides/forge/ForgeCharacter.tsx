@@ -19,7 +19,7 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { MapClient } from "@seed-archive/map/client";
 
 import { ItemIcon } from "@/components/catalog/ItemIcon";
-import { StepCell } from "@/components/tools/forge/styled";
+import { StepCell } from "@/components/guides/forge/styled";
 import { moduleUrl } from "@/lib/site";
 import FORGE_ITEMS from "@/lib/valheim/forge-items.json";
 import { TOP_LEVEL } from "@/lib/valheim/forge";
@@ -66,8 +66,9 @@ function decode(flat: Uint32Array, from: number): Step[] {
   return steps;
 }
 
-// The forge tool: a character's creation time and an item, and the ladder
-// that character climbs from the item's last level at a workbench to
+// The Forge of Potential guide's calculator (its figure `ladder`): a
+// character's creation time and an item, and the ladder that character
+// climbs from the item's last level at a workbench to
 // TOP_LEVEL: at each step every copy tries once, the broken are gone, the
 // raised go on, so it shows how many copies to make and idols to bring.
 // Computed in the browser by the Valheim generator's WebAssembly.

@@ -423,7 +423,7 @@ A status named in prose stands in «» with the word «estado» before it: «el 
 |---|---|---|
 | Seed Archive | Seed Archive | site (a name, never translated) |
 | Valheim | Valheim | site (the game's menu writes it so: menu_modifier_popup_text) |
-| Nidavellir | Nidavellir | site (a name, never translated) |
+| the calculator (of the Forge of Potential guide) | la calculadora | site |
 | Home | Inicio | site |
 | Database (the menu item, was Catalog until 2026-11-24) | Base de datos | site |
 | Guides | Guías | site |

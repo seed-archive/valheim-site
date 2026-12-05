@@ -503,22 +503,13 @@
       }
     },
     "forgeName": {
-      "meta": {
-        "title": "Schmiede des Potenzials ohne Zerstörung: wie viele Exemplare dein Charakter braucht in Valheim — Seed Archive",
-        "description": "Wähle einen Gegenstand für die Schmiede des Potenzials und sieh, wie viele Ersatzexemplare und Götzen ein Gegenstand auf Stufe 10 kostet und welche Versuche zerstören, für deinen Charakter."
-      },
-      "title": "Nidavellir",
-      "subtitle": "In der nordischen Mythologie ist Nidavellir die Heimat der Zwerge, wo die Brüder Sindri und Brokkr Thors Hammer Mjölnir schmiedeten. Hier ist es der Ort, an dem du planst, wie dein Charakter einen Gegenstand verfeinert, ohne ihn zu verlieren.",
-      "question": "Wie werte ich einen Gegenstand an der Schmiede des Potenzials auf, ohne ihn zu zerstören?",
-      "answer": "Lass die Zerstörungen Ersatzexemplare treffen. Ein Versuch gehört zu dem Schritt, auf den er zielt, nicht zu dem Exemplar, das ihn macht, also steig mit mehreren Exemplaren zugleich auf: wähle den Gegenstand und sieh mit dem Erstellungsdatum deines Charakters, wie viele Exemplare und Götzen ein Gegenstand an der Spitze kostet und welche Versuche zerstören.",
-      "guide": "Was zur Schmiede gehört, was ein Versuch kostet und was ihn entscheidet, steht im Guide <link>Schmiede des Potenzials</link>.",
       "idol": "Götze",
       "item": "Gegenstand",
       "stepLevel": "{from} → {to}",
       "created": "Erstellt am",
       "createdError": "Gib Datum und Uhrzeit sekundengenau an, so wie stats sie zeigt",
       "createdOptional": "Optional: ohne sie bekommst du den Weg, aber nicht die Zahl",
-      "noTime": "Ohne das Erstellungsdatum des Charakters ist die Zahl unbekannt, aber der Weg ist derselbe: mach Ersatzexemplare von „{item}“ auf Stufe {from}, versuche es auf jedem Schritt mit jedem Exemplar, nimm die aufgestiegenen zum nächsten Schritt mit und hör auf, wenn eines Stufe {top} erreicht. Die Schritte stehen unten.",
+      "noTime": "Ohne das Erstellungsdatum der Figur ist die Zahl unbekannt, aber der Weg ist derselbe: mach Ersatzexemplare von „{item}“ auf Stufe {from}, versuche es auf jedem Schritt mit jedem Exemplar, nimm die aufgestiegenen zum nächsten Schritt mit und hör auf, wenn eines Stufe {top} erreicht. Die Schritte stehen unten.",
       "step": "Schritt",
       "copies": "Exemplare",
       "tries": "Der Versuch jedes Exemplars, der Reihe nach",
@@ -526,18 +517,7 @@
       "show": "Anzeigen",
       "showing": "Rechne…",
       "up": "Steigt",
-      "broken": "Zerstört",
-      "where": "<b>Wo du die Uhrzeit findest.</b> Starte Valheim mit der Startoption <b>-console</b> (in Steam: Eigenschaften des Spiels, Startoptionen), betritt mit dem Charakter eine Welt, drück <b>F5</b> und tippe <b>stats</b>. Die Zeile Created nennt Datum und Uhrzeit sekundengenau: gib dieselben unten an. Es ist die Uhrzeit deines Computers, also gilt die Leiter auf dem Computer, auf dem der Charakter spielt. Keine Konsole? Lass die Uhrzeit leer: der Weg ist derselbe, nur die Zahl ist unbekannt.",
-      "how": {
-        "title": "Wie du die Leiter hinaufsteigst",
-        "make": "Mach die Exemplare und werte jedes an seiner Station bis zur letzten Stufe auf.",
-        "chest": "Leg die Exemplare, die Götzen und die Zutaten des Rezepts in eine Truhe; der Charakter für die Schmiede nimmt sie heraus und geht an der Station des Gegenstands vorbei.",
-        "climb": "An der Schmiede versucht jedes Exemplar den ersten Schritt einmal: die durchgestrichenen werden zerstört, die abgehakten steigen auf.",
-        "next": "Jedes aufgestiegene Exemplar versucht den nächsten Schritt. Der letzte Schritt lässt einen Gegenstand an der Spitze.",
-        "cheapest": "Jeder Charakter hat seine eigene Leiter: leg ein paar an, schau jeden nach und steig mit der billigsten auf.",
-        "why": "Ein Versuch gehört zu seinem Schritt, nicht zum Exemplar, also muss ein Ersatzexemplar dort stehen, wo der Schritt beginnt: ein Exemplar auf Stufe 1 nimmt nie einen Versuch von 6 → 7.",
-        "steps": "Der ganze Weg steht im Abschnitt <steps>Wie werte ich einen Gegenstand auf, ohne ihn zu zerstören?</steps> des Guides; die Zutaten in der <catalog>Datenbank</catalog>."
-      }
+      "broken": "Zerstört"
     },
     "materials": {
       "meta": {

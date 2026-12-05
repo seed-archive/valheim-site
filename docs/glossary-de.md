@@ -404,7 +404,7 @@ prose («auf „Albtraum“», «mit „Keine Karte“»).
 |---|---|---|
 | Seed Archive | Seed Archive | site (a name, never translated) |
 | Valheim | Valheim | site |
-| Nidavellir | Nidavellir | site |
+| the calculator (of the Forge of Potential guide) | der Rechner | site |
 | Home | Startseite | site |
 | Database (the menu item, was Catalog until 2026-11-24) | Datenbank | site |
 | Guides | Guides | site (the word German players use) |

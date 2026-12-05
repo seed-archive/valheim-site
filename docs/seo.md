@@ -17,9 +17,8 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
-| Nidavellir           | `/tools/nidavellir`          | an idol, an item and, optionally, a character's creation time (the game's `stats` command): the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone (2026-11-23, rebuilt 2026-11-30; was Forge at `/tools/forge`, never released: named after the dwarves' Nidavellir, where Mjölnir was forged, so its title differs from the guide's) |
 | Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world (2026-11-23, was the guide `/guides/basics/wind`) |
-| Forge of Potential   | `/guides/basics/forge-of-potential` | what goes to the forge, what a try takes, why a name decides it, the way with a fresh character (Basics; at `/guides/forge-of-potential` until 2026-11-24) |
+| Forge of Potential   | `/guides/basics/forge-of-potential` | where the forge stands, what goes to it, what a try takes, the odds, what decides a try, the way with a fresh character, and the calculator (its figure `ladder`): an idol, an item and, optionally, a character's creation time (the game's `stats` command) give the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone. `/tools/nidavellir`, the calculator's own page until 2026-12-05, answers 308 to the guide |
 | Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it (the shared header, 2026-11-30)       |
 | Database             | `/database`                  | the database's index (the menu item Catalog, at `/catalog`, until 2026-11-24; «Справочник» in Russian, «Base de datos», «Datenbank»): its groups, each linking its own page, and every page in a sentence |
 | Database groups      | `/database/{world,gear,food,materials,base}` | a contents page a group of the menu: World, Gear, Food and drink, Materials, Your base (2026-11-24) |
@@ -95,8 +94,7 @@ section). To be checked against search suggestions and Search Console once the s
 | `/database/gear/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
 | `/guides/basics/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
 | `/tools/wind` | valheim wind | wind direction; sailing; moder power |
-| `/tools/nidavellir` | valheim forge of potential without breaking | upgrade without breaking; refinement; idol |
-| `/guides/basics/forge-of-potential` | valheim forge of potential | upgrade past level 4; idols; break chance |
+| `/guides/basics/forge-of-potential` | valheim forge of potential (Search Console, 2026-12-05: its chances and odds, where to find it) | forge of potential without breaking; calculator; upgrade past the last level; idols; refinement |
 | `/guides` | valheim guides | valheim walkthrough |
 | a-speedrunners-start (was a-good-start until 2026-11-21) | valheim speedrun seed | starting island; best seed for a speedrun |
 | speedrun | valheim speedrun | speedrun route; speedrun seed |
@@ -128,9 +126,7 @@ player's question and holds the page's primary query ("What to break for silver,
 - the home page and the seed map lead with the game's name, since their queries do: "Valheim guide: what the game
   never tells you", "Valheim seed map: bosses, traders, crypts and ore";
 - the two indexes reached by breadcrumbs say "for Valheim": "Tools for Valheim: seed map, seed rating, craft tree,
-  wind", "Guides for Valheim: biomes, basics and challenge runs";
-- Nidavellir's title names the forge, not the tool: "Forge of Potential without breaking: what your character can
-  raise in Valheim".
+  wind", "Guides for Valheim: biomes, basics and challenge runs".
 
 ## The links
 
@@ -138,10 +134,8 @@ player's question and holds the page's primary query ("What to break for silver,
   (`/credits` on the portal).
 - **Tools and guides.** How good is my seed? ↔ a-speedrunners-start, speedrun, how-much-metal and reverse-run;
   the seed map ↔ a-speedrunners-start, where-to-build, reverse-run and every biome whose places it shows; the craft tree ↔ speedrun;
-  Nidavellir ↔ forge-of-potential (the tool links the guide twice: the lead, and the steps' section
-  `#how-do-i-raise-an-item-without-breaking-it`; the guide links the tool where the creation time decides and in
-  its steps), Nidavellir → the database (`/database`, the recipes' ingredients; each item in its table links its
-  row), forge-of-potential → `/bugs` (the Helmet of the Protector) and
+  forge-of-potential holds its calculator on the page and names it "the calculator" below or above, never by a
+  link to itself; forge-of-potential → `/bugs` (the Helmet of the Protector) and
   the seed map. The idols' rows in the materials catalogue link forge-of-potential. Best seeds ↔ How good is my
   seed? (each links the other in its lead), a-speedrunners-start → Best seeds. Wind ← the bosses page (Moder's
   power), the Mountain chapter and Speedrun.
