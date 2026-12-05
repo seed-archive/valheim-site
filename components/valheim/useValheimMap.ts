@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useIntl } from "react-intl";
 
 import type { Card } from "@seed-archive/map/card";
-import { MapClient, type World } from "@seed-archive/map/client";
 import type { Ground, Marker } from "@seed-archive/map/viewer";
-import { BASE_PATH, moduleUrl } from "@/lib/site";
+import { useMapClient } from "@/components/valheim/useMapClient";
+import { BASE_PATH } from "@/lib/site";
 // The whole of places-ground.json: the map draws the ground picture of any
 // place kind the visitor zooms to.
 import PLACES_GROUND from "@/lib/valheim/places-ground.json";
@@ -82,88 +83,83 @@ export function useValheimMap(
       intl.formatMessage({ id }, values),
     [intl],
   );
-  const [client, setClient] = useState<MapClient | null>(null);
-  // Valheim is one world, number 0, the same disc for every seed.
-  const [world, setWorld] = useState<{ index: number; bounds: World } | null>(
-    null,
+  // The generator's worker lives with the page; what it answers lives in the
+  // queries below, once a visit each, since a seed's answers never change.
+  const worker = useMapClient();
+  // Valheim is one world, number 0, the same disc for every seed; the viewer
+  // starts once the generator answers it.
+  const worlds = useQuery({
+    queryKey: ["map", "worlds"],
+    enabled: worker !== null,
+    staleTime: Infinity,
+    queryFn: () => worker!.worlds(""),
+  });
+  const world = useMemo(
+    () => (worlds.data ? { index: 0, bounds: worlds.data[0] } : null),
+    [worlds.data],
   );
-  const [placed, setPlaced] = useState<{
-    seed: string;
-    places: Place[];
-    // The nearest altar of each boss and place of each trader: sea on the way.
-    nearest: Map<string, number>;
-  } | null>(null);
+  const client = world ? worker : null;
+  // A seed's places, then the camps' rooms and its measures for the nearest
+  // ones.
+  const places = useQuery({
+    queryKey: ["map", "places", seed],
+    enabled: client !== null && Boolean(seed),
+    staleTime: Infinity,
+    queryFn: async (): Promise<Place[]> =>
+      decodePlaces(await client!.places(seed!, 0)),
+  });
   // Every camp's rooms as the Valheim generator lays them out, each with its
   // camp's kind.
-  const [camps, setCamps] = useState<{
-    seed: string;
-    rooms: (CampRoom & { camp: string })[];
-  } | null>(null);
+  const camps = useQuery({
+    queryKey: ["map", "camps", seed],
+    enabled: places.isSuccess,
+    staleTime: Infinity,
+    queryFn: async (): Promise<(CampRoom & { camp: string })[]> => {
+      const campPlaces = places.data!.filter((p) => CAMP_KEYS.includes(p.key));
+      const all = await Promise.all(
+        campPlaces.map((p) =>
+          client!.call<Float32Array>("camp", [seed, 0, p.x, p.y]),
+        ),
+      );
+      return all.flatMap((raw, i) =>
+        decodeCamp(raw).map((r) => ({ ...r, camp: campPlaces[i].key })),
+      );
+    },
+  });
+  // The nearest altar of each boss and place of each trader: sea on the way.
+  const nearest = useQuery({
+    queryKey: ["map", "nearest", seed],
+    enabled: places.isSuccess,
+    staleTime: Infinity,
+    queryFn: async (): Promise<Map<string, number>> => {
+      const measures = decodeMeasures(
+        await client!.call<Float32Array>("measure", [seed]),
+      );
+      const out = new Map<string, number>();
+      for (const p of measures
+        ? [
+            ...Object.values(measures.bosses),
+            ...Object.values(measures.traders),
+          ]
+        : []) {
+        out.set(`${p.x},${p.z}`, p.sea);
+      }
+      return out;
+    },
+  });
   const palette = useMemo(() => mapPalette(), []);
   const layers = useMemo(() => overlays(), []);
 
-  useEffect(() => {
-    const c = new MapClient(moduleUrl());
-    let live = true;
-    // The viewer starts once the generator answers.
-    c.worlds("").then(([bounds]) => {
-      if (live) {
-        setWorld({ index: 0, bounds });
-        setClient(c);
-      }
-    });
-    return () => {
-      live = false;
-      c.close();
-    };
-  }, []);
-
-  // A seed's places, then its measures for the nearest ones.
-  const asked = useRef<string | null>(null);
-  useEffect(() => {
-    if (!client || !seed) {
-      return;
-    }
-    asked.current = seed;
-    client.places(seed, 0).then((raw) => {
-      if (asked.current !== seed) {
-        return;
-      }
-      const places = decodePlaces(raw);
-      setPlaced({ seed, places, nearest: new Map() });
-      const campPlaces = places.filter((p) => CAMP_KEYS.includes(p.key));
-      Promise.all(
-        campPlaces.map((p) =>
-          client.call<Float32Array>("camp", [seed, 0, p.x, p.y]),
-        ),
-      ).then((all) => {
-        if (asked.current === seed) {
-          setCamps({
-            seed,
-            rooms: all.flatMap((raw, i) =>
-              decodeCamp(raw).map((r) => ({ ...r, camp: campPlaces[i].key })),
-            ),
-          });
-        }
-      });
-      client.call<Float32Array>("measure", [seed]).then((m) => {
-        const measures = decodeMeasures(m);
-        if (asked.current !== seed || !measures) {
-          return;
-        }
-        const nearest = new Map<string, number>();
-        for (const p of [
-          ...Object.values(measures.bosses),
-          ...Object.values(measures.traders),
-        ]) {
-          nearest.set(`${p.x},${p.z}`, p.sea);
-        }
-        setPlaced({ seed, places, nearest });
-      });
-    });
-  }, [client, seed]);
-
-  const current = placed && placed.seed === seed ? placed : null;
+  const current = useMemo(
+    () =>
+      places.data
+        ? {
+            places: places.data,
+            nearest: nearest.data ?? new Map<string, number>(),
+          }
+        : null,
+    [places.data, nearest.data],
+  );
 
   const markers = useMemo<Marker[]>(() => {
     if (!current) {
@@ -272,24 +268,21 @@ export function useValheimMap(
         };
       });
     // Each camp room by room, turned as the camp lays it out.
-    const rooms =
-      camps && camps.seed === current.seed
-        ? camps.rooms
-            .filter((r) => {
-              const kind = CAMP_LAYER[r.camp].kind;
-              return ROOMS_EXTENTS[r.prefab] && !(kind && hidden.has(kind));
-            })
-            .map((r) => ({
-              url: `${BASE_PATH}/places/rooms/${r.prefab}.png`,
-              x: r.x,
-              y: r.y,
-              ...span(ROOMS_EXTENTS[r.prefab]),
-              angle: r.yaw,
-              layer: CAMP_LAYER[r.camp].layer,
-            }))
-        : [];
+    const rooms = (camps.data ?? [])
+      .filter((r) => {
+        const kind = CAMP_LAYER[r.camp].kind;
+        return ROOMS_EXTENTS[r.prefab] && !(kind && hidden.has(kind));
+      })
+      .map((r) => ({
+        url: `${BASE_PATH}/places/rooms/${r.prefab}.png`,
+        x: r.x,
+        y: r.y,
+        ...span(ROOMS_EXTENTS[r.prefab]),
+        angle: r.yaw,
+        layer: CAMP_LAYER[r.camp].layer,
+      }));
     return [...places, ...rooms];
-  }, [current, camps, hidden]);
+  }, [current, camps.data, hidden]);
 
   const labels = useMemo(
     () => ({

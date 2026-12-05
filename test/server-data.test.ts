@@ -19,6 +19,29 @@ describe("server data", () => {
     },
   );
 
+  // The generator's answers are the same kind of data: a seed's answer never
+  // changes, so each is a query, cached for the visit.
+  it("starts the generator's workers only in useMapClient", () => {
+    const starters = FILES.filter((f) => text(f).includes("new MapClient("));
+    expect(starters).toEqual(["components/valheim/useMapClient.ts"]);
+  });
+
+  // A call of the generator: `.call<…>(`, `.places(`, `.worlds(`.
+  const ASK = /\.(call<|places\(|worlds\()/g;
+  it.each(
+    FILES.filter(
+      (f) =>
+        f !== "components/valheim/useMapClient.ts" &&
+        text(f).includes("MapClient") &&
+        text(f).match(ASK) !== null,
+    ),
+  )("%s asks the generator only inside a queryFn", (file) => {
+    const src = text(file);
+    const asks = src.match(ASK)!.length;
+    const queries = src.split("queryFn").length - 1;
+    expect(asks).toBeLessThanOrEqual(queries);
+  });
+
   describe("the seed ranks' query", () => {
     afterEach(() => {
       vi.unstubAllGlobals();

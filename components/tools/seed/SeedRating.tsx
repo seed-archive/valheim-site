@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import NextLink from "@/components/LocaleLink";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Button from "@mui/material/Button";
@@ -17,9 +17,8 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { PageTrail } from "@/components/PageTrail";
 import { EXAMPLE_SEED, SEED_MAX, SEED_PATTERN } from "@/lib/world";
-import { MapClient } from "@seed-archive/map/client";
 import { StripReport } from "@/components/tools/seed/StripReport";
-import { moduleUrl } from "@/lib/site";
+import { useMapClient } from "@/components/valheim/useMapClient";
 // The whole of generator.json: the browser decodes every number the generator
 // returns for the seed with it (place kinds, measures).
 import {
@@ -51,64 +50,45 @@ export function SeedRating() {
     defaultValues: { seed },
     mode: "onChange",
   });
-  const generator = useRef<MapClient | null>(null);
-  const [strip, setStrip] = useState<{ seed: string; found: Found[] } | null>(
-    null,
-  );
-  // `complete` once the deep measures (the vegetation's, seconds later) are in.
-  const [measured, setMeasured] = useState<{
-    seed: string;
-    measures: SeedMeasures;
-    complete: boolean;
-  } | null>(null);
+  // One worker: a seed is measured once, and no map is drawn here. The worker
+  // lives with the page; what it answers lives in the queries below.
+  const gen = useMapClient(1);
 
-  useEffect(() => {
-    // One worker: a seed is measured once, and no map is drawn here.
-    const gen = new MapClient(moduleUrl(), 1);
-    generator.current = gen;
-    return () => gen.close();
-  }, []);
-
-  useEffect(() => {
-    const gen = generator.current;
-    if (!gen || !seed) {
-      return;
-    }
-    let live = true;
-    // The bosses against the strip first, then the measures.
-    const placesOnStrip = async () => {
+  // The bosses against the strip first, then the measures, then the deep
+  // measures (the vegetation's, seconds later). A seed's answers never change,
+  // so each is computed once a visit.
+  const strip = useQuery({
+    queryKey: ["seed", "strip", seed],
+    enabled: gen !== null,
+    staleTime: Infinity,
+    queryFn: async (): Promise<Found[]> => {
       const places = decodePlaces(
-        await gen.call<Float32Array>("places", [seed, 0]),
+        await gen!.call<Float32Array>("places", [seed, 0]),
       );
       const start = places.find((p) => p.key === "start") ?? { x: 0, y: 0 };
-      const found = BIOMES.map((b) => b.boss).map((k) =>
+      return BIOMES.map((b) => b.boss).map((k) =>
         find(
           start,
           places.filter((p) => p.key === k),
           k,
         ),
       );
-      live && setStrip({ seed, found });
-    };
-    placesOnStrip()
-      .then(() => gen.call<Float32Array>("measure", [seed]))
-      .then((raw) => {
-        const measures = decodeMeasures(raw);
-        if (live && measures) {
-          setMeasured({ seed, measures, complete: false });
-        }
-        return gen.call<Float32Array>("measure_deep", [seed]);
-      })
-      .then((raw) => {
-        const measures = decodeMeasures(raw);
-        if (live && measures) {
-          setMeasured({ seed, measures, complete: true });
-        }
-      });
-    return () => {
-      live = false;
-    };
-  }, [seed]);
+    },
+  });
+  const measure = (call: string) => async (): Promise<SeedMeasures | null> =>
+    decodeMeasures(await gen!.call<Float32Array>(call, [seed]));
+  const quick = useQuery({
+    queryKey: ["seed", "measure", seed],
+    enabled: strip.isSuccess,
+    staleTime: Infinity,
+    queryFn: measure("measure"),
+  });
+  const deep = useQuery({
+    queryKey: ["seed", "measureDeep", seed],
+    enabled: quick.isSuccess,
+    staleTime: Infinity,
+    queryFn: measure("measure_deep"),
+  });
 
   const rate = handleSubmit(({ seed }) => {
     const text = seed.trim() || EXAMPLE_SEED;
@@ -117,7 +97,7 @@ export function SeedRating() {
     });
   });
 
-  const current = measured && measured.seed === seed ? measured.measures : null;
+  const current = deep.data ?? quick.data ?? null;
 
   return (
     <>
@@ -212,10 +192,8 @@ export function SeedRating() {
             </Typography>
             <StripReport
               measures={current}
-              complete={Boolean(
-                measured && measured.seed === seed && measured.complete,
-              )}
-              found={strip && strip.seed === seed ? strip.found : null}
+              complete={deep.isSuccess}
+              found={strip.data ?? null}
             />
           </Paper>
         ) : null}

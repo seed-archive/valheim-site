@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
@@ -47,27 +47,19 @@ export function LootPanel(props: {
     (theme: { breakpoints: { down: (k: string) => string } }) =>
       theme.breakpoints.down("md"),
   );
-  const [lines, setLines] = useState<{ at: string; lines: LootLine[] } | null>(
-    null,
-  );
-  const at = props.place
-    ? `${props.seed}:${props.place.x},${props.place.y}`
-    : null;
-
-  useEffect(() => {
-    if (!props.client || !props.place || !at) {
-      return;
-    }
-    let live = true;
-    props.client
-      .call<Float32Array>("loot", [props.seed, 0, props.place.x, props.place.y])
-      .then((raw) => live && setLines({ at, lines: decodeLoot(raw) }));
-    return () => {
-      live = false;
-    };
-  }, [props.client, props.seed, props.place, at]);
-
-  const current = lines && lines.at === at ? lines.lines : null;
+  // A place's loot, computed by the worker once a visit: a seed's answer never
+  // changes.
+  const { client, seed, place } = props;
+  const loot = useQuery({
+    queryKey: ["loot", seed, place?.x, place?.y],
+    enabled: client !== null && place !== null,
+    staleTime: Infinity,
+    queryFn: async (): Promise<LootLine[]> =>
+      decodeLoot(
+        await client!.call<Float32Array>("loot", [seed, 0, place!.x, place!.y]),
+      ),
+  });
+  const current = loot.data ?? null;
   // A catalogue name is the game's, in the page's language; the rest are the
   // site's own messages.
   const gameName = useGameName();

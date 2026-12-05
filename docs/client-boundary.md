@@ -14,8 +14,9 @@ holds the site to it:
   which the compiler erases. It follows every other import into the repository's own files. An import of another
   client file is checked in that file.
 
-`moduleUrl`, the URL of the generator's WebAssembly glue, lives in `lib/site.ts`. A tool that only starts the
-generator, such as the Forge of Potential, imports it from there and never loads the data file.
+`moduleUrl`, the URL of the generator's WebAssembly glue, lives in `lib/site.ts`, and `useMapClient` starts the
+workers with it (`docs/server-data.md`). A tool that only starts the generator, such as the Forge of Potential,
+takes its workers from that hook and never loads the data file.
 
 A client file that must compute with a whole data file is added to `MAY_IMPORT_GENERATOR` in the test, with the
 comment at its import. A file that only shows a part of the data gets that part as a prop from its server page.
