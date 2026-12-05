@@ -1,6 +1,7 @@
 import Typography from "@mui/material/Typography";
 
 import Link from "@/components/LocaleLink";
+import { Block } from "@/components/catalog/styled";
 import { serverIntl } from "@/lib/i18n/server";
 import { recipeAddress } from "@/lib/valheim/stations";
 
@@ -14,7 +15,7 @@ export interface IRecipeLinkProps {
 export async function RecipeLink({ item, station }: IRecipeLinkProps) {
   const intl = await serverIntl();
   return (
-    <Typography component="span" variant="body2" sx={{ display: "block" }}>
+    <Typography component={Block} variant="body2">
       <Link href={recipeAddress(item, station)}>
         {intl.format("pages.recipes.open")}
       </Link>
