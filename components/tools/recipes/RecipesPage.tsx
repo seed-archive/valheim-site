@@ -242,7 +242,6 @@ export async function RecipesPage({ kind }: IRecipesPageProps) {
           steps={[
             { name: intl.format("archive.home"), href: "/" },
             { name: intl.format("archive.tools"), href: "/tools" },
-            { name: intl.format("archive.recipes"), href: "/tools/recipes" },
             { name: intl.format(`archive.${id}`) },
           ]}
         />

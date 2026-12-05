@@ -2,7 +2,7 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 
 import type { NextConfig } from "next";
 
-import { CATALOG, catalogHref, FROM_DATABASE } from "./lib/guides";
+import { CATALOG, catalogHref, FROM_DATABASE, PAGES } from "./lib/guides";
 import { DEFAULT_LOCALE, LOCALES, PUBLISHED } from "./lib/i18n/locales";
 import { BASE_PATH } from "./lib/site";
 import generator from "./lib/valheim/generator.json";
@@ -25,64 +25,52 @@ const SECTIONS = ["tools", "database", "guides", "bugs"];
 const ROOT_ICONS = ["favicon.ico", "icon.svg", "apple-icon.png"];
 
 // Addresses a release served that have moved since (the owner, 2026-11-23:
-// redirect every one, indexed or not), each straight to where it stands now:
-// the biome chapters into /guides/biomes, the ways of playing into
-// /guides/challenges, the good start renamed, the map under Tools. Since
-// 2026-11-24 an address follows the menu level by level (the portal's
-// docs/seo.md): Farming and the Forge of Potential under the Basics, and the
-// catalogue, renamed the Database, in its groups (/database/<group>/<kind>);
-// its groups' addresses under /catalog, never released, follow the last
-// rule. The bosses and comfort went from the guides to the database on
-// 2026-11-19 and, with the traders, to the Basics on 2026-11-25
-// (`catalogHref` resolves the three there: `FROM_DATABASE`).
-const BIOMES = [
-  "meadows",
-  "black-forest",
-  "swamp",
-  "mountain",
-  "plains",
-  "mistlands",
-  "ashlands",
-  "deep-north",
-];
+// redirect every one, indexed or not), each straight to where it stands now,
+// ahead of the old groups' rules below: the good start renamed, the map under
+// Tools, the catalogue renamed the Database, and the bosses, the traders and
+// comfort moved from the database to the guides (`catalogHref` resolves the
+// three there: `FROM_DATABASE`).
 const MOVED: [string, string][] = [
-  ...BIOMES.map((b): [string, string] => [
-    `/guides/${b}`,
-    `/guides/biomes/${b}`,
-  ]),
-  ["/guides/speedrun", "/guides/challenges/speedrun"],
-  ["/guides/reverse-run", "/guides/challenges/reverse-run"],
-  ["/guides/start", "/guides/challenges/a-speedrunners-start"],
-  ["/guides/basics/a-good-start", "/guides/challenges/a-speedrunners-start"],
-  [
-    "/guides/challenges/a-good-start",
-    "/guides/challenges/a-speedrunners-start",
-  ],
-  ["/guides/bosses", catalogHref("bosses")],
-  ["/guides/comfort", catalogHref("comfort")],
+  ["/guides/start", "/guides/a-speedrunners-start"],
+  ["/guides/basics/a-good-start", "/guides/a-speedrunners-start"],
+  ["/guides/challenges/a-good-start", "/guides/a-speedrunners-start"],
   ["/map", "/tools/map"],
-  ["/guides/farming", "/guides/basics/farming"],
-  ["/guides/forge-of-potential", "/guides/basics/forge-of-potential"],
   ["/catalog", "/database"],
   ...[...CATALOG, ...FROM_DATABASE].map((page): [string, string] => [
     `/catalog/${page.href.split("/").pop()}`,
     page.href,
   ]),
-  // The crafting and build pieces pages of the old catalogue, split into the
-  // Database's groups (docs/seo.md): the recipes went to Tools → Recipes, the
-  // pieces to the base group. Ahead of the catch-all, which would send them to
-  // pages that do not exist (#67).
-  ["/catalog/crafting", "/tools/recipes/crafting"],
-  ["/catalog/build-pieces", "/database/base"],
+  // The crafting and build pieces pages of the old catalogue: the recipes went
+  // to Tools, the pieces to the Database. Ahead of the catch-all, which would
+  // send them to pages that do not exist (#67).
+  ["/catalog/crafting", "/tools/crafting"],
+  ["/catalog/build-pieces", "/database"],
   ["/catalog/:path+", "/database/:path+"],
-  // The bosses, the traders and comfort left the database for the Basics
-  // (the owner, 2026-11-25).
   ["/database/world/bosses", catalogHref("bosses")],
   ["/database/world/traders", catalogHref("traders")],
   ["/database/base/comfort", catalogHref("comfort")],
   // The forge tool became the calculator of the Forge of Potential guide.
-  ["/tools/nidavellir", "/guides/basics/forge-of-potential"],
+  ["/tools/nidavellir", "/guides/forge-of-potential"],
 ];
+
+// The menu's old groups, each once a segment of its pages' addresses
+// (the portal's docs/seo.md → A group is a divider only): an old group's index
+// leads to its menu item's index, an old page to the page, which now stands
+// right under the menu item. Database → Food and Materials share their
+// group's slug, so those two old indexes are the pages themselves and stay.
+const OLD_GROUPS: [string, string[]][] = [
+  ["/guides", ["basics", "biomes", "challenges"]],
+  ["/database", ["world", "gear", "food", "materials", "base"]],
+  ["/tools", ["recipes"]],
+];
+const UNGROUPED: [string, string][] = OLD_GROUPS.flatMap(([menu, groups]) =>
+  groups.flatMap((group): [string, string][] => [
+    ...(PAGES.includes(`${menu}/${group}`)
+      ? []
+      : [[`${menu}/${group}`, menu] as [string, string]]),
+    [`${menu}/${group}/:page`, `${menu}/:page`],
+  ]),
+);
 
 const nextConfig: NextConfig = {
   basePath: BASE_PATH,
@@ -116,7 +104,7 @@ const nextConfig: NextConfig = {
     // An old address goes straight to its new page in one hop, in its own
     // language, or in English when it names none (D20).
     const published = PUBLISHED.join("|");
-    const moved = MOVED.flatMap(([source, destination]) => [
+    const moved = [...MOVED, ...UNGROUPED].flatMap(([source, destination]) => [
       {
         source: `/:lang(${published})${source}`,
         destination: `/:lang${destination}`,
@@ -158,8 +146,9 @@ const nextConfig: NextConfig = {
       permanent: true,
     }));
     // Tools → Recipes was one page with a station tab (`?station=&want=`) before
-    // it became a group over Crafting and Cooking (#74): an old address with a
-    // station lands on the page that holds that station, its query kept.
+    // it split into Crafting and Cooking (#74): an old address with a station
+    // lands on the page that holds that station, its query kept, ahead of the
+    // old group's rule that leads the bare address to Tools.
     const cooking = STATION_ORDER[RecipeKind.COOKING]
       .map(stationSlug)
       .join("|");
@@ -169,14 +158,14 @@ const nextConfig: NextConfig = {
     ].map(({ value, kind }) => ({
       source: `/:lang(${published})/tools/recipes`,
       has: [{ type: "query" as const, key: "station", value }],
-      destination: `/:lang/tools/recipes/${kind}`,
+      destination: `/:lang/tools/${kind}`,
       permanent: true,
     }));
     return [
       ...icons,
       ...portal,
-      ...moved,
       ...recipes,
+      ...moved,
       ...bare,
       ...untranslated,
     ];
@@ -188,7 +177,6 @@ export default withSentryConfig(nextConfig, {
   project: process.env.SENTRY_PROJECT,
   authToken: process.env.SENTRY_AUTH_TOKEN,
   widenClientFileUpload: true,
-  tunnelRoute: "/monitoring",
   webpack: {
     automaticVercelMonitors: false,
   },

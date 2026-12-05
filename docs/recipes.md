@@ -5,9 +5,9 @@ in the Database.
 
 ## Tools → Recipes
 
-`/valheim/<lang>/tools/recipes` is the group's index (`MenuIndex`) over two pages that work alike,
-`/tools/recipes/crafting` and `/tools/recipes/cooking`, each `?station=<station>&want=<item>`
-(`components/tools/recipes/RecipesPage.tsx`, `RecipeKind`).
+Recipes is a group of the Tools menu, a heading over two pages that work alike, `/tools/crafting` and
+`/tools/cooking`, each `?station=<station>&want=<item>` (`components/tools/recipes/RecipesPage.tsx`, `RecipeKind`).
+The group has no page; a page's breadcrumbs read Home › Tools › the page.
 
 - **What they list.** Every made item of the Valheim generator's crafting data (`crafting.json` → `gear`), every
   building piece the Database draws a row for (`building` with a `page`, less the hammer's repair mode), and every
@@ -43,8 +43,8 @@ in the Database.
   fetched. A choice replaces the address: `?station=` alone, or `?station=…&want=…` with an item. An address with an
   unknown station opens the first one; a `want` that is not the station's item is ignored.
 - **Menu and sitemap.** `RECIPES` of `lib/tools.ts`, a group of the Tools menu (`archive.recipes`) with its two
-  entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`), and the
-  hand-kept list of `app/sitemap.ts`. The pages' words are `pages.recipes.*`, each page's own under
+  entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`); the
+  sitemap takes them from the menu (`PAGES`). The pages' words are `pages.recipes.*`, each page's own under
   `pages.recipes.crafting` and `pages.recipes.cooking`.
 
 ## The item card
@@ -63,13 +63,13 @@ Meads page shows the mead, its effect and its base. Each row carries a link to i
 `recipeAddress(key, station)`).
 
 Ingredient links (`recipeHref` of `lib/valheim/recipes.ts`) still lead to the item's Database row, so a row's old
-anchor address keeps working. The old catalogue's `/catalog/crafting` leads to Tools → Recipes → Crafting and
-`/catalog/build-pieces` to the Database's base group (`MOVED` in `next.config.ts`, ahead of the `/catalog/:path+`
-catch-all; `test/redirects.test.ts`).
+anchor address keeps working. The old catalogue's `/catalog/crafting` leads to Crafting and `/catalog/build-pieces`
+to the Database (`MOVED` in `next.config.ts`, ahead of the `/catalog/:path+` catch-all; `test/redirects.test.ts`).
 
-The group's own address with a station, `/tools/recipes?station=<slug>&want=<item>`, leads to the page that holds
+The old one-page address with a station, `/tools/recipes?station=<slug>&want=<item>`, leads to the page that holds
 that station, its query kept: a cooking station's slug to Cooking, any other to Crafting (`recipes` in
-`next.config.ts`, a `has` query rule per page). The station order and slugs live in
+`next.config.ts`, a `has` query rule per page, ahead of the old group's rule that leads `/tools/recipes` to Tools).
+The station order and slugs live in
 `lib/valheim/station-order.ts`, which imports nothing, because the config's loader resolves no `@/` path and no JSON;
 `lib/valheim/stations.ts` re-exports them.
 

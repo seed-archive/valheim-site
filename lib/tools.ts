@@ -4,15 +4,14 @@ import type { Entry, Group } from "@/lib/guides";
 // recipe tool, rule 1): crafting, and cooking for the food stations.
 export const RECIPES: Group = {
   id: "archive.recipes",
-  href: "/tools/recipes",
   entries: [
     {
-      href: "/tools/recipes/crafting",
+      href: "/tools/crafting",
       id: "archive.recipesCrafting",
       line: "pages.tools.recipesCrafting",
     },
     {
-      href: "/tools/recipes/cooking",
+      href: "/tools/cooking",
       id: "archive.recipesCooking",
       line: "pages.tools.recipesCooking",
     },

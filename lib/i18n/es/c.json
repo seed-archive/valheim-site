@@ -530,10 +530,6 @@
       }
     },
     "recipes": {
-      "meta": {
-        "title": "Recetas: fabricación y cocina en Valheim — Seed Archive",
-        "description": "Todas las recetas en dos páginas: fabricación en el banco de trabajo, forjas, fundiciones y mesas, y cocina en el caldero, fogones, horno y barril."
-      },
       "crafting": {
         "meta": {
           "title": "Recetas de fabricación por estación: banco, forja, fundición en Valheim — Seed Archive",
