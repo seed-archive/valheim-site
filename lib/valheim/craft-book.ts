@@ -76,6 +76,8 @@ type Line = {
   at: string;
   near?: string;
   level?: number;
+  // Any one of the ingredients makes it (the Valheim generator's `oneOf`).
+  oneOf?: boolean;
 };
 
 type Resource = { key: string; amount: number };
@@ -90,6 +92,7 @@ const GEAR: Line[] = crafting.gear.map((g) => ({
   in: ingredients(g.resources),
   at: g.station ? stationKey(g.station) : HAND,
   ...(g.station ? { level: g.level } : {}),
+  ...(g.oneOf ? { oneOf: true } : {}),
 }));
 
 // What the fermenter makes of one base: six bottles (the Valheim generator's
@@ -245,6 +248,7 @@ export async function craftData(props: {
     at(l.at),
     l.near ? at(l.near) : -1,
     l.level ?? 0,
+    l.oneOf ? 1 : 0,
   ]);
   return {
     items,

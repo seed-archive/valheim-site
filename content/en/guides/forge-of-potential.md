@@ -1,6 +1,6 @@
 # Forge of Potential
 
-**Can I upgrade my gear past its last level?** Yes, at the Forge of Potential: a try raises an item one level or shatters it, and the breaks can fall on spare copies, so the item you keep never shatters.
+**What does the Forge of Potential do, and what are the odds?** It raises gear past its last level: a try adds a level {{success}}% of the time and shatters the item {{shatter}}%. It stands on a Mountain, and spare copies can take each break.
 
 ## Where is the Forge of Potential?
 
@@ -34,13 +34,19 @@ So the higher the item stands, the more a break gives back: even the forge's lev
 
 No. The game draws the outcome of your first try of an item at a level from three things: the second your character was made, the item and the level you aim for. The second is the one your computer's clock showed when you made the character, kept in its save. Nothing else enters it: not the name, not your skill, not the world, not the hour of the try. After each try the game moves that item and level on to its next draw and saves it with the character, so reloading the world changes nothing, and another character, made at another second, gets other answers for the same item.
 
-So the first try is known before you press the button, if you know when the character was made. The game will tell you: start it with the launch option `-console`, press F5 in your world and type `stats`; the line Created is the time. The [Nidavellir](/tools/nidavellir) tool takes that time and an item, and shows the ladder that character climbs to level {{top}}: every try of every step, in order.
+So the first try is known before you press the button, if you know when the character was made. The game will tell you: start it with the launch option `-console`, press F5 in your world and type `stats`; the line Created is the time. The calculator below takes that time and an item, and shows the ladder that character climbs to level {{top}}: every try of every step, in order.
+
+## How many copies and idols will my character need?
+
+Pick the idol and the item, and set the date and the time from the line Created, to the second. The table is that character's ladder, a row a step: a tick is a try that raises a copy a level, a cross one that breaks it, and above the table it says how many copies to make and how many idols to bring. That time is read off your computer's clock, so the ladder holds on the computer you play the character on. Cannot read the time? Leave the field empty: the way is the same, only the number of copies and idols is unknown.
+
+Figure: ladder
 
 ## How do I raise an item without breaking it?
 
 With spare copies, climbing a ladder. A try belongs to the level it aims at, not to the copy that makes it: whichever copy of the item tries 4 → 5, it takes that step's next try. So a breaking try is spent on a spare, and the good one is left for the copy that goes on. The spare must stand where the step starts: a copy at level 1 spends only the tries of 1 → 2, and a breaking try at 6 → 7 is spent only by a copy at 6. That is why every copy climbs together.
 
-1. Make a new character for the forge. If you read its creation time with `stats`, the [Nidavellir](/tools/nidavellir) tool names how many copies to make and how many idols to bring, and draws the ladder; every character has a ladder of its own, so make a few, look each up, and climb with the cheapest. Without the time the way is the same, you only do not know the count in advance: bring more copies than you think.
+1. Make a new character for the forge. If you read its creation time with `stats`, the calculator above names how many copies to make and how many idols to bring, and draws the ladder; every character has a ladder of its own, so make a few, look each up, and climb with the cheapest. Without the time the way is the same, you only do not know the count in advance: bring more copies than you think. One item from its last workbench level to {{top}} takes {{forgeIdolsMean}} idols on average, at least {{forgeIdolsLeast}} and at most {{forgeIdolsMost}}, depending on the character.
 2. With your main character, make the copies and raise each to its last level the usual way.
 3. Fill a chest at your base: the copies, the idols, a set of the recipe's ingredients, and clothes warm enough for the Mountain.
 4. With the new character, empty the chest and walk past the station that makes the item, the one at the level its recipe asks for.

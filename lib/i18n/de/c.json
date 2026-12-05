@@ -272,8 +272,9 @@
         "storage": "Lager, Plätze: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal, das Metall durchlässt",
-        "ship": "Schiff",
-        "cart": "Karren",
+        "ship": "Schiff: {sail, number} m/s unter vollem Segel mit Wind von achtern, {oars, number} m/s an den Rudern",
+        "cart": "Karren: Im Laufschritt ziehst du ihn leer mit {empty, number} m/s, mit voller Ladung Erz mit {full, number} m/s und so beladen eine Steigung von 10° hinauf mit {uphill, number} m/s",
+        "health": "Lebenspunkte {value}",
         "map": "Teilt die Karte",
         "seat": "Sitzplatz",
         "display": "Zeigt einen Gegenstand",
@@ -443,6 +444,125 @@
       "group": {
         "moulds": "Eine Gussform",
         "ancientItems": "Ein uralter Gegenstand für die Schmiede des Potenzials"
+      }
+    },
+    "subBiomes": {
+      "head": {
+        "name": "Unterbiom",
+        "what": "Was es bringt",
+        "share": "Am Altar"
+      },
+      "share": "{n}%",
+      "never": "nie",
+      "name": {
+        "mushroom": "Pilzflecken",
+        "lantern": "Laternenhain",
+        "menhir": "Menhirfeld",
+        "dark": "Dunkle Wiesen",
+        "peaceful": "Friedliche Wiesen",
+        "dandelion": "Löwenzahnwiesen",
+        "raspberry": "Himbeerwiesen",
+        "smalltree": "Junger Wald",
+        "birch": "Birkenwiesen",
+        "greyling": "Gräulingswiesen",
+        "troll": "Trollwald",
+        "root": "Wurzelwald",
+        "ruin": "Ruinenwald",
+        "rock": "Felsenwald",
+        "pinetree": "Kiefernwald",
+        "blueberry": "Blaubeerwald",
+        "kalhygge": "Kahlschlag",
+        "thistle": "Distelflecken",
+        "bones": "Knochenfeld",
+        "hut": "Hüttensumpf",
+        "bog": "Moor",
+        "bat": "Fledermaussumpf",
+        "abomination": "Monstrositätensumpf",
+        "statue": "Statuensumpf",
+        "wolf": "Wolfsgebirge",
+        "drake": "Drachengebirge",
+        "fortress": "Festungsgebirge",
+        "lox": "Lox-Ebenen",
+        "goblin": "Fuling-Ebenen",
+        "death": "Tote Ebenen",
+        "rockless": "Offene Nebellande",
+        "trees": "Yggdrasil-Hain",
+        "swords": "Schlachtfeld der Riesen",
+        "hare": "Hasen-Nebellande",
+        "broodSwarm": "Brutschwarm"
+      },
+      "what": {
+        "mushroom": "Pilze zum Sammeln.",
+        "lantern": "Stehende Laternen wie im Hohen Norden.",
+        "menhir": "Stehende Steine, zwischen denen Skelette auferstehen.",
+        "dark": "Draugr, Elite Draugr und ein Draugr-Dorf.",
+        "peaceful": "Wildschweine und Hirsche, darunter weiße, und Glühwürmchen; keine Grauzwerge, Skelette, Draugr, Nixen oder Trolle.",
+        "dandelion": "Löwenzahn zum Sammeln.",
+        "raspberry": "Himbeersträucher.",
+        "smalltree": "Junge Buchen, Büsche und Stümpfe statt hoher Bäume, und Nixen am Wasser.",
+        "birch": "Birken, Buchen, Eichen und Hirsche.",
+        "greyling": "Eine Horde Gräulinge.",
+        "troll": "Trolle.",
+        "root": "Wurzeln und Grauzwergen Berserker im Hinterhalt; keine Skelette.",
+        "ruin": "Verfallene Mauern und ein Steinturm.",
+        "rock": "Felsen und kleine Tannen statt der hohen Tannen und Kiefern.",
+        "pinetree": "Kiefern statt der Tannen.",
+        "blueberry": "Blaubeersträucher.",
+        "kalhygge": "Stümpfe, wo die Bäume gefällt wurden.",
+        "thistle": "Disteln zum Sammeln.",
+        "bones": "Riesige Knochen und giftige Skelette.",
+        "hut": "Sumpfhütten auf Holzstegen und Zorngeister.",
+        "bog": "Monstrositäten zwischen toten Bäumen und bösen Statuen.",
+        "bat": "Fledermäuse.",
+        "abomination": "Monstrositäten.",
+        "statue": "Böse Statuen und Skelette.",
+        "wolf": "Wölfe zwischen Tannen; keine Drachen oder Skelette.",
+        "drake": "Drachen; keine Wölfe oder Skelette.",
+        "fortress": "Ein verfallener Steinturm, Skelette und Steingolems.",
+        "lox": "Lox und keine Fulings.",
+        "goblin": "Fulings und ihre Dörfer.",
+        "death": "Todeskitos, Teergruben und Lox-Rippen.",
+        "rockless": "Yggdrasil-Triebe statt der Klippen und Felsen.",
+        "trees": "Yggdrasil-Triebe und -Wurzeln.",
+        "swords": "Die Schwerter und Helme gefallener Riesen.",
+        "hare": "Hasen.",
+        "broodSwarm": "Schwärme von Sucherbrut."
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Rezepte: Herstellen und Kochen in Valheim — Seed Archive",
+        "description": "Jedes Rezept auf zwei Seiten: Herstellen an Werkbank, Schmieden, Schmelzöfen und Tischen, Kochen im Kessel, an Kochstellen, im Ofen und im Gärbottich."
+      },
+      "crafting": {
+        "meta": {
+          "title": "Herstellungsrezepte nach Station: Werkbank, Schmiede, Schmelzofen in Valheim — Seed Archive",
+          "description": "Jedes Herstellungsrezept, eine Station nach der anderen: was Werkbank, Schmiede, Schmelzofen und Tisch herstellen, die Zutaten, die Stufe und jede Verbesserung."
+        },
+        "title": "Herstellen",
+        "question": "Was kann ich an dieser Station herstellen?",
+        "answer": "Wähle eine Station: jeder Gegenstand und jedes Bau-Objekt, das sie herstellt, mit den Zutaten, der nötigen Stufe der Station und den Kosten jeder Verbesserung."
+      },
+      "cooking": {
+        "meta": {
+          "title": "Kochrezepte nach Station: Kessel, Ofen, Gärbottich in Valheim — Seed Archive",
+          "description": "Jedes Kochrezept, eine Station nach der anderen: was Kessel, Kochstellen, Steinofen, Gärbottich und Zubereitungstisch herstellen, und woraus."
+        },
+        "title": "Kochen",
+        "question": "Was kann ich an dieser Station herstellen?",
+        "answer": "Wähle eine Station: jedes Gericht, jeder Met und jeder Köder, den sie herstellt, mit den Zutaten."
+      },
+      "station": "Station",
+      "want": "Was du herstellen willst",
+      "clear": "Leeren",
+      "noStation": "Von Hand",
+      "open": "Rezept",
+      "close": "Schließen",
+      "level": "Stationsstufe {level}",
+      "step": "Qualität {quality} auf Stufe {level}: {cost}",
+      "head": {
+        "result": "Gegenstand",
+        "ingredients": "Zutaten"
       }
     },
     "craftTree": {
@@ -655,7 +775,7 @@
       },
       "title": "Schiffe und Karren",
       "question": "Welches Schiff soll ich bauen?",
-      "lead": "Das Floß, die Karve, das Langschiff oder der Drakkar, der Karren und die Belagerungswaffen: was jedes zum Bau braucht, nach Biom."
+      "lead": "Das Langschiff segelt am schnellsten, der Drakkar trägt am meisten und hält am längsten; Floß und Karve bringen dich am Anfang hinüber. Wie schnell jedes unter Segel und an den Rudern fährt, sein Laderaum, seine Lebenspunkte und was es zum Bau braucht, nach Biom, mit dem Karren und den Belagerungswaffen."
     }
   }
 }

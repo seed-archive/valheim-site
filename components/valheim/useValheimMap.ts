@@ -6,23 +6,26 @@ import { useIntl } from "react-intl";
 import type { Card } from "@seed-archive/map/card";
 import { MapClient, type World } from "@seed-archive/map/client";
 import type { Ground, Marker } from "@seed-archive/map/viewer";
-import { BASE_PATH } from "@/lib/site";
+import { BASE_PATH, moduleUrl } from "@/lib/site";
 import PLACES_GROUND from "@/lib/valheim/places-ground.json";
 import ROOMS_GROUND from "@/lib/valheim/rooms-ground.json";
+// The whole of generator.json: the browser decodes every number the generator
+// returns for the map with it (place kinds, camp rooms, measures).
 import {
   type CampRoom,
   decodeCamp,
   decodeMeasures,
   decodePlaces,
-  moduleUrl,
   type Place,
 } from "@/lib/valheim/generator";
 import { placeIcon } from "@/lib/valheim/icons";
+// The whole of generator.json, through the palette: the browser colours every
+// tile with the kinds and the trees' palette.
 import {
-  CAMP_BUILDING,
+  CAMP_LAYER,
   mapPalette,
   overlays,
-  PLACE_BUILDING,
+  PLACE_LAYER,
 } from "@/lib/valheim/palette";
 import { BIOME_KEYS, type PlaceGroup } from "@/lib/valheim/places";
 
@@ -48,7 +51,7 @@ const LOOT_GROUPS = ["dungeons", "resources"];
 // The camps the Valheim generator lays out room by room: the Fuling villages,
 // the Draugr villages and the farms (whose rooms may hold beehives), the Deep
 // North villages.
-const CAMP_KEYS = Object.keys(CAMP_BUILDING);
+const CAMP_KEYS = Object.keys(CAMP_LAYER);
 
 // A picture's size in metres and where the place's origin sits in it, from its
 // left and bottom edges (the Valheim generator's renders).
@@ -240,8 +243,9 @@ export function useValheimMap(
   // game builds them, rendered from above by the Valheim generator, laid under
   // their pins at true size; unturned, since a seed does not fix a place's turn.
   // The Fuling, Draugr and Deep North villages and the farms, whose rooms the
-  // seed does lay out, are drawn room by room on the buildings layer; the
-  // Charred Fortresses whole, on that layer too.
+  // seed does lay out, are drawn room by room: the first three on the
+  // buildings layer, the Deep North villages on a layer of their own; the
+  // Charred Fortresses whole, on a layer of their own too.
   const ground = useMemo<Ground[]>(() => {
     if (!current) {
       return [];
@@ -249,7 +253,7 @@ export function useValheimMap(
     const places = current.places
       .filter(
         (p) =>
-          PLACES_EXTENTS[p.key] && !hidden.has(PLACE_BUILDING[p.key] ?? p.key),
+          PLACES_EXTENTS[p.key] && (PLACE_LAYER[p.key] || !hidden.has(p.key)),
       )
       .map((p) => {
         const e = PLACES_EXTENTS[p.key];
@@ -258,30 +262,27 @@ export function useValheimMap(
           x: p.x,
           y: p.y,
           ...span(e),
-          // The start and the Forge are always drawn; a fortress is on the
-          // buildings layer; the rest follow their layer.
-          layer: PLACE_BUILDING[p.key]
-            ? "buildings"
-            : p.group === "start"
-              ? undefined
-              : p.group,
+          // The start and the Forge are always drawn; a fortress is on its
+          // own layer; the rest follow their layer.
+          layer:
+            PLACE_LAYER[p.key] ?? (p.group === "start" ? undefined : p.group),
         };
       });
     // Each camp room by room, turned as the camp lays it out.
     const rooms =
       camps && camps.seed === current.seed
         ? camps.rooms
-            .filter(
-              (r) =>
-                ROOMS_EXTENTS[r.prefab] && !hidden.has(CAMP_BUILDING[r.camp]),
-            )
+            .filter((r) => {
+              const kind = CAMP_LAYER[r.camp].kind;
+              return ROOMS_EXTENTS[r.prefab] && !(kind && hidden.has(kind));
+            })
             .map((r) => ({
               url: `${BASE_PATH}/places/rooms/${r.prefab}.png`,
               x: r.x,
               y: r.y,
               ...span(ROOMS_EXTENTS[r.prefab]),
               angle: r.yaw,
-              layer: "buildings",
+              layer: CAMP_LAYER[r.camp].layer,
             }))
         : [];
     return [...places, ...rooms];

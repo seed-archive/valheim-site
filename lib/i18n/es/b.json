@@ -259,13 +259,10 @@
       },
       "head": {
         "item": "Objeto",
-        "stats": "Estadísticas",
-        "recipe": "Receta",
-        "upgrades": "Cada mejora"
+        "stats": "Estadísticas"
       },
       "upgrade": {
         "each": "Cada paso: {gains}",
-        "step": "Calidad {quality}, nivel {level}:",
         "armor": "Armadura +{value}",
         "durability": "Resistencia +{value}",
         "block": "Poder de bloqueo +{value}",
@@ -335,6 +332,7 @@
         "quality": "Calidad hasta {value}",
         "set": "Conjunto de {value}"
       },
+      "stationLevel": "{station}, nivel {level}",
       "noStation": "A mano",
       "season": "Solo {from}–{to}"
     },
@@ -505,15 +503,6 @@
       }
     },
     "forgeName": {
-      "meta": {
-        "title": "La Forja del Potencial sin destruir tu objeto: cuántas copias necesita tu personaje en Valheim — Seed Archive",
-        "description": "Elige un objeto para la Forja del Potencial y mira cuántas copias de repuesto e ídolos hacen falta para llevar un objeto al nivel 10, y qué intentos lo destruyen, para tu personaje."
-      },
-      "title": "Nidavellir",
-      "subtitle": "En la mitología nórdica, Nidavellir es el hogar de los enanos, donde los hermanos Sindri y Brokkr forjaron Mjölnir, el martillo de Thor. Aquí es el lugar donde planear cómo tu personaje mejora un objeto sin perderlo.",
-      "question": "¿Cómo mejoro un objeto en la Forja del Potencial sin que se destruya?",
-      "answer": "Deja que los destrozos caigan en copias de repuesto. Un intento pertenece al paso al que apunta, no a la copia que lo hace, así que sube con varias copias a la vez: elige el objeto y, con la fecha de creación de tu personaje, mira cuántas copias e ídolos cuesta un objeto en la cima y qué intentos lo destruyen.",
-      "guide": "Qué va a la forja, qué cuesta un intento y qué lo decide está en la guía <link>Forja del Potencial</link>.",
       "idol": "Ídolo",
       "item": "Objeto",
       "stepLevel": "{from} → {to}",
@@ -528,18 +517,7 @@
       "show": "Mostrar",
       "showing": "Calculando…",
       "up": "Sube",
-      "broken": "Se destruye",
-      "where": "<b>Dónde encontrar la hora.</b> Inicia Valheim con la opción de lanzamiento <b>-console</b> (en Steam: Propiedades del juego, Opciones de lanzamiento), entra en un mundo con el personaje, pulsa <b>F5</b> y escribe <b>stats</b>. La línea Created da la fecha y la hora al segundo: pon las mismas abajo. Es la hora del reloj de tu ordenador, así que la escalera vale en el ordenador donde juega el personaje. ¿Sin consola? Deja la hora vacía: el método es el mismo, solo se desconoce la cuenta.",
-      "how": {
-        "title": "Cómo subir la escalera",
-        "make": "Haz las copias y mejora cada una hasta su último nivel en su estación.",
-        "chest": "Pon las copias, los ídolos y los ingredientes de la receta en un cofre; el personaje de la forja los saca y pasa junto a la estación del objeto.",
-        "climb": "En la forja, cada copia intenta el primer paso una vez: las tachadas se destruyen, las marcadas suben.",
-        "next": "Cada copia que subió intenta el paso siguiente. El último paso deja un objeto en la cima.",
-        "cheapest": "Cada personaje tiene su propia escalera: crea unos cuantos, consulta cada uno y sube con la más barata.",
-        "why": "Un intento pertenece a su paso, no a la copia, así que una copia de repuesto debe estar donde empieza el paso: una copia de nivel 1 nunca se lleva un intento de 6 → 7.",
-        "steps": "Todo el camino está en la sección de la guía <steps>¿Cómo mejoro un objeto sin que se destruya?</steps>; los ingredientes, en la <catalog>Base de datos</catalog>."
-      }
+      "broken": "Se destruye"
     },
     "materials": {
       "meta": {
@@ -579,10 +557,12 @@
       "hives": "<b>Cuántas colmenas necesita un fermentador:</b> una base de hidromiel pide {honey} de miel, una colmena hace una miel cada {hive, plural, one {{hive} segundo} other {{hive} segundos}}, y un fermentador transforma una base cada {ferment, plural, one {{ferment} segundo} other {{ferment} segundos}}, así que un fermentador que nunca está parado necesita {honey} × {hive} ÷ {ferment} = {hives, plural, one {# colmena} other {# colmenas}}.",
       "head": {
         "mead": "Hidromiel",
-        "effect": "Qué hace"
+        "effect": "Qué hace",
+        "base": "Base, en el Caldero de aguamiel"
       },
       "lasts": "Dura {minutes} min",
-      "lastsSeconds": "Dura {seconds} s"
+      "lastsSeconds": "Dura {seconds} s",
+      "makes": "{count, plural, other {El fermentador hace #}}"
     }
   }
 }

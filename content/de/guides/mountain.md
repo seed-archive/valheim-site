@@ -64,6 +64,12 @@ Fast immer. Moders Altar verlangt {{moderEggs, plural, one {# Drachenei} other {
 
 Ein Ei ist zu schwer, um zwei auf einmal zu tragen, und kein Portal nimmt es, also wird jede dieser Strecken hin und zurück mit einem Ei gegangen. Finde zuerst den Altar, dann hol die Eier aus den Nestern, die ihm am nächsten liegen, das fernste davon in der Regel {{moderNestM}} m entfernt. Die [Seed-Karte](/tools/map) zeigt die Nester um deinen eigenen Altar.
 
+## Welche Flecken verbirgt das Gebirge?
+
+Hier und da macht das Spiel aus einem Stück Gebirge einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen; die letzte Spalte sagt, wie oft Moders Altar in einem steht.
+
+Figure: subbiomes
+
 ## Wo steht Moders Altar?
 
 Dort, wo ihr Vegvisir ihn zeigt, hoch oben auf ihrem eigenen Gebirge: in der Regel {{moderAltitudeM}} m über dem Meer und {{altarShoreModer}} m von der Küste, an der dein Boot wartet.

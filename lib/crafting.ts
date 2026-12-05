@@ -22,7 +22,8 @@ export type ItemRow = [
 // craft gives; the ingredients as pairs of item and amount (null where the
 // game does not say, a converter's fuel loaded per batch); the station or the
 // tool; the station that must stand near (−1 for none); the station's level
-// (0 for none).
+// (0 for none); 1 when any one of the ingredients makes it (the game's
+// `m_requireOnlyOneIngredient`: any fish at the food preparation table), else 0.
 export type RecipeRow = [
   out: number,
   n: number,
@@ -30,6 +31,7 @@ export type RecipeRow = [
   at: number,
   near: number,
   level: number,
+  oneOf: number,
 ];
 
 export type CraftData = {
@@ -45,11 +47,15 @@ export type CraftData = {
 const NONE = -1;
 
 const recipeOf = (row: RecipeRow, key: (i: number) => string): Recipe => {
-  const [out, n, ins, at, near, level] = row;
-  const parts: Recipe["in"] = [];
+  const [out, n, ins, at, near, level, oneOf] = row;
+  const options: Recipe["in"][number]["any"] = [];
   for (let i = 0; i < ins.length; i += 2) {
-    parts.push({ any: [{ item: key(ins[i] as number), n: ins[i + 1] }] });
+    options.push({ item: key(ins[i] as number), n: ins[i + 1] });
   }
+  // One ingredient of several choices, or one ingredient a choice.
+  const parts: Recipe["in"] = oneOf
+    ? [{ any: options }]
+    : options.map((o) => ({ any: [o] }));
   return {
     out: [{ item: key(out), n }],
     in: parts,

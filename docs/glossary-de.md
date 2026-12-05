@@ -404,7 +404,7 @@ prose («auf „Albtraum“», «mit „Keine Karte“»).
 |---|---|---|
 | Seed Archive | Seed Archive | site (a name, never translated) |
 | Valheim | Valheim | site |
-| Nidavellir | Nidavellir | site |
+| the calculator (of the Forge of Potential guide) | der Rechner | site |
 | Home | Startseite | site |
 | Database (the menu item, was Catalog until 2026-11-24) | Datenbank | site |
 | Guides | Guides | site (the word German players use) |
@@ -524,7 +524,6 @@ reader (a group of players in a multiplayer world may be «ihr» only inside a s
   «{m} m», «{v} m/s», «{n} min». Percent also takes a no-break space in German: «{v} %», «{pct} %».
 - An ordinal is a number with a point: «die 10. Welt», «Stufe 3».
 - ß and umlauts always (Floß, Bärenhöhle, Jötnar); never ss, ae, oe, ue.
-- A page's bold question and the guides list's line for that page use the same German words.
 
 ## 5. Plurals
 

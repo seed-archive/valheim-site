@@ -1,3 +1,4 @@
+import type { MapLayer } from "@/lib/world";
 import generator from "./generator.json";
 // The colours of the Valheim map: the generator's tile is one byte a pixel,
 // `class · 16 + light`, and these palettes turn the bytes into RGBA.
@@ -252,28 +253,22 @@ export const KINDS: Record<string, Kind[]> = {
     { mark: 4, key: "birch" },
     { mark: 5, key: "oak" },
   ],
-  // Drawn from the game's models, room by room for a camp (the owner,
-  // 2026-11-19); the Deep North villages and the Charred Fortresses since
-  // 2026-11-29 (the owner), a fortress as one picture.
-  buildings: [
-    { building: "fulingVillages" },
-    { building: "draugrVillages" },
-    { building: "northVillages" },
-    { building: "charredFortresses" },
-  ],
+  // Drawn from the game's models, room by room (the owner, 2026-11-19).
+  buildings: [{ building: "fulingVillages" }, { building: "draugrVillages" }],
 };
 
-// The building kind each camp's rooms are switched with, by the camp's place key.
-export const CAMP_BUILDING: Record<string, string> = {
-  fulingVillage: "fulingVillages",
-  draugrVillage: "draugrVillages",
-  abandonedFarm: "draugrVillages",
-  northVillage: "northVillages",
+// The camps drawn room by room, by the camp's place key: the layer their rooms
+// are on and, where that layer holds several, the switch under it.
+export const CAMP_LAYER: Record<string, { layer: MapLayer; kind?: string }> = {
+  fulingVillage: { layer: "buildings", kind: "fulingVillages" },
+  draugrVillage: { layer: "buildings", kind: "draugrVillages" },
+  abandonedFarm: { layer: "buildings", kind: "draugrVillages" },
+  northVillage: { layer: "northVillages" },
 };
 
-// The building kind each place drawn whole on the buildings layer is switched
-// with, by the place's key; its pin stays on its own layer.
-export const PLACE_BUILDING: Record<string, string> = {
+// The places drawn whole on a layer of their own, by the place's key; the pin
+// stays on its group's layer.
+export const PLACE_LAYER: Record<string, MapLayer> = {
   fortress: "charredFortresses",
 };
 

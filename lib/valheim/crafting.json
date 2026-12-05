@@ -2164,6 +2164,10 @@
       "tool": "Hammer",
       "uses": [
         {
+          "use": "health",
+          "value": 3000.0
+        },
+        {
           "use": "siege"
         }
       ],
@@ -4257,7 +4261,18 @@
       "tool": "Hammer",
       "uses": [
         {
+          "slots": 18,
+          "use": "storage"
+        },
+        {
+          "empty": 6.8,
+          "full": 5.0,
+          "uphill": 2.1,
           "use": "cart"
+        },
+        {
+          "use": "health",
+          "value": 500.0
         }
       ],
       "vehicle": "cart"
@@ -4501,6 +4516,10 @@
       "station": "Workbench",
       "tool": "Hammer",
       "uses": [
+        {
+          "use": "health",
+          "value": 3000.0
+        },
         {
           "use": "siege"
         }
@@ -5933,7 +5952,17 @@
       "tool": "Hammer",
       "uses": [
         {
+          "slots": 32,
+          "use": "storage"
+        },
+        {
+          "oars": 2.5,
+          "sail": 8.6,
           "use": "ship"
+        },
+        {
+          "use": "health",
+          "value": 3000.0
         }
       ],
       "vehicle": "ship"
@@ -9294,7 +9323,17 @@
       "tool": "Hammer",
       "uses": [
         {
+          "slots": 4,
+          "use": "storage"
+        },
+        {
+          "oars": 3.2,
+          "sail": 7.2,
           "use": "ship"
+        },
+        {
+          "use": "health",
+          "value": 500.0
         }
       ],
       "vehicle": "ship"
@@ -9767,7 +9806,17 @@
       "tool": "Hammer",
       "uses": [
         {
+          "slots": 18,
+          "use": "storage"
+        },
+        {
+          "oars": 3.2,
+          "sail": 9.4,
           "use": "ship"
+        },
+        {
+          "use": "health",
+          "value": 1000.0
         }
       ],
       "vehicle": "ship"
@@ -10668,7 +10717,13 @@
       "tool": "Hammer",
       "uses": [
         {
+          "oars": 1.6,
+          "sail": 3.0,
           "use": "ship"
+        },
+        {
+          "use": "health",
+          "value": 300.0
         }
       ],
       "vehicle": "ship"
@@ -39572,6 +39627,7 @@
       "maxQuality": 1,
       "mead": null,
       "name": "Raw Fish",
+      "oneOf": true,
       "over": null,
       "page": null,
       "resources": [

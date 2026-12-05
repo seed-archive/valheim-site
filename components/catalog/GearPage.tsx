@@ -16,8 +16,8 @@ import {
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { Product, Recipes } from "@/components/catalog/Crafting";
-import { CraftingBook } from "@/components/catalog/CraftingBook";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
+import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
@@ -103,12 +103,9 @@ type Stats = {
 };
 const statsOf = (g: Gear) => (g.stats ?? {}) as Stats;
 
-// One upgrade step as the Valheim generator writes it: the quality it reaches,
-// the station level it needs, what it adds over the quality before, and what
-// it costs.
+// One upgrade step as the Valheim generator writes it: what it adds over the
+// quality before (its level and cost stand on Tools → Recipes).
 type Step = {
-  quality: number;
-  level: number;
   gains: {
     damage?: Record<string, number>;
     armor?: number;
@@ -116,7 +113,6 @@ type Step = {
     block?: number;
     deflection?: number;
   };
-  resources: { key: string; name: string; amount: number }[];
 };
 // What an item of its line gives over the one before it.
 type Over = {
@@ -245,49 +241,17 @@ function gains(s: Step, { t, list }: Words) {
   ]);
 }
 
-// An item's upgrades, short enough for a phone (the owner, 2026-11-19): what
-// a step adds is the same at every step (the Valheim generator's gains), so
-// it stands once; then each step with only its station level and materials.
-function upgrades(g: Gear, name: GameName, w: Words) {
-  const { t, list } = w;
+// What each upgrade step adds, once: the same at every step (the Valheim
+// generator's gains; the owner, 2026-11-19). An item with no upgrades says
+// nothing.
+function upgradeGains(g: Gear, w: Words) {
   const steps = g.upgrades as Step[];
-  // No upgrades: a dash, as the piece pages show nothing.
-  if (steps.length === 0) {
-    return "—";
-  }
-  const each = gains(steps[0], w);
-  return (
-    <>
-      {each && (
-        <Typography
-          variant="body2"
-          component="span"
-          sx={{ display: "block", mb: 0.5 }}
-        >
-          {t("upgrade.each", { gains: each })}
-        </Typography>
-      )}
-      {steps.map((s) => (
-        <Typography
-          key={s.quality}
-          variant="body2"
-          component="span"
-          sx={{ display: "block" }}
-        >
-          <Box component="span" sx={{ fontWeight: 500 }}>
-            {t("upgrade.step", { quality: s.quality, level: s.level })}
-          </Box>{" "}
-          <Box component="span" sx={{ color: "text.secondary" }}>
-            {list(
-              s.resources.map((r) =>
-                r.amount > 1 ? `${name(r.name)} × ${r.amount}` : name(r.name),
-              ),
-            )}
-          </Box>
-        </Typography>
-      ))}
-    </>
-  );
+  const each = steps.length > 0 ? gains(steps[0], w) : "";
+  return each ? (
+    <Box component="span" sx={{ display: "block", mt: 1 }}>
+      {w.t("upgrade.each", { gains: each })}
+    </Box>
+  ) : null;
 }
 
 // What an item of its line (a tool line, or its kind of weapon) gives over the
@@ -519,9 +483,6 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
   // takes the room the other columns can spare (the owner, 2026-11-23: it
   // stretched the rows tall).
   const casts = rows.some((g) => (g as { casts?: unknown }).casts);
-  const width = casts
-    ? { item: "16%", stats: "34%", recipe: "28%" }
-    : { item: "20%", stats: "17%", recipe: "33%" };
   const colour = (g: Gear, stat?: string, value?: number) => {
     if (stat === "movement" && value !== undefined) {
       const usual = USUAL_SPEED.get(g.group) ?? 0;
@@ -547,26 +508,13 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
       <Table size="small" sx={{ tableLayout: { md: "fixed" } }}>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ width: { md: width.item } }}>
+            <TableCell sx={{ width: { md: "30%" } }}>
               {t("head.item")}
             </TableCell>
             <TableCell
-              sx={{
-                width: { md: width.stats },
-                minWidth: casts ? { xs: 240, md: "auto" } : undefined,
-              }}
+              sx={{ minWidth: casts ? { xs: 240, md: "auto" } : undefined }}
             >
               {t("head.stats")}
-            </TableCell>
-            <TableCell
-              sx={{ width: { md: width.recipe }, minWidth: { xs: 240, md: 0 } }}
-            >
-              {t("head.recipe")}
-            </TableCell>
-            {/* On a phone the table scrolls sideways; the upgrades keep a
-                readable width rather than a column of single words. */}
-            <TableCell sx={{ minWidth: { xs: 240, md: "auto" } }}>
-              {t("head.upgrades")}
             </TableCell>
           </TableRow>
         </TableHead>
@@ -575,24 +523,22 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
             <TableRow
               key={g.key}
               id={g.key.toLowerCase()}
-              data-search={searchText(
-                name(g.name),
-                kindOf(g, w),
-                g.station && name(g.station),
-                ...g.resources.map((r) => name(r.name)),
-              )}
+              data-search={searchText(name(g.name), kindOf(g, w))}
             >
               <TableCell>
-                <Product item={g.key} count={g.amount} />
-                <Typography
-                  component="span"
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{ display: "block" }}
-                >
-                  {kindOf(g, w)}
-                  {g.season ? `. ${seasonNote(g.season, w.intl)}` : ""}
-                </Typography>
+                <ItemIcon item={g.key} amount={count(g.amount)}>
+                  {name(g.name)}
+                  <Typography
+                    component="span"
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ display: "block" }}
+                  >
+                    {kindOf(g, w)}
+                    {g.season ? `. ${seasonNote(g.season, w.intl)}` : ""}
+                  </Typography>
+                  <RecipeLink item={g.key} station={g.station} />
+                </ItemIcon>
               </TableCell>
               <TableCell>
                 {lines(g, w).map((l, i) => (
@@ -607,11 +553,8 @@ function gearTable(list: Gear[], name: GameName, w: Words) {
                 {overLine(g, name, w)}
                 {castLines(g, name, w)}
                 {effectLines(g, name, w)}
+                {upgradeGains(g, w)}
               </TableCell>
-              <TableCell>
-                <Recipes item={g.key} />
-              </TableCell>
-              <TableCell>{upgrades(g, name, w)}</TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -651,14 +594,12 @@ export async function GearPage(props: {
         </Typography>
         {props.before}
         <Typography sx={{ mb: 2 }}>{w.t("colours")}</Typography>
-        <CraftingBook rows={list.map((g) => g.key)}>
-          <TableSearch>
-            <BiomeSections
-              list={list}
-              table={(rows) => gearTable(rows, name, w)}
-            />
-          </TableSearch>
-        </CraftingBook>
+        <TableSearch>
+          <BiomeSections
+            list={list}
+            table={(rows) => gearTable(rows, name, w)}
+          />
+        </TableSearch>
       </Container>
       <ArchiveFooter />
     </>

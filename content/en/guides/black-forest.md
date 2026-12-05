@@ -74,6 +74,12 @@ Carrots and mead. The cultivator, a bronze tool, turns the forest's wild carrot 
 
 Somewhere in a Black Forest, the raven says, and he can say no more: nothing in the world points to the trader. You meet him while you comb the forest, or you do not. The coins from the Burial Chambers are for him, and the first thing they buy is Megingjord, the belt that lets you carry far more; the rest of his goods are on [What to buy from the traders](/catalog/traders).
 
+## What patches hide in the Black Forest?
+
+Here and there the game turns a stretch of the Black Forest into a patch of its own, with its own creatures or plants; the last column is how often the Elder's altar stands in one.
+
+Figure: subbiomes
+
 ## Where is the Elder's altar?
 
 Where his Vegvísir shows it, and on {{homeElderOnLand}}% of seeds on your home's own land, a walk with no water in it. On the other seeds the Karve comes first.

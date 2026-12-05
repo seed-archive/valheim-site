@@ -272,8 +272,9 @@
         "storage": "Almacenamiento, casillas: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal que deja pasar el metal",
-        "ship": "Barco",
-        "cart": "Carro",
+        "ship": "Barco: {sail, number} m/s a toda vela con el viento de popa, {oars, number} m/s a remo",
+        "cart": "Carro: corriendo lo arrastras a {empty, number} m/s vacío, a {full, number} m/s con la carga llena de mineral y a {uphill, number} m/s así cargado cuesta arriba por una pendiente de 10°",
+        "health": "Salud {value}",
         "map": "Comparte el mapa",
         "seat": "Asiento",
         "display": "Muestra un objeto",
@@ -443,6 +444,125 @@
       "group": {
         "moulds": "Un molde",
         "ancientItems": "Un objeto antiguo para la Forja del Potencial"
+      }
+    },
+    "subBiomes": {
+      "head": {
+        "name": "Subbioma",
+        "what": "Qué trae",
+        "share": "Junto al altar"
+      },
+      "share": "{n}%",
+      "never": "nunca",
+      "name": {
+        "mushroom": "Claro de setas",
+        "lantern": "Arboleda de faroles",
+        "menhir": "Campo de menhires",
+        "dark": "Praderas oscuras",
+        "peaceful": "Praderas tranquilas",
+        "dandelion": "Praderas de dientes de león",
+        "raspberry": "Praderas de frambuesas",
+        "smalltree": "Bosque joven",
+        "birch": "Praderas de abedules",
+        "greyling": "Praderas de enanillogrises",
+        "troll": "Bosque de troles",
+        "root": "Bosque de raíces",
+        "ruin": "Bosque en ruinas",
+        "rock": "Bosque rocoso",
+        "pinetree": "Pinar",
+        "blueberry": "Bosque de arándanos",
+        "kalhygge": "Tala",
+        "thistle": "Claro de cardos",
+        "bones": "Osario",
+        "hut": "Pantano de chozas",
+        "bog": "Ciénaga",
+        "bat": "Pantano de murciélagos",
+        "abomination": "Pantano de abominaciones",
+        "statue": "Pantano de estatuas",
+        "wolf": "Montaña de lobos",
+        "drake": "Montaña de dracos",
+        "fortress": "Montaña de fortalezas",
+        "lox": "Llanuras de lueys",
+        "goblin": "Llanuras de fulings",
+        "death": "Llanuras muertas",
+        "rockless": "Tierras nubladas abiertas",
+        "trees": "Arboleda de Yggdrasil",
+        "swords": "Campo de batalla de gigantes",
+        "hare": "Tierras nubladas de liebres",
+        "broodSwarm": "Enjambre de prole"
+      },
+      "what": {
+        "mushroom": "Setas para recoger.",
+        "lantern": "Faroles erguidos como los del Norte profundo.",
+        "menhir": "Piedras erguidas, y entre ellas se alzan Esqueletos.",
+        "dark": "Draugr, Draugr Elite y una aldea de draugr.",
+        "peaceful": "Jabalíes y Ciervos, algunos blancos, y luciérnagas; sin Grisucios, Esqueletos, draugr, Nixes ni Troles.",
+        "dandelion": "Dientes de león para recoger.",
+        "raspberry": "Arbustos de frambuesas.",
+        "smalltree": "Hayas jóvenes, arbustos y tocones en lugar de árboles altos, y Nixes junto al agua.",
+        "birch": "Abedules, hayas, robles y Ciervos.",
+        "greyling": "Una horda de Enanillogrises.",
+        "troll": "Troles.",
+        "root": "Raíces y Grisucios Brutos al acecho; sin Esqueletos.",
+        "ruin": "Muros en ruinas y una torre de piedra.",
+        "rock": "Rocas y abetos pequeños en lugar de los abetos y pinos altos.",
+        "pinetree": "Pinos en lugar de los abetos.",
+        "blueberry": "Arbustos de arándanos.",
+        "kalhygge": "Tocones donde se talaron los árboles.",
+        "thistle": "Cardos para recoger.",
+        "bones": "Huesos gigantes y Esqueletos venenosos.",
+        "hut": "Chozas del pantano sobre pasarelas de madera, y Espíritus.",
+        "bog": "Abominaciones entre árboles muertos y estatuas malignas.",
+        "bat": "Murciélagos.",
+        "abomination": "Abominaciones.",
+        "statue": "Estatuas malignas y Esqueletos.",
+        "wolf": "Lobos entre abetos; sin Dracos ni Esqueletos.",
+        "drake": "Dracos; sin Lobos ni Esqueletos.",
+        "fortress": "Una torre de piedra en ruinas, Esqueletos y Gólems de piedra.",
+        "lox": "Lueys, y ningún Fuling.",
+        "goblin": "Fulings y sus aldeas.",
+        "death": "Muersquitos, pozos de brea y costillas de Luey.",
+        "rockless": "Brotes de Yggdrasil en lugar de los acantilados y las rocas.",
+        "trees": "Brotes y raíces de Yggdrasil.",
+        "swords": "Las espadas y los yelmos de gigantes caídos.",
+        "hare": "Liebres.",
+        "broodSwarm": "Enjambres de Prole de Buscador."
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Recetas: fabricación y cocina en Valheim — Seed Archive",
+        "description": "Todas las recetas en dos páginas: fabricación en el banco de trabajo, forjas, fundiciones y mesas, y cocina en el caldero, fogones, horno y barril."
+      },
+      "crafting": {
+        "meta": {
+          "title": "Recetas de fabricación por estación: banco, forja, fundición en Valheim — Seed Archive",
+          "description": "Todas las recetas de fabricación, estación por estación: lo que fabrica cada banco, forja, fundición y mesa, los ingredientes, el nivel y cada mejora."
+        },
+        "title": "Fabricación",
+        "question": "¿Qué puedo fabricar en esta estación?",
+        "answer": "Elige una estación: cada objeto y pieza que fabrica, con sus ingredientes, el nivel de estación que pide y lo que cuesta cada mejora."
+      },
+      "cooking": {
+        "meta": {
+          "title": "Recetas de cocina por estación: caldero, horno, barril en Valheim — Seed Archive",
+          "description": "Todas las recetas de cocina, estación por estación: lo que hacen el caldero, los fogones, el horno de piedra, el barril de fermentación y la mesa de preparación."
+        },
+        "title": "Cocina",
+        "question": "¿Qué puedo fabricar en esta estación?",
+        "answer": "Elige una estación: cada plato, hidromiel y cebo que hace, con sus ingredientes."
+      },
+      "station": "Estación",
+      "want": "Qué quieres fabricar",
+      "clear": "Borrar",
+      "noStation": "A mano",
+      "open": "Receta",
+      "close": "Cerrar",
+      "level": "Nivel de estación {level}",
+      "step": "Calidad {quality} en el nivel {level}: {cost}",
+      "head": {
+        "result": "Objeto",
+        "ingredients": "Ingredientes"
       }
     },
     "craftTree": {
@@ -655,7 +775,7 @@
       },
       "title": "Barcos y carros",
       "question": "¿Qué barco construir?",
-      "lead": "La balsa, el Karve, el Barco vikingo o el Drakkar, el carro y las armas de asedio: lo que necesita cada uno para construirse, por bioma."
+      "lead": "El Barco vikingo navega más rápido y el Drakkar carga más y aguanta más; la balsa y el Karve te llevan al otro lado al principio. Lo rápido que va cada uno a vela y a remo, su bodega, su salud y lo que necesita para construirse, por bioma, con el carro y las armas de asedio."
     }
   }
 }

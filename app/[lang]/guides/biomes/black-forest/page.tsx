@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { MarkdownGuide } from "@/components/guides/MarkdownGuide";
+import { SubBiomeTable } from "@/components/guides/SubBiomeTable";
 import { readGuide } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import CRAFTING from "@/lib/valheim/crafting.json";
@@ -97,6 +98,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlackForestPage() {
   return (
-    <MarkdownGuide guide={await guide()} crumb="archive.guideBlackForest" />
+    <MarkdownGuide
+      guide={await guide()}
+      crumb="archive.guideBlackForest"
+      figures={{ subbiomes: <SubBiomeTable boss="theElder" /> }}
+    />
   );
 }

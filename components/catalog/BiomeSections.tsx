@@ -4,12 +4,16 @@ import type { ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 import { AnchorHeading } from "@/components/catalog/AnchorHeading";
+import { count, ItemIcon } from "@/components/catalog/ItemIcon";
+import { RowLink } from "@/components/catalog/RowLink";
+import { SellNote } from "@/components/catalog/SellNote";
+import type { GameName } from "@/lib/i18n/game-names";
 import { serverIntl, type ServerIntl } from "@/lib/i18n/server";
 import { RUN_ORDER } from "@/lib/valheim/run-order";
 import crafting from "@/lib/valheim/crafting.json";
 
 // What the crafting page and the build pieces page share: the biomes in the
-// run's order and the biome sections.
+// run's order, a material with its sources, and the biome sections.
 
 // The biomes in the run's order: an item belongs to the earliest biome where
 // all it takes can be had (the Valheim generator's home biome). What has no
@@ -51,6 +55,28 @@ export function seasonNote(
     from: day(s.start),
     to: day(s.end),
   });
+}
+
+type Resource = { key: string; name: string; amount: number };
+
+// One material: its icon, its name (a link to its own recipe when it has one,
+// otherwise to the materials catalogue, which says where it comes from) and
+// the amount on its slot's badge when more than one is needed (the owner,
+// 2026-11-17: no "× 1", no upgrade amounts, no "from" a creature). Its name in
+// the page's language.
+export function material(r: Resource, name: GameName) {
+  if (r.amount <= 0) {
+    return null;
+  }
+  // One material a line: the icons stand in one column.
+  return (
+    <Box key={r.key}>
+      <ItemIcon item={r.key} amount={count(r.amount)}>
+        <RowLink item={r.key}>{name(r.name)}</RowLink>
+        <SellNote item={r.key} />
+      </ItemIcon>
+    </Box>
+  );
 }
 
 // The biomes that hold something, each a section with its anchor

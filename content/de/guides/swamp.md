@@ -91,6 +91,12 @@ Eine Monstrosität erhebt sich aus tiefem Sumpfboden, wenn du ihn zum ersten Mal
 
 In einem Sumpfland, und nichts führt zu ihr. Sie steht auf {{swampWitch}} % der Seeds im eigenen Sumpfland von Knochenwanst, also triffst du sie, während du es durchkämmst, oder eben nicht. Was sie verkauft, steht unter [Was du bei den Händlern kaufst](/catalog/traders).
 
+## Welche Flecken verbirgt das Sumpfland?
+
+Hier und da macht das Spiel aus einem Stück Sumpfland einen eigenen Flecken mit eigenen Kreaturen oder Pflanzen; die letzte Spalte sagt, wie oft der Altar von Knochenwanst in einem steht.
+
+Figure: subbiomes
+
 ## Wo ist der Altar von Knochenwanst?
 
 Dort, wo sein Vegvisir ihn zeigt, tief im Sumpfland. Der Altar verlangt {{witheredBones, plural, one {# Verwitterten Knochen} other {# Verwitterte Knochen}}}.

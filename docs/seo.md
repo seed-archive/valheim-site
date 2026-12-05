@@ -17,9 +17,8 @@ page's hreflang and canonical come from `lib/alternates.ts`.
 | Seed map             | `/tools/map`                 | the world map of a seed, computed in the visitor's browser (was "Map" in the menu and footer until 2026-11-24) |
 | How good is my seed? | `/tools/how-good-is-my-seed` | a seed's measures set against the seed scan                |
 | Best seeds           | `/tools/best-seeds`          | the best seeds by the seed rating, each biome's score in a column to sort by (2026-11-23) |
-| Nidavellir           | `/tools/nidavellir`          | an idol, an item and, optionally, a character's creation time (the game's `stats` command): the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone (2026-11-23, rebuilt 2026-11-30; was Forge at `/tools/forge`, never released: named after the dwarves' Nidavellir, where Mjölnir was forged, so its title differs from the guide's) |
 | Wind                 | `/tools/wind`                | where the wind comes from, hour by hour, a week at a time over 52 weeks, the same in every world (2026-11-23, was the guide `/guides/basics/wind`) |
-| Forge of Potential   | `/guides/basics/forge-of-potential` | what goes to the forge, what a try takes, why a name decides it, the way with a fresh character (Basics; at `/guides/forge-of-potential` until 2026-11-24) |
+| Forge of Potential   | `/guides/basics/forge-of-potential` | where the forge stands, what goes to it, what a try takes, the odds, what decides a try, the way with a fresh character, and the calculator (its figure `ladder`): an idol, an item and, optionally, a character's creation time (the game's `stats` command) give the ladder of spare copies to level 10, how many copies and idols one item at the top takes and every try in order; without the time, the way alone. `/tools/nidavellir`, the calculator's own page until 2026-12-05, answers 308 to the guide |
 | Guides               | `/guides`                    | the guides' index, the menu item's word in the header links it (the shared header, 2026-11-30)       |
 | Database             | `/database`                  | the database's index (the menu item Catalog, at `/catalog`, until 2026-11-24; «Справочник» in Russian, «Base de datos», «Datenbank»): its groups, each linking its own page, and every page in a sentence |
 | Database groups      | `/database/{world,gear,food,materials,base}` | a contents page a group of the menu: World, Gear, Food and drink, Materials, Your base (2026-11-24) |
@@ -42,7 +41,9 @@ the breadcrumbs come from it (`trailOf`, `components/PageTrail.tsx`'s `crumb`), 
 `siteMenu` turns it into the shared package's menu (`@seed-archive/ui/menu`) in the page's language: the header
 (`components/archive/ArchiveBar.tsx`, the package's `SiteHeader`) and every index page (`MenuIndex`, the package's
 `SectionIndex`: the breadcrumbs, the entry's name as the `<h1>`, then each group as a linked heading and each page
-in its sentence) are built from it. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
+as its name, a bold link on a line of its own, with its `line` below as its description) are built from it. A `line`
+is a description that stands alone (the portal's `docs/seo.md` → An index line): it starts with a capital, reads as
+one whole phrase, holds no question, colon or tag, is 160 characters or fewer, and does not repeat the page's name. `test/menu.test.ts` holds every entry to a page of the section and a message. The database's groups and their slugs: World `world`, Gear `gear`, Food and drink
 `food`, Materials `materials`, Your base `base`. Every old address answers 308 in one hop to the new one, the
 language kept, or to `/en/…` without one (`MOVED` in `next.config.ts`): `/catalog/<kind>` →
 `/database/<group>/<kind>`, `/catalog` → `/database`, `/guides/farming` → `/guides/basics/farming`,
@@ -88,12 +89,12 @@ section). To be checked against search suggestions and Search Console once the s
 | `/tools/map` | valheim seed map (this page alone) | valheim world map; boss altar locations; trader locations |
 | `/tools/how-good-is-my-seed` | valheim seed checker (2026-11-24; was best valheim seed) | best valheim seed; good starting seed |
 | `/tools/craft-tree` | valheim progression | what to craft first; valheim crafting order |
+| `/tools/recipes` | valheim recipes | valheim forge recipes; valheim workbench recipes; what can I make at the cauldron |
 | `/tools/best-seeds` | best valheim seeds | seed list; good seed to start |
 | `/database/gear/staffs` | valheim staffs | what does each staff do; dead raiser; staff of protection; eitr cost |
 | `/guides/basics/taming` | valheim taming | how to tame a lox; asksvin saddle; breeding |
 | `/tools/wind` | valheim wind | wind direction; sailing; moder power |
-| `/tools/nidavellir` | valheim forge of potential without breaking | upgrade without breaking; refinement; idol |
-| `/guides/basics/forge-of-potential` | valheim forge of potential | upgrade past level 4; idols; break chance |
+| `/guides/basics/forge-of-potential` | valheim forge of potential (Search Console, 2026-12-05: its chances and odds, where to find it) | forge of potential without breaking; calculator; upgrade past the last level; idols; refinement |
 | `/guides` | valheim guides | valheim walkthrough |
 | a-speedrunners-start (was a-good-start until 2026-11-21) | valheim speedrun seed | starting island; best seed for a speedrun |
 | speedrun | valheim speedrun | speedrun route; speedrun seed |
@@ -125,9 +126,7 @@ player's question and holds the page's primary query ("What to break for silver,
 - the home page and the seed map lead with the game's name, since their queries do: "Valheim guide: what the game
   never tells you", "Valheim seed map: bosses, traders, crypts and ore";
 - the two indexes reached by breadcrumbs say "for Valheim": "Tools for Valheim: seed map, seed rating, craft tree,
-  wind", "Guides for Valheim: biomes, basics and challenge runs";
-- Nidavellir's title names the forge, not the tool: "Forge of Potential without breaking: what your character can
-  raise in Valheim".
+  wind", "Guides for Valheim: biomes, basics and challenge runs".
 
 ## The links
 
@@ -135,10 +134,8 @@ player's question and holds the page's primary query ("What to break for silver,
   (`/credits` on the portal).
 - **Tools and guides.** How good is my seed? ↔ a-speedrunners-start, speedrun, how-much-metal and reverse-run;
   the seed map ↔ a-speedrunners-start, where-to-build, reverse-run and every biome whose places it shows; the craft tree ↔ speedrun;
-  Nidavellir ↔ forge-of-potential (the tool links the guide twice: the lead, and the steps' section
-  `#how-do-i-raise-an-item-without-breaking-it`; the guide links the tool where the creation time decides and in
-  its steps), Nidavellir → the database (`/database`, the recipes' ingredients; each item in its table links its
-  row), forge-of-potential → `/bugs` (the Helmet of the Protector) and
+  forge-of-potential holds its calculator on the page and names it "the calculator" below or above, never by a
+  link to itself; forge-of-potential → `/bugs` (the Helmet of the Protector) and
   the seed map. The idols' rows in the materials catalogue link forge-of-potential. Best seeds ↔ How good is my
   seed? (each links the other in its lead), a-speedrunners-start → Best seeds. Wind ← the bosses page (Moder's
   power), the Mountain chapter and Speedrun.
@@ -245,6 +242,7 @@ the bosses' "two ways"):
 | /tools/how-good-is-my-seed | valheim seed checker | Seed checker: how good is my seed in Valheim | Seed checker: type a seed and get a score from 0 to 100 for how near its boss altars, traders, crypts, copper and silver lie, biome by biome. |
 | /tools/best-seeds | best valheim seeds | Best seeds in Valheim, rated biome by biome | The best seeds we have rated, each biome scored from 0 to 100: sort by the biome you care about and open any seed on the map. |
 | /tools/craft-tree | valheim progression | Progression tree: what your crafting costs in Valheim | A progression tree, biome by biome: switch on the gear and stations you will make and get the wood, ore and every raw material they take. |
+| /tools/recipes | valheim recipes | Recipes by station: workbench, forge, cauldron in Valheim | Every recipe, a station at a time: what each workbench, forge, cauldron and table makes, the ingredients, the station level and each upgrade's cost. |
 | /tools/nidavellir | valheim forge of potential without breaking | Forge of Potential without breaking: pick a name in Valheim | keep |
 | /tools/wind | valheim wind | Wind direction, hour by hour, for every world in Valheim | Wind direction is set by the world's clock, not the seed: see which way it blows at any hour of the year and pick the hour to cross under sail. |
 | /bugs | valheim same seed different dungeon | Bugs: why one seed gives different crypts in Valheim | keep |

@@ -16,23 +16,17 @@ import {
   searchText,
   seasonNote,
 } from "@/components/catalog/BiomeSections";
-import { Product, Recipes } from "@/components/catalog/Crafting";
-import { CraftingBook } from "@/components/catalog/CraftingBook";
+import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
-import crafting from "@/lib/valheim/crafting.json";
+import { PIECES, type Piece } from "@/lib/valheim/stations";
 
 // The page's words, `pages.buildPieces.<id>`.
 const words = (intl: ServerIntl) => (id: string, values?: Values) =>
   intl.format(`pages.buildPieces.${id}`, values);
-
-type Piece = (typeof crafting.building)[number];
-
-// The hammer's own modes, which the game lists among its pieces but build
-// nothing (the repair mode).
-const HAMMER_MODES = ["piece_repair"];
 
 // One use of a piece as the Valheim generator writes it: its key and the
 // numbers its words fill in.
@@ -45,6 +39,13 @@ type Use = {
   conversions?: { fromName: string; toName: string }[];
   fuel?: string | null;
   material?: string;
+  // A ship's speeds, m/s: under full sail with the wind astern, at the oars.
+  sail?: number;
+  oars?: number;
+  // A cart's speeds at a run, m/s: empty, full of ore, so loaded up a slope.
+  empty?: number;
+  full?: number;
+  uphill?: number;
 };
 
 // What a use names: a converter's conversions, each "a into b", as a list in
@@ -64,21 +65,25 @@ const itemsOf = (u: Use, name: GameName, intl: ServerIntl) =>
       ? name(u.items)
       : "";
 
-// What a piece is for, one use a line.
-const uses = (b: Piece, name: GameName, intl: ServerIntl) => {
+// What a piece is for, one use a line, with its numbers and names: the cell
+// shows these lines and the row's search reads the same.
+const useLines = (b: Piece, name: GameName, intl: ServerIntl) => {
   const t = words(intl);
-  return (b.uses as Use[]).map((u) => (
-    <Box key={u.use} component="span" sx={{ display: "block" }}>
-      {t(`use.${u.use}`, {
-        value: u.value ?? "",
-        slots: u.slots ?? "",
-        station: u.station ? name(u.station) : "",
-        items: itemsOf(u, name, intl),
-        fuel: u.fuel ? name(u.fuel) : "",
-        material: u.material ? t(`material.${u.material}`) : "",
-      })}
-    </Box>
-  ));
+  return (b.uses as Use[]).map((u) =>
+    t(`use.${u.use}`, {
+      value: u.value ?? "",
+      slots: u.slots ?? "",
+      station: u.station ? name(u.station) : "",
+      items: itemsOf(u, name, intl),
+      fuel: u.fuel ? name(u.fuel) : "",
+      material: u.material ? t(`material.${u.material}`) : "",
+      sail: u.sail ?? "",
+      oars: u.oars ?? "",
+      empty: u.empty ?? "",
+      full: u.full ?? "",
+      uphill: u.uphill ?? "",
+    }),
+  );
 };
 
 function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
@@ -91,55 +96,57 @@ function pieceTable(list: Piece[], name: GameName, intl: ServerIntl) {
       <Table size="small" sx={{ tableLayout: { md: "fixed" } }}>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ width: { md: "28%" } }}>
+            <TableCell sx={{ width: { md: "35%" } }}>
               {t("head.piece")}
             </TableCell>
-            <TableCell sx={{ width: { md: "28%" } }}>
-              {t("head.uses")}
-            </TableCell>
-            <TableCell sx={{ minWidth: { xs: 240, md: 0 } }}>
-              {intl.format("pages.crafting.head.recipe")}
-            </TableCell>
+            <TableCell>{t("head.uses")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((b) => (
-            <TableRow
-              key={b.key}
-              id={b.key.toLowerCase()}
-              data-search={searchText(
-                name(b.name),
-                name(b.tool),
-                b.station && name(b.station),
-                ...(b.uses as Use[]).map((u) => t(`use.${u.use}`)),
-                ...b.resources.map((r) => name(r.name)),
-              )}
-            >
-              <TableCell>
-                <Product item={b.key} />
-                {b.season || intl.has(note(b.key)) ? (
-                  <Typography
-                    component="span"
-                    variant="caption"
-                    color="text.secondary"
-                    sx={{ display: "block" }}
-                  >
-                    {/* The note that tells twins apart, then the season. */}
-                    {[
-                      intl.has(note(b.key)) ? intl.format(note(b.key)) : null,
-                      b.season ? seasonNote(b.season, intl) : null,
-                    ]
-                      .filter(Boolean)
-                      .join(". ")}
-                  </Typography>
-                ) : null}
-              </TableCell>
-              <TableCell>{b.uses.length ? uses(b, name, intl) : "—"}</TableCell>
-              <TableCell>
-                <Recipes item={b.key} />
-              </TableCell>
-            </TableRow>
-          ))}
+          {rows.map((b) => {
+            const lines = useLines(b, name, intl);
+            return (
+              <TableRow
+                key={b.key}
+                id={b.key.toLowerCase()}
+                data-search={searchText(name(b.name), ...lines)}
+              >
+                <TableCell>
+                  <ItemIcon item={b.key}>
+                    {name(b.name)}
+                    {b.season || intl.has(note(b.key)) ? (
+                      <Typography
+                        component="span"
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ display: "block" }}
+                      >
+                        {/* The note that tells twins apart, then the season. */}
+                        {[
+                          intl.has(note(b.key))
+                            ? intl.format(note(b.key))
+                            : null,
+                          b.season ? seasonNote(b.season, intl) : null,
+                        ]
+                          .filter(Boolean)
+                          .join(". ")}
+                      </Typography>
+                    ) : null}
+                    <RecipeLink item={b.key} station={b.station} />
+                  </ItemIcon>
+                </TableCell>
+                <TableCell>
+                  {lines.length
+                    ? lines.map((line, i) => (
+                        <Box key={i} component="span" sx={{ display: "block" }}>
+                          {line}
+                        </Box>
+                      ))
+                    : "—"}
+                </TableCell>
+              </TableRow>
+            );
+          })}
         </TableBody>
       </Table>
     </TableContainer>
@@ -157,9 +164,7 @@ export async function PiecePage(props: {
   const name = await gameNames();
   const intl = await serverIntl();
   const own = (id: string) => intl.format(`pages.${props.words}.${id}`);
-  const list = crafting.building.filter(
-    (b) => b.page === props.page && !HAMMER_MODES.includes(b.key),
-  );
+  const list = PIECES.filter((b) => b.page === props.page);
   return (
     <>
       <ArchiveBar />
@@ -175,14 +180,12 @@ export async function PiecePage(props: {
         <Typography sx={{ mb: 2 }}>
           <b>{own("question")}</b> {own("lead")}
         </Typography>
-        <CraftingBook rows={list.map((b) => b.key)}>
-          <TableSearch>
-            <BiomeSections
-              list={list}
-              table={(rows) => pieceTable(rows, name, intl)}
-            />
-          </TableSearch>
-        </CraftingBook>
+        <TableSearch>
+          <BiomeSections
+            list={list}
+            table={(rows) => pieceTable(rows, name, intl)}
+          />
+        </TableSearch>
       </Container>
       <ArchiveFooter />
     </>

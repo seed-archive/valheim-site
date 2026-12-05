@@ -7,6 +7,8 @@
     "crafting": {
       "amount": "{unit, select, kg {{n} kg} kgs {{n} kg/s} nutrition {{n} nutrition} other {×{n}}}",
       "oneOf": "One of",
+      "result": "Result",
+      "ingredients": "Ingredients",
       "kept": "Not used up",
       "material": "Changes the product",
       "byproducts": "On the way you also get",
@@ -17,6 +19,8 @@
       "seconds": "{seconds} s",
       "work": "{work} work",
       "rawTotal": "What you gather",
+      "short": "Short",
+      "full": "Full",
       "tree": "Crafting steps",
       "madeBy": "Made from",
       "usedIn": "Goes into",
@@ -54,7 +58,9 @@
     "language": "Language",
     "seedRating": "How good is my seed?",
     "craftTree": "Craft tree",
-    "forgeName": "Nidavellir",
+    "recipes": "Recipes",
+    "recipesCrafting": "Crafting",
+    "recipesCooking": "Cooking",
     "bestSeeds": "Best seeds",
     "bugs": "Bugs",
     "guides": "Guides",
@@ -159,14 +165,15 @@
     "tools": {
       "meta": {
         "title": "Tools for Valheim: seed map, seed rating, craft tree, wind — Seed Archive",
-        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, read the wind for any hour, and see what your character can raise at the forge."
+        "description": "See a seed's whole world, rate it, count the wood and ore your build takes, and read the wind for any hour."
       },
-      "map": "<b>How do I see the world of a seed?</b> Type it into the <link>Seed map</link>.",
-      "seedRating": "<b>Is my seed any good?</b> Type it into <link>How good is my seed?</link> and see how its starting island, boss altars, traders and dungeons rank against other worlds.",
-      "craftTree": "<b>How much wood and ore does my run need?</b> Switch on what you will build in the <link>Craft tree</link>.",
-      "forgeName": "<b>How do I raise an item at the Forge of Potential without breaking it?</b> Count the spare copies it takes at <link>Nidavellir</link>.",
-      "wind": "<b>Which way does the wind blow?</b> The same in every world: see any hour of the year in the <link>Wind</link> tool.",
-      "bestSeeds": "<b>Which seed should I start?</b> Pick one of the <link>Best seeds</link>, sorted by the score or by the biome you care about."
+      "map": "Type a seed and see its whole world, with every boss, trader, dungeon and vein of ore in its place.",
+      "seedRating": "How a seed's starting island, boss altars, traders and dungeons rank against other worlds, as a score from 0 to 100.",
+      "craftTree": "Switch on what you will build and see how much wood and ore the run takes.",
+      "recipesCrafting": "What each workbench, forge, smelter and table makes, with every ingredient and upgrade cost.",
+      "recipesCooking": "What the cauldron, cooking stations, oven, fermenter and prep table make, and from what.",
+      "wind": "Where the wind comes from at any hour of the year, the same in every world.",
+      "bestSeeds": "The highest-rated worlds, sorted by the score or by the biome you care about."
     },
     "bestSeeds": {
       "meta": {
@@ -226,15 +233,6 @@
       }
     },
     "forgeName": {
-      "meta": {
-        "title": "Forge of Potential without breaking: what your character can raise in Valheim — Seed Archive",
-        "description": "Pick an item for the Forge of Potential and see how many spare copies and idols one item at level 10 takes, and which tries break, for your character."
-      },
-      "title": "Nidavellir",
-      "subtitle": "In Norse myth, Nidavellir is the home of the dwarves, where the brothers Sindri and Brokkr forged Thor's hammer Mjölnir. Here it is the place to plan how your character forges an item without losing it.",
-      "question": "How do I raise an item at the Forge of Potential without breaking it?",
-      "answer": "Let the breaks fall on spare copies. A try belongs to the step it aims at, not to the copy that makes it, so climb with several copies at once: pick the item, and with your character's creation time see how many copies and idols one item at the top takes, and which tries break.",
-      "guide": "What goes to the forge, what a try takes and what decides it are in the guide <link>Forge of Potential</link>.",
       "created": "Created",
       "createdError": "Set the date and the time to the second, as stats shows them",
       "createdOptional": "Optional: without it you get the way, not the count",
@@ -249,17 +247,125 @@
       "show": "Show",
       "showing": "Working…",
       "up": "Raises",
-      "broken": "Breaks",
-      "where": "<b>Where to find the time.</b> Start Valheim with the launch option <b>-console</b> (in Steam: the game's Properties, Launch options), enter a world with the character, press <b>F5</b> and type <b>stats</b>. The line Created gives the date and the time to the second: set the same below. It is the time on your computer's clock, so the ladder holds on the computer the character plays on. No console? Leave the time empty: the way is the same, only the count is unknown.",
-      "how": {
-        "title": "How to climb the ladder",
-        "make": "Make the copies, each raised to its last level at its station.",
-        "chest": "Put the copies, the idols and the recipe's ingredients in a chest; the forge character takes them out and walks past the item's station.",
-        "climb": "At the forge, every copy tries the first step once: the crossed ones break, the ticked ones rise.",
-        "next": "Every copy that rose tries the next step. The last step leaves one item at the top.",
-        "cheapest": "Each character has its own ladder: make a few, look each up, climb with the cheapest.",
-        "why": "A try belongs to its step, not to the copy, so a spare must stand where the step starts: a copy at level 1 never takes a try of 6 → 7.",
-        "steps": "The whole way is in the guide's section <steps>How do I raise an item without breaking it?</steps>; the ingredients are in the <catalog>Database</catalog>."
+      "broken": "Breaks"
+    },
+    "subBiomes": {
+      "head": {
+        "name": "Sub-biome",
+        "what": "What it brings",
+        "share": "By the altar"
+      },
+      "share": "{n}%",
+      "never": "never",
+      "name": {
+        "mushroom": "Mushroom patch",
+        "lantern": "Lantern grove",
+        "menhir": "Menhir field",
+        "dark": "Dark meadows",
+        "peaceful": "Peaceful meadows",
+        "dandelion": "Dandelion meadows",
+        "raspberry": "Raspberry meadows",
+        "smalltree": "Young wood",
+        "birch": "Birch meadows",
+        "greyling": "Greyling meadows",
+        "troll": "Troll forest",
+        "root": "Root forest",
+        "ruin": "Ruined forest",
+        "rock": "Rocky forest",
+        "pinetree": "Pine forest",
+        "blueberry": "Blueberry forest",
+        "kalhygge": "Felled forest",
+        "thistle": "Thistle patch",
+        "bones": "Boneyard",
+        "hut": "Hut swamp",
+        "bog": "Bog",
+        "bat": "Bat swamp",
+        "abomination": "Abomination swamp",
+        "statue": "Statue swamp",
+        "wolf": "Wolf mountain",
+        "drake": "Drake mountain",
+        "fortress": "Fortress mountain",
+        "lox": "Lox plains",
+        "goblin": "Fuling plains",
+        "death": "Dead plains",
+        "rockless": "Open mistlands",
+        "trees": "Yggdrasil grove",
+        "swords": "Giants' battlefield",
+        "hare": "Hare mistlands",
+        "broodSwarm": "Brood swarm"
+      },
+      "what": {
+        "mushroom": "Mushrooms to pick.",
+        "lantern": "Standing lanterns like those of the Deep North.",
+        "menhir": "Standing stones, and Skeletons rise among them.",
+        "dark": "Draugr and Draugr Elites, and a Draugr village.",
+        "peaceful": "Boars and Deer, white ones among them, and fireflies; no Greydwarfs, Skeletons, Draugr, Necks or Trolls.",
+        "dandelion": "Dandelions to pick.",
+        "raspberry": "Raspberry bushes.",
+        "smalltree": "Young beeches, bushes and stumps in place of tall trees, and Necks by the water.",
+        "birch": "Birches, beeches and oaks, and Deer.",
+        "greyling": "A horde of Greylings.",
+        "troll": "Trolls.",
+        "root": "Roots and Greydwarf Brutes lying in wait; no Skeletons.",
+        "ruin": "Ruined walls and a stone tower.",
+        "rock": "Rocks and small firs in place of the tall firs and pines.",
+        "pinetree": "Pines in place of the firs.",
+        "blueberry": "Blueberry bushes.",
+        "kalhygge": "Stumps where the trees were felled.",
+        "thistle": "Thistle to pick.",
+        "bones": "Giant bones, and poison Skeletons.",
+        "hut": "Swamp huts on wooden walkways, and Wraiths.",
+        "bog": "Abominations among dead trees and evil statues.",
+        "bat": "Bats.",
+        "abomination": "Abominations.",
+        "statue": "Evil statues, and Skeletons.",
+        "wolf": "Wolves among firs; no Drakes or Skeletons.",
+        "drake": "Drakes; no Wolves or Skeletons.",
+        "fortress": "A ruined stone tower, Skeletons and Stone Golems.",
+        "lox": "Lox, and no Fulings.",
+        "goblin": "Fulings and their villages.",
+        "death": "Deathsquitos, tar pits and Lox ribs.",
+        "rockless": "Yggdrasil shoots in place of the cliffs and rocks.",
+        "trees": "Yggdrasil shoots and roots.",
+        "swords": "The swords and helmets of fallen giants.",
+        "hare": "Hares.",
+        "broodSwarm": "Swarms of Seeker Broods."
+      }
+    },
+    "recipes": {
+      "meta": {
+        "title": "Recipes: crafting and cooking in Valheim — Seed Archive",
+        "description": "Every recipe on two pages: crafting at the workbench, forges, smelters and tables, and cooking at the cauldron, cooking stations, oven and fermenter."
+      },
+      "crafting": {
+        "meta": {
+          "title": "Crafting recipes by station: workbench, forge, smelter in Valheim — Seed Archive",
+          "description": "Every crafting recipe, a station at a time: what each workbench, forge, smelter and table makes, the ingredients, the station level and each upgrade's cost."
+        },
+        "title": "Crafting",
+        "question": "What can I make at this station?",
+        "answer": "Pick a station: every item and piece it makes, with what goes in, the station level it needs and what each upgrade costs."
+      },
+      "cooking": {
+        "meta": {
+          "title": "Cooking recipes by station: cauldron, oven, fermenter in Valheim — Seed Archive",
+          "description": "Every cooking recipe, a station at a time: what the cauldron, the cooking stations, the oven, the fermenter and the prep table make, and from what."
+        },
+        "title": "Cooking",
+        "question": "What can I make at this station?",
+        "answer": "Pick a station: every dish, mead and bait it makes, with what goes in."
+      },
+      "station": "Station",
+      "want": "What you want to make",
+      "clear": "Clear",
+      "noStation": "By hand",
+      "open": "Recipe",
+      "close": "Close",
+      "level": "Station level {level}",
+      "step": "Quality {quality} at level {level}: {cost}",
+      "head": {
+        "result": "Item",
+        "ingredients": "Ingredients"
       }
     },
     "craftTree": {
@@ -421,6 +527,8 @@
         "dungeons": "Dungeons",
         "resources": "Resources",
         "buildings": "Buildings",
+        "northVillages": "Deep North villages",
+        "charredFortresses": "Charred Fortresses",
         "relief": "Contours",
         "trees": "Trees",
         "ore": "Ore",
@@ -631,6 +739,8 @@
         "dungeons": "Burial Chambers, Sunken Crypts, troll caves, Infested Mines",
         "resources": "Tar pits, Fuling villages with their barley, flax and totems, drake nests (one egg each), beehives, ancient roots and berries",
         "buildings": "Fuling villages, Draugr villages and farms, seen from above (zoom in)",
+        "northVillages": "The Deep North villages, house by house, seen from above (zoom in)",
+        "charredFortresses": "The Ashlands' Charred Fortresses, seen from above (zoom in)",
         "relief": "Contour lines, every 50 m",
         "trees": "Every tree, drawn as in the game (zoom in)",
         "ore": "What a pickaxe mines: silver, swamp iron, copper, tin, obsidian, giants' remains, Leviathans (zoom in)",
@@ -646,8 +756,6 @@
       "legend": {
         "fulingVillages": "Fuling villages",
         "draugrVillages": "Draugr villages and farms",
-        "northVillages": "Deep North villages",
-        "charredFortresses": "Charred Fortresses",
         "silver": "Silver",
         "iron": "Swamp iron",
         "copper": "Copper",
@@ -897,8 +1005,9 @@
         "storage": "Storage, slots: {slots}",
         "portal": "Portal",
         "portalMetal": "Portal that lets metal through",
-        "ship": "Ship",
-        "cart": "Cart",
+        "ship": "Ship: {sail, number} m/s under full sail with the wind astern, {oars, number} m/s at the oars",
+        "cart": "Cart: at a run you pull it at {empty, number} m/s empty, {full, number} m/s with its hold full of ore, {uphill, number} m/s so loaded up a 10° slope",
+        "health": "Health {value}",
         "map": "Shares the map",
         "seat": "Seat",
         "display": "Shows an item",
@@ -1065,10 +1174,12 @@
       "hives": "<b>How many beehives a fermenter needs:</b> a mead base takes {honey} honey, a hive makes one honey every {hive, plural, one {{hive} second} other {{hive} seconds}}, and a fermenter turns a base every {ferment, plural, one {{ferment} second} other {{ferment} seconds}}, so one fermenter that never stands idle takes {honey} × {hive} ÷ {ferment} = {hives, plural, one {# hive} other {# hives}}.",
       "head": {
         "mead": "Mead",
-        "effect": "What it does"
+        "effect": "What it does",
+        "base": "Base, at the mead ketill"
       },
       "lasts": "Lasts {minutes} min",
-      "lastsSeconds": "Lasts {seconds} s"
+      "lastsSeconds": "Lasts {seconds} s",
+      "makes": "{count, plural, other {The fermenter makes #}}"
     },
     "stations": {
       "meta": {
@@ -1122,7 +1233,7 @@
       },
       "title": "Ships and carts",
       "question": "Which ship to build?",
-      "lead": "The raft, the Karve, the Longship or the Drakkar, the cart and the siege engines: what each takes to build, by biome."
+      "lead": "The Longship sails fastest and the Drakkar carries most and lasts longest; the raft and the Karve get you across early. How fast each sails and rows, its hold, its health and what it takes to build, by biome, with the cart and the siege engines."
     },
     "otherPieces": {
       "meta": {
@@ -1191,13 +1302,10 @@
       },
       "head": {
         "item": "Item",
-        "stats": "Stats",
-        "recipe": "Recipe",
-        "upgrades": "Each upgrade"
+        "stats": "Stats"
       },
       "upgrade": {
         "each": "Each step: {gains}",
-        "step": "Quality {quality}, level {level}:",
         "armor": "Armour +{value}",
         "durability": "Durability +{value}",
         "block": "Block armour +{value}",
@@ -1267,6 +1375,7 @@
         "quality": "Quality up to {value}",
         "set": "Set of {value}"
       },
+      "stationLevel": "{station}, level {level}",
       "noStation": "By hand",
       "season": "Only {from}–{to}"
     },
@@ -1457,49 +1566,49 @@
       },
       "middleHalf": "Middle half",
       "spreadLegend": "The dark mark and the bold number: as a rule. The bar and the brackets: the middle half of seeds.",
-      "meadows": "<b>How do I explore the Meadows?</b> <link>Meadows</link>: a home on the shore, the first gear from boar and deer, the bees of the old houses, and Eikthyr's antlers.",
-      "blackForest": "<b>How do I explore the Black Forest?</b> <link>Black Forest</link>: copper and cores at its edge until you wear bronze or troll hide armour, then its towers, chambers and nests on the way to the Elder.",
-      "bosses": "<b>How do I kill each boss?</b> <link>How to kill each boss</link>: the hardest-hitting weapon you can make by then, the way round a straight fight, and the power its trophy gives.",
-      "traders": "<b>What to buy from the traders?</b> <link>What to buy from the traders</link>: everything Haldor, Hildir and the Bog Witch sell, and what each item is for.",
-      "deepNorth": "<b>How do I explore the Deep North?</b> <link>Deep North</link>: a camp in a village by Kall's altar, Bloodgold from the petrified trolls, the keys that open the Mörkhalla, the blood from the south, and Kall phase by phase.",
-      "swamp": "<b>How do I explore the Swamp?</b> <link>Swamp</link>: a camp on dry ground, the first iron from the nearest Sunken Crypt, then every crypt, the Abominations' roots and Bonemass.",
-      "mountain": "<b>How do I explore the Mountain?</b> <link>Mountain</link>: a climb on frost mead, the first silver into a wolf fur cape, then the drake nests and Moder.",
-      "plains": "<b>How do I explore the Plains?</b> <link>Plains</link>: a walled base by the sea, the smallest Fuling village for barley, flax and black metal, then the totems and Yagluth.",
-      "mistlands": "<b>How do I explore the Mistlands?</b> <link>Mistlands</link>: the Dvergr as allies, the Infested Mines for cores and the Sealbreaker, a Dvergr Extractor for sap, and the Queen.",
-      "ashlands": "<b>How do I explore the Ashlands?</b> <link>Ashlands</link>: the Drakkar over the burning sea, a roofed foothold, the stone portal that carries metal, and the Charred Fortresses for Fader's bells.",
-      "damage": "<b>What hurts each creature?</b> <link>Damage types</link>: the weapon kind to bring against every creature and boss, and the resistance to wear against what it deals.",
-      "weapons": "<b>Which weapon to use?</b> <link>Weapons</link>: swords, axes, maces, knives, spears, atgeirs and fists by biome, what each is for and its damage.",
-      "bows": "<b>Which bow and which arrows?</b> <link>Bows, crossbows and arrows</link>: why the arrow sets the damage type, and every bow, bolt and bomb by biome.",
-      "staffs": "<b>What does each staff cast?</b> <link>Staffs</link>: what every staff fires, summons or lays on your allies, and what a cast costs in eitr and health.",
-      "armour": "<b>Which armour to wear?</b> <link>Armour</link>: helmets, chest and leg pieces, capes, shields and trinkets by biome.",
-      "toolsCatalog": "<b>Which tools to make?</b> <link>Pickaxes and tools</link>: pickaxes, the hammer, the hoe, the cultivator, saddles and fishing bait.",
-      "events": "<b>What raids my base, and when does it stop?</b> <link>Raids</link>: what opens each raid, what ends it, and who comes.",
-      "forge": "<b>Can I upgrade my gear past its last level?</b> <link>Forge of Potential</link>: where it stands, the idols, the odds, and why the answer is fixed.",
-      "otherRules": "<b>How do I play with no death, no map or no portals?</b> <link>No death, no map, no portals</link>: one thing taken from the usual game at a time, what each rule makes you plan for, and how the rules stack.",
-      "speedrunnersStart": "<b>Is this seed worth the run?</b> <link>A speedrunner's start</link>: what the starting island holds, the first loop from Eikthyr to Moder leg by leg, and the tests a seed must pass before you keep it.",
-      "speedrun": "<b>How do I speedrun to the end?</b> <link>Speedrun</link>: forge only what the next boss asks for, let monsters chop and mine for you, and sail as little as you can.",
-      "reverseRun": "<b>How do I play backwards, the Deep North first?</b> <link>Reverse run</link>: a raft north, a camp by the Winding Tunnels, and the gates that send you south for Moder and Fader.",
-      "whereToBuild": "<b>Where do I build the home I keep all game?</b> <link>Where to build your base</link>: the open sea for the boat, how far each metal lies from home, which of them sail, where a bridge spares the voyage, and what the raids make of it.",
-      "howMuchMetal": "<b>How much iron do I need?</b> <link>How much metal a run takes</link>: the iron and silver of a full kit at top quality, the least the bosses' gates ask for, and whether your seed holds it.",
-      "hardcore": "<b>What does Very hard or the Hardcore preset change?</b> <link>Hard, Very hard and Hardcore</link>: softer blows from you and harder ones from them, more stars, earlier raids, and the Hardcore death.",
-      "bossArenas": "<b>How do I build a boss arena that nothing spawns into?</b> <link>Boss arenas</link>: why walls count for nothing, the ring of fires and stations round the altar, and the nests no ring stops.",
-      "taming": "<b>How do I tame an animal?</b> <link>Taming animals</link>: who can be tamed and on what food, how to catch each one, breeding, and the three mounts.",
-      "meads": "<b>What does each mead do?</b> <link>Meads</link>: what each bottle does and for how long, and what its base costs at the mead ketill.",
-      "trophies": "<b>What is each trophy for?</b> <link>Trophies</link>: who drops it, what it goes into, and the power a boss's trophy gives at the Sacrificial Stones.",
-      "stations": "<b>What to build first?</b> <link>Crafting stations</link>: a workbench, then a forge, and every upgrade that levels them up.",
-      "woodBuilding": "<b>What does a wooden house take?</b> <link>Wood building</link>: every wall, floor, roof, beam, door and stair, and what each costs.",
-      "stoneBuilding": "<b>What does a stone house take?</b> <link>Stone building</link>: every stone, marble and grausten piece, and what each costs.",
-      "furniture": "<b>What furniture can you build?</b> <link>Furniture</link>: beds, chairs, tables, chests, banners, rugs and lights by biome.",
-      "deepNorthBuilding": "<b>What does the hammer's Deep North tab hold?</b> <link>Deep North building</link>: the roofs, walls and furniture the game keeps in a tab of their own.",
-      "ships": "<b>Which ship to build?</b> <link>Ships and carts</link>: the raft to the Drakkar, the cart and the siege engines, and what each takes.",
-      "otherPieces": "<b>What else does the hammer build?</b> <link>Other build pieces</link>: portals, fires, stacks and the training dummy.",
-      "creatures": "<b>What does each creature drop, and what is it for?</b> <link>Creatures</link>: health, weak spots, drops and the recipes they go into, by biome.",
-      "dungeons": "<b>Which creatures live where?</b> <link>Caves and dungeons</link>: who waits in each cave, dungeon and camp, and how likely on your seed.",
-      "materials": "<b>Where does it come from, and what is it for?</b> <link>Materials</link>: where to find each crafting material, and every recipe it goes into.",
-      "breakables": "<b>What is worth smashing?</b> <link>What to break</link>: the pots, gates, braziers, hangings and furniture that drop metal, hides, jute, chains, coins and moulds, and how often.",
-      "farming": "<b>How do I farm?</b> <link>Farming</link>: every crop, tree and vine the cultivator plants, what it is planted with, what it gives, how long it grows and where.",
-      "comfort": "<b>How do I raise comfort?</b> <link>Comfort</link>: the best piece of each kind, and how long Rested lasts.",
-      "food": "<b>What to eat?</b> <link>Food and feasts</link>: the best dishes for a melee fighter, an archer and a mage by each biome, and when to eat again."
+      "meadows": "A home on the shore, the first gear from boar and deer, the bees of the old houses, and Eikthyr's antlers.",
+      "blackForest": "Copper and cores at its edge until you wear bronze or troll hide armour, then its towers, chambers and nests on the way to the Elder.",
+      "bosses": "The hardest-hitting weapon you can make by then, the way round a straight fight, and the power each trophy gives.",
+      "traders": "Everything Haldor, Hildir and the Bog Witch sell, and what each item is for.",
+      "deepNorth": "A camp in a village by Kall's altar, Bloodgold from the petrified trolls, the keys to the Mörkhalla, the blood from the south, and Kall phase by phase.",
+      "swamp": "A camp on dry ground, the first iron from the nearest Sunken Crypt, then every crypt, the Abominations' roots and Bonemass.",
+      "mountain": "A climb on frost mead, the first silver into a wolf fur cape, then the drake nests and Moder.",
+      "plains": "A walled base by the sea, the smallest Fuling village for barley, flax and black metal, then the totems and Yagluth.",
+      "mistlands": "The Dvergr as allies, the Infested Mines for cores and the Sealbreaker, a Dvergr Extractor for sap, and the Queen.",
+      "ashlands": "The Drakkar over the burning sea, a roofed foothold, the stone portal that carries metal, and the Charred Fortresses for Fader's bells.",
+      "damage": "The weapon kind to bring against every creature and boss, and the resistance to wear against what it deals.",
+      "weapons": "Swords, axes, maces, knives, spears, atgeirs and fists by biome, what each is for and its damage.",
+      "bows": "Why the arrow sets the damage type, and every bow, bolt and bomb by biome.",
+      "staffs": "What every staff fires, summons or lays on your allies, and what a cast costs in eitr and health.",
+      "armour": "Helmets, chest and leg pieces, capes, shields and trinkets by biome.",
+      "toolsCatalog": "Pickaxes, the hammer, the hoe, the cultivator, saddles and fishing bait.",
+      "events": "What starts each raid on your base, what ends it, and who comes.",
+      "forge": "Where it stands, the idols, the odds of raising your gear past its last level, and why the answer is fixed.",
+      "otherRules": "One thing taken from the usual game at a time, what each rule makes you plan for, and how the rules stack.",
+      "speedrunnersStart": "What the starting island holds, the first loop from Eikthyr to Moder leg by leg, and the tests a seed must pass before you keep it.",
+      "speedrun": "Forge only what the next boss asks for, let monsters chop and mine for you, and sail as little as you can.",
+      "reverseRun": "A raft north, a camp by the Winding Tunnels, and the gates that send you south for Moder and Fader.",
+      "whereToBuild": "The open sea for the boat, how far each metal lies from home, which of them sail, where a bridge spares the voyage, and what the raids make of it.",
+      "howMuchMetal": "The iron and silver of a full kit at top quality, the least the bosses' gates ask for, and whether your seed holds it.",
+      "hardcore": "Softer blows from you and harder ones from them, more stars, earlier raids, and a death that ends the character for good.",
+      "bossArenas": "Why walls count for nothing, the ring of fires and stations round the altar, and the nests no ring stops.",
+      "taming": "Who can be tamed and on what food, how to catch each one, breeding, and the three mounts.",
+      "meads": "What each bottle does and for how long, and what its base costs at the mead ketill.",
+      "trophies": "Who drops each, what it goes into, and the power a boss's trophy gives at the Sacrificial Stones.",
+      "stations": "A workbench, then a forge, and every upgrade that levels them up.",
+      "woodBuilding": "Every wall, floor, roof, beam, door and stair, and what each costs.",
+      "stoneBuilding": "Every stone, marble and grausten piece, and what each costs.",
+      "furniture": "Beds, chairs, tables, chests, banners, rugs and lights by biome.",
+      "deepNorthBuilding": "The roofs, walls and furniture the game keeps in a hammer tab of their own.",
+      "ships": "The raft to the Drakkar, the cart and the siege engines, and what each takes.",
+      "otherPieces": "Portals, fires, stacks and the training dummy.",
+      "creatures": "Health, weak spots, drops and the recipes they go into, by biome.",
+      "dungeons": "Who waits in each cave, dungeon and camp, and how likely on your seed.",
+      "materials": "Where to find each crafting material, and every recipe it goes into.",
+      "breakables": "The pots, gates, braziers, hangings and furniture that drop metal, hides, jute, chains, coins and moulds, and how often.",
+      "farming": "Every crop, tree and vine the cultivator plants, what it is planted with, what it gives, how long it grows and where.",
+      "comfort": "The best piece of each kind, and how long Rested lasts.",
+      "food": "The best dishes for a melee fighter, an archer and a mage by each biome, and when to eat again."
     },
     "bosses": {
       "meta": {

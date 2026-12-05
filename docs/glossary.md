@@ -401,7 +401,7 @@ above stay for a single value.
 | How good is my seed? | Хорош ли мой сид? | site |
 | Best seeds | Лучшие сиды | site |
 | Craft tree | Дерево крафта | site |
-| Nidavellir | Nidavellir (Latin letters) | site |
+| the calculator (of the Forge of Potential guide) | калькулятор | site |
 | Wind | Ветер | site |
 | speedrun, speedrunner, a runner | спидран, спидранер, спидранер | site |
 | the wind ahead of your beam; on either side (of the bow) | впереди траверза; с любого борта | own (nautical) |
@@ -473,7 +473,6 @@ character. The site follows the narrator: **вы**, lower case, in every text an
 - A dash is an em dash with spaces: « — ». A range keeps the en dash without spaces, as in English: «5–10 мин».
 - ё only where the game writes it (Мёркхалла); its terms without ё keep the game's spelling (Черный лес, Лед).
   Ordinary words follow the game too: «все», «все еще», never «всё».
-- A page's bold question and the guides list's line for that page use the same Russian words.
 - "Every minute" in a plural on minutes: `=1 {Каждую минуту}` before `one {Каждую # минуту}`, so 1 reads without
   the number and 21 keeps it.
 - Numbers keep the site's format: they come from the data and `react-intl` formats them for the locale; never

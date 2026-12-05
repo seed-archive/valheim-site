@@ -64,6 +64,12 @@ Almost always. Moder's altar takes {{moderEggs}} dragon eggs, one from each drak
 
 An egg is too heavy to carry two at a time, and no portal takes it, so each of those distances is walked there and back with one egg. Find the altar first, then fetch the eggs from the nests nearest it, the farthest of them {{moderNestM}} m away as a rule. The [seed map](/tools/map) shows the nests round your own altar.
 
+## What patches hide in the Mountain?
+
+Here and there the game turns a stretch of the Mountain into a patch of its own, with its own creatures or plants; the last column is how often Moder's altar stands in one.
+
+Figure: subbiomes
+
 ## Where is Moder's altar?
 
 Where her Vegvísir shows it, high on her own Mountain: {{moderAltitudeM}} m above the sea as a rule, and {{altarShoreModer}} m from the shore where your boat waits.

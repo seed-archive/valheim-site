@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { ItemTree } from "@/components/guides/ItemTree";
 import { MarkdownGuide } from "@/components/guides/MarkdownGuide";
+import { SubBiomeTable } from "@/components/guides/SubBiomeTable";
 import { readGuide } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
 import SEED_STATS from "@/lib/valheim/seed-stats.json";
@@ -26,6 +27,7 @@ export default async function MistlandsPage() {
       figures={{
         cape: <ItemTree item="CapeFeather" />,
         hook: <ItemTree item="GrapplingHook" />,
+        subbiomes: <SubBiomeTable boss="theQueen" />,
       }}
     />
   );

@@ -82,6 +82,12 @@ No siempre, y conviene saberlo antes de instalarte junto a su altar:
 
 En el {{yagluthTotems}} % de las semillas, sus propias Llanuras tienen los {{yagluthTotemsNeed}}, y en el {{yagluthTotemsOneLand}} % se puede llegar a todos a pie sin agua de por medio; en el resto, los últimos tótems salen de otras Llanuras, por cerca que esté su altar. Cuenta los puestos y las aldeas antes de construir la granja. Por lo general, sus Llanuras tienen {{yagluthVillages, plural, one {# aldea} other {# aldeas}}}, con {{yagluthTotemsIn, plural, one {# tótem} other {# tótems}}} entre ellas; los puestos añaden su tótem cada uno, {{yagluthTowers}} por lo general.
 
+## ¿Qué rincones esconden las Llanuras?
+
+Aquí y allá el juego convierte un trozo de las Llanuras en un rincón propio, con sus propias criaturas o plantas; la última columna dice con qué frecuencia el altar de Yagluth está en uno.
+
+Figure: subbiomes
+
 ## ¿Dónde está el altar de Yagluth?
 
 En la costa que recorriste, y su Vegvísir en las piedras erguidas y las torres de piedra de las Llanuras lo confirma. En el {{yagluthVillageMid}} % de las semillas hay una aldea fuling a menos de {{campReachMidM}} m de su altar: límpiala antes de colocar los tótems, o se unirá a la pelea.

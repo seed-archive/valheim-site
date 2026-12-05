@@ -6,6 +6,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
+import type { ReactNode } from "react";
 
 import Link from "@/components/LocaleLink";
 
@@ -14,18 +15,18 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { SectionLinks } from "@/components/catalog/SectionLinks";
 import { slug } from "@/lib/slug";
 import { PageTrail } from "@/components/PageTrail";
-import { OpenItem, Product, Recipes } from "@/components/catalog/Crafting";
-import { CraftingBook } from "@/components/catalog/CraftingBook";
-import { sources, type Material } from "@/components/catalog/MaterialFacts";
-import { isMade } from "@/lib/valheim/craft-book";
+import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { RowLink } from "@/components/catalog/RowLink";
 import { MATERIAL_KINDS } from "@/lib/valheim/recipes";
 import { RUN_ORDER } from "@/lib/valheim/run-order";
 import { USED_IN } from "@/lib/valheim/used-in";
 import { SellNote } from "@/components/catalog/SellNote";
+import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
 import bosses from "@/lib/valheim/bosses.json";
 import materials from "@/lib/valheim/materials.json";
+import traders from "@/lib/valheim/traders.json";
 
 // The page's words, `pages.materials.<id>`.
 const words = (intl: ServerIntl) => (id: string, values?: Values) =>
@@ -34,6 +35,10 @@ const words = (intl: ServerIntl) => (id: string, values?: Values) =>
 // The biomes in the run's order; a material no source gives comes last.
 const BIOMES = RUN_ORDER;
 const ELSEWHERE = "elsewhere";
+
+// How many places a material names before "and more": a common one (wood,
+// stone) lies in dozens (our own choice).
+const PLACES_SHOWN = 6;
 
 const anchor = (biome: string) =>
   biome.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
@@ -50,6 +55,69 @@ const idolOf = (key: string) =>
     : /^Upgrader\d+Armor$/.test(key)
       ? "protection"
       : null;
+
+const traderName = new Map(
+  traders.traders.map((x) => [x.key, x.name ?? x.key]),
+);
+
+type Material = (typeof materials)[number];
+
+// Where a material comes from, as a list of short parts.
+function sources(m: Material, name: GameName, intl: ServerIntl) {
+  const t = words(intl);
+  const parts: ReactNode[] = [];
+  if (m.grown) {
+    parts.push(t("grown"));
+  }
+  if (m.made) {
+    parts.push(
+      <RowLink key="made" item={m.key}>
+        {t("made")}
+      </RowLink>,
+    );
+  }
+  if (m.gathered) {
+    parts.push(t("gathered"));
+  }
+  if (m.fished) {
+    parts.push(
+      <Link key="fished" href="/database/world/creatures#fishing">
+        {t("fished")}
+      </Link>,
+    );
+  }
+  // A fish's extra catch: shown, never counted for the biome (the owner: few
+  // players fish).
+  m.caughtWith.forEach((f) =>
+    parts.push(
+      <RowLink key={`with-${f.key}`} item={f.key} creature>
+        {t("caughtWith", { fish: name(f.name) })}
+      </RowLink>,
+    ),
+  );
+  m.droppedBy.forEach((c) =>
+    parts.push(
+      <RowLink key={c.key} item={c.key} creature>
+        {name(c.name)}
+      </RowLink>,
+    ),
+  );
+  m.soldBy.forEach((s) =>
+    parts.push(
+      <Link key={s} href={`/guides/basics/traders#${s.toLowerCase()}`}>
+        {name(traderName.get(s) ?? s)}
+      </Link>,
+    ),
+  );
+  const places = m.places.filter((p) => intl.has(`pages.map.places.${p}`));
+  places
+    .slice(0, PLACES_SHOWN)
+    .forEach((p) => parts.push(intl.format(`pages.map.places.${p}`)));
+  if (places.length > PLACES_SHOWN) {
+    parts.push(t("more", { count: places.length - PLACES_SHOWN }));
+  }
+  return parts.length > 0 ? intl.list(parts, "unit") : "—";
+}
 
 // The bosses, by prefab: a trophy one of them drops gives its power on the
 // start altar.
@@ -73,9 +141,7 @@ const heading = (biome: string, intl: ServerIntl) =>
 const KINDS = MATERIAL_KINDS;
 
 // A catalogue page of materials: those of `kind`, in biome sections, with
-// where each comes from, the recipe of what is made (a bar at the smelter),
-// and what it goes into, named without pictures; a click on any item opens
-// its window. Its words are `pages.<words>`.
+// where each comes from and what it goes into; its words are `pages.<words>`.
 export async function MaterialsView(props: {
   kind: keyof typeof KINDS;
   words: string;
@@ -97,8 +163,6 @@ export async function MaterialsView(props: {
       list: list.filter((m) => (m.biome ?? ELSEWHERE) === b),
     })),
   ];
-  // The recipe column, on a page where a recipe makes something.
-  const recipes = all.some((m) => isMade(m.key));
   return (
     <>
       <ArchiveBar />
@@ -128,101 +192,84 @@ export async function MaterialsView(props: {
               ))}
           </Typography>
 
-          <CraftingBook rows={all.map((m) => m.key)}>
-            {groups.map(({ biome, list }) =>
-              list.length === 0 ? null : (
-                <section key={biome}>
-                  <Typography
-                    variant="h4"
-                    component="h2"
-                    id={anchor(biome)}
-                    sx={{ mt: 6, mb: 1 }}
-                  >
-                    {heading(biome, intl)}
-                  </Typography>
-                  <TableContainer>
-                    <Table
-                      size="small"
-                      sx={{ "& td": { verticalAlign: "top" } }}
-                    >
-                      <TableHead>
-                        <TableRow>
-                          <TableCell>
-                            {t(
-                              props.kind === "trophies"
-                                ? "head.trophy"
-                                : "head.material",
-                            )}
-                          </TableCell>
-                          <TableCell>{t("head.from")}</TableCell>
-                          {recipes ? (
-                            <TableCell sx={{ minWidth: 240 }}>
-                              {intl.format("pages.crafting.head.recipe")}
-                            </TableCell>
-                          ) : null}
-                          <TableCell>{t("head.into")}</TableCell>
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {list.map((m) => {
-                          const uses = usedIn.get(m.key) ?? [];
-                          return (
-                            <TableRow key={m.key} id={m.key.toLowerCase()}>
-                              <TableCell sx={{ whiteSpace: "nowrap" }}>
-                                <Product item={m.key} />
+          {groups.map(({ biome, list }) =>
+            list.length === 0 ? null : (
+              <section key={biome}>
+                <Typography
+                  variant="h4"
+                  component="h2"
+                  id={anchor(biome)}
+                  sx={{ mt: 6, mb: 1 }}
+                >
+                  {heading(biome, intl)}
+                </Typography>
+                <TableContainer>
+                  <Table size="small" sx={{ "& td": { verticalAlign: "top" } }}>
+                    <TableHead>
+                      <TableRow>
+                        <TableCell>
+                          {t(
+                            props.kind === "trophies"
+                              ? "head.trophy"
+                              : "head.material",
+                          )}
+                        </TableCell>
+                        <TableCell>{t("head.from")}</TableCell>
+                        <TableCell>{t("head.into")}</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {list.map((m) => {
+                        const uses = usedIn.get(m.key) ?? [];
+                        return (
+                          <TableRow key={m.key} id={m.key.toLowerCase()}>
+                            <TableCell sx={{ whiteSpace: "nowrap" }}>
+                              <ItemIcon item={m.key}>
+                                {name(m.name)}
                                 <SellNote item={m.key} />
-                              </TableCell>
-                              <TableCell>
-                                {sources(m, name, intl) ?? "—"}
-                              </TableCell>
-                              {recipes ? (
-                                <TableCell>
-                                  <Recipes item={m.key} />
-                                </TableCell>
+                              </ItemIcon>
+                            </TableCell>
+                            <TableCell>{sources(m, name, intl)}</TableCell>
+                            <TableCell>
+                              {intl.list(
+                                [
+                                  ...(bossOf(m)
+                                    ? [
+                                        <Link
+                                          key="power"
+                                          href={`/guides/basics/bosses#${bossSlug(bossOf(m)!.name)}`}
+                                        >
+                                          {t("power")}
+                                        </Link>,
+                                      ]
+                                    : []),
+                                  ...uses.map((u) => (
+                                    <RowLink key={u.key} item={u.key}>
+                                      {name(u.name)}
+                                    </RowLink>
+                                  )),
+                                ],
+                                "unit",
+                              )}
+                              {idolOf(m.key) ? (
+                                <Link href="/guides/basics/forge-of-potential">
+                                  {t(`idol.${idolOf(m.key)}`)}
+                                </Link>
                               ) : null}
-                              <TableCell>
-                                {intl.list(
-                                  [
-                                    ...(bossOf(m)
-                                      ? [
-                                          <Link
-                                            key="power"
-                                            href={`/guides/basics/bosses#${bossSlug(bossOf(m)!.name)}`}
-                                          >
-                                            {t("power")}
-                                          </Link>,
-                                        ]
-                                      : []),
-                                    ...uses.map((u) => (
-                                      <OpenItem key={u.key} item={u.key}>
-                                        {name(u.name)}
-                                      </OpenItem>
-                                    )),
-                                  ],
-                                  "unit",
-                                )}
-                                {idolOf(m.key) ? (
-                                  <Link href="/guides/basics/forge-of-potential">
-                                    {t(`idol.${idolOf(m.key)}`)}
-                                  </Link>
-                                ) : null}
-                                {/* Nothing it goes into: a dash, as "Where from". */}
-                                {!bossOf(m) &&
-                                uses.length === 0 &&
-                                !idolOf(m.key)
-                                  ? "—"
-                                  : null}
-                              </TableCell>
-                            </TableRow>
-                          );
-                        })}
-                      </TableBody>
-                    </Table>
-                  </TableContainer>
-                </section>
-              ),
-            )}
-          </CraftingBook>
+                              {/* Nothing it goes into: a dash, as "Where from". */}
+                              {!bossOf(m) && uses.length === 0 && !idolOf(m.key)
+                                ? "—"
+                                : null}
+                            </TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </section>
+            ),
+          )}
         </SectionLinks>
       </Container>
       <ArchiveFooter />

@@ -1,6 +1,5 @@
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
-import Stack from "@mui/material/Stack";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -12,12 +11,9 @@ import { PageTrail } from "@/components/PageTrail";
 
 import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
-import {
-  BiomeSections,
-  searchText,
-} from "@/components/catalog/BiomeSections";
-import { Product, Recipes } from "@/components/catalog/Crafting";
-import { CraftingBook } from "@/components/catalog/CraftingBook";
+import { BiomeSections, searchText } from "@/components/catalog/BiomeSections";
+import { ItemIcon } from "@/components/catalog/ItemIcon";
+import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import { effectText, type Effect } from "@/lib/valheim/effects";
 import type { GameName } from "@/lib/i18n/game-names";
@@ -65,9 +61,7 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
             <TableCell sx={{ width: { md: "40%" } }}>
               {t("head.effect")}
             </TableCell>
-            <TableCell sx={{ minWidth: { xs: 240, md: 0 } }}>
-              {intl.format("pages.crafting.head.recipe")}
-            </TableCell>
+            <TableCell>{t("head.base")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -77,14 +71,12 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
               <TableRow
                 key={b.key}
                 id={(m?.key ?? b.key).toLowerCase()}
-                data-search={searchText(
-                  m?.name && name(m.name),
-                  name(b.name),
-                  ...b.resources.map((r) => name(r.name)),
-                )}
+                data-search={searchText(m?.name && name(m.name), name(b.name))}
               >
                 <TableCell>
-                  <Product item={m?.key ?? b.key} />
+                  <ItemIcon item={m?.key ?? b.key}>
+                    {name(m?.name ?? b.name)}
+                  </ItemIcon>
                 </TableCell>
                 <TableCell>
                   {m?.effect?.text ? (
@@ -112,12 +104,18 @@ function meadTable(list: Base[], name: GameName, intl: ServerIntl) {
                   ) : null}
                 </TableCell>
                 <TableCell>
-                  {/* The base at the mead ketill, then the bottles the
-                      fermenter makes of it. */}
-                  <Stack spacing={1}>
-                    <Recipes item={b.key} />
-                    {m ? <Recipes item={m.key} /> : null}
-                  </Stack>
+                  <ItemIcon item={b.key}>
+                    {name(b.name)}
+                    <Typography
+                      component="span"
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{ display: "block" }}
+                    >
+                      {t("makes", { count: m?.count ?? 1 })}
+                    </Typography>
+                    <RecipeLink item={b.key} station={b.station} />
+                  </ItemIcon>
                 </TableCell>
               </TableRow>
             );
@@ -158,16 +156,12 @@ export default async function MeadsPage() {
             hives: SEED_STATS.hivesFive,
           })}
         </Typography>
-        <CraftingBook
-          rows={list.flatMap((b) => [b.key, ...(b.mead ? [b.mead.key] : [])])}
-        >
-          <TableSearch>
-            <BiomeSections
-              list={list}
-              table={(rows) => meadTable(rows, name, intl)}
-            />
-          </TableSearch>
-        </CraftingBook>
+        <TableSearch>
+          <BiomeSections
+            list={list}
+            table={(rows) => meadTable(rows, name, intl)}
+          />
+        </TableSearch>
       </Container>
       <ArchiveFooter />
     </>
