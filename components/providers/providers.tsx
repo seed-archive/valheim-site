@@ -3,6 +3,7 @@
 import GlobalStyles from "@mui/material/GlobalStyles";
 import { BAR_HEIGHT } from "@seed-archive/ui/menu";
 import { Providers as SharedProviders } from "@seed-archive/ui/providers";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PropsWithChildren } from "react";
 
 import { getBrowserSupabase } from "@/lib/db/supabase.browser";
@@ -24,6 +25,11 @@ const anchors = (
   />
 );
 
+// The one client of server data for the whole app: every browser read of it is
+// a query, every write a mutation (the `react` rule → Server data). It stands
+// above the shared providers, whose sign-in queries it too.
+const queryClient = new QueryClient();
+
 // The archive's shared providers (theme, localization, notices, sign-in) with
 // this section's messages in the page's language, and its database. The
 // shared provider formats in the language it is keyed by, so the messages go
@@ -36,14 +42,16 @@ export function Providers({
   messages,
 }: PropsWithChildren<{ tag: string; messages: NestedMessages }>) {
   return (
-    <SharedProviders
-      i18n={{ [tag]: messages }}
-      defaultLanguage={tag}
-      getSupabase={getBrowserSupabase}
-      googleClientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
-    >
-      {anchors}
-      {children}
-    </SharedProviders>
+    <QueryClientProvider client={queryClient}>
+      <SharedProviders
+        i18n={{ [tag]: messages }}
+        defaultLanguage={tag}
+        getSupabase={getBrowserSupabase}
+        googleClientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}
+      >
+        {anchors}
+        {children}
+      </SharedProviders>
+    </QueryClientProvider>
   );
 }
