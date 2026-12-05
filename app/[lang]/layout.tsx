@@ -9,7 +9,13 @@ import { LanguageNotice } from "@/components/archive/LanguageNotice";
 import { Providers } from "@/components/providers/providers";
 import { alternates, SECTION_URL } from "@/lib/alternates";
 import { manrope } from "@/lib/font";
-import { INTL_LOCALE, MESSAGES, messagesLocale } from "@/lib/i18n";
+import {
+  GLOBAL_MESSAGES,
+  INTL_LOCALE,
+  MESSAGES,
+  messagesLocale,
+  pickMessages,
+} from "@/lib/i18n";
 import { PUBLISHED } from "@/lib/i18n/locales";
 import { serverIntl } from "@/lib/i18n/server";
 import { BASE_PATH, SHARED_ANALYTICS } from "@/lib/site";
@@ -60,7 +66,10 @@ export default async function RootLayout(props: LayoutProps<"/[lang]">) {
         <InitColorSchemeScript attribute="class" />
         <Providers
           tag={INTL_LOCALE[messagesLocale(lang)]}
-          messages={MESSAGES[messagesLocale(lang)]}
+          messages={pickMessages(
+            MESSAGES[messagesLocale(lang)],
+            GLOBAL_MESSAGES,
+          )}
         >
           <LanguageNotice offers={OFFERS} />
           {children}

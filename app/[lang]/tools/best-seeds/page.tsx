@@ -5,7 +5,8 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import { BestSeeds, type BestSeed } from "@/components/tools/seed/BestSeeds";
 import { PageTrail } from "@/components/PageTrail";
-import { serverIntl } from "@/lib/i18n/server";
+import { messagesOf, serverIntl } from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { pageMetadata } from "@/lib/metadata";
 import best from "@/lib/valheim/best-seeds.json";
 
@@ -35,7 +36,11 @@ export default async function BestSeedsPage() {
         <Typography variant="h3" component="h1" gutterBottom>
           {intl.format("pages.bestSeeds.title")}
         </Typography>
-        <BestSeeds blocks={best.blocks} seeds={seeds} />
+        <MessagesProvider
+          messages={await messagesOf(["pages.bestSeeds", "pages.map"])}
+        >
+          <BestSeeds blocks={best.blocks} seeds={seeds} />
+        </MessagesProvider>
       </Container>
       <ArchiveFooter />
     </>

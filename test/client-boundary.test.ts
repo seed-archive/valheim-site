@@ -6,12 +6,19 @@
 // returns with generator.json) is named here, with a comment at its import
 // that says why. The message catalogues are the intl provider's (#108).
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const ROOT = new URL("..", import.meta.url).pathname;
-const FOLDERS = ["app", "components", "lib"];
+import {
+  FILES,
+  imports,
+  isClient,
+  isCode,
+  reached,
+  ROOT,
+  text,
+} from "./imports";
 
 // Every data file of the site, but the message catalogues.
 const DATA = (dir: string): string[] =>
@@ -61,90 +68,17 @@ const PENDING: Record<string, Record<string, number>> = {
 const allowed = (file: string, data: string) =>
   (WHOLE[file] ?? []).includes(data) || data in (PENDING[file] ?? {});
 
-function sources(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const path = join(dir, e.name);
-    if (e.isDirectory()) {
-      return sources(path);
-    }
-    return /\.tsx?$/.test(e.name) ? [path] : [];
-  });
-}
-
-const FILES = FOLDERS.flatMap((f) => sources(join(ROOT, f))).map((f) =>
-  relative(ROOT, f),
-);
-const text = (file: string) => readFileSync(join(ROOT, file), "utf8");
-const isClient = (file: string) => /^\s*["']use client["']/.test(text(file));
-
-// An import that reaches the browser: its line, and the file it names inside
-// the repository. `import type` and imports of only types are erased.
-type Import = { line: number; target: string };
-
-const EXTENSIONS = ["", ".ts", ".tsx", "/index.ts", "/index.tsx"];
-
-function resolve(from: string, spec: string): string | null {
-  const base = spec.startsWith("@/")
-    ? spec.slice(2)
-    : spec.startsWith(".")
-      ? join(from, "..", spec)
-      : null;
-  if (base === null) {
-    return null;
-  }
-  const found = EXTENSIONS.map((e) => base + e).find(
-    (p) => existsSync(join(ROOT, p)) && !p.endsWith("/"),
-  );
-  return found ?? null;
-}
-
-function imports(file: string): Import[] {
-  const src = text(file);
-  const out: Import[] = [];
-  for (const m of src.matchAll(
-    /^import\s+(type\s+)?([\s\S]*?)\s*from\s+["']([^"']+)["']/gm,
-  )) {
-    const [, typeOnly, names, spec] = m;
-    const allTypes =
-      names.startsWith("{") &&
-      names
-        .slice(1, -1)
-        .split(",")
-        .map((n) => n.trim())
-        .filter(Boolean)
-        .every((n) => n.startsWith("type "));
-    const target = resolve(file, spec);
-    if (typeOnly || allTypes || target === null) {
-      continue;
-    }
-    out.push({ line: src.slice(0, m.index).split("\n").length, target });
-  }
-  return out;
-}
-
 // Whether a file is the data file or imports it, through any chain of
 // imports.
-function reaches(
-  file: string,
-  data: string,
-  seen = new Set<string>(),
-): boolean {
-  if (file === data) {
-    return true;
-  }
-  if (seen.has(file) || !/\.tsx?$/.test(file)) {
-    return false;
-  }
-  seen.add(file);
-  return imports(file).some((i) => reaches(i.target, data, seen));
-}
+const reaches = (file: string, data: string) =>
+  file === data || reached(file).has(data);
 
 // Each client file's imports of server code that reach a data file; an
 // import of another client file is checked in that file.
 function dataImports(data: string) {
   return FILES.filter(isClient).flatMap((file) =>
     imports(file)
-      .filter((i) => !(/\.tsx?$/.test(i.target) && isClient(i.target)))
+      .filter((i) => !(isCode(i.target) && isClient(i.target)))
       .filter((i) => reaches(i.target, data))
       .map((i) => ({ file, ...i })),
   );

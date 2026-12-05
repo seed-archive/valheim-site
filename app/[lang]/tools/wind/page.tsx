@@ -6,7 +6,8 @@ import { ArchiveFooter } from "@/components/archive/ArchiveFooter";
 import Link from "@/components/LocaleLink";
 import { PageTrail } from "@/components/PageTrail";
 import { WindTool } from "@/components/tools/wind/WindTool";
-import { serverIntl } from "@/lib/i18n/server";
+import { messagesOf, serverIntl } from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { pageMetadata } from "@/lib/metadata";
 import values from "@/lib/valheim/guide-values.json";
 
@@ -48,7 +49,9 @@ export default async function WindPage() {
         <Typography sx={{ mb: 3 }}>
           <b>{t("question")}</b> {t("answer")}
         </Typography>
-        <WindTool />
+        <MessagesProvider messages={await messagesOf(["pages.wind"])}>
+          <WindTool />
+        </MessagesProvider>
         <Typography sx={{ mb: 2 }}>{t("read")}</Typography>
         <Typography>
           {intl.rich("pages.wind.dead", {

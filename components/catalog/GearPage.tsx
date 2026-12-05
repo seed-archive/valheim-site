@@ -21,7 +21,13 @@ import { RecipeLink } from "@/components/catalog/RecipeLink";
 import { TableSearch } from "@/components/catalog/TableSearch";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
-import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
+import {
+  messagesOf,
+  serverIntl,
+  type ServerIntl,
+  type Values,
+} from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import crafting from "@/lib/valheim/crafting.json";
 import {
   effectText,
@@ -594,12 +600,14 @@ export async function GearPage(props: {
         </Typography>
         {props.before}
         <Typography sx={{ mb: 2 }}>{w.t("colours")}</Typography>
-        <TableSearch>
-          <BiomeSections
-            list={list}
-            table={(rows) => gearTable(rows, name, w)}
-          />
-        </TableSearch>
+        <MessagesProvider messages={await messagesOf(["pages.crafting"])}>
+          <TableSearch>
+            <BiomeSections
+              list={list}
+              table={(rows) => gearTable(rows, name, w)}
+            />
+          </TableSearch>
+        </MessagesProvider>
       </Container>
       <ArchiveFooter />
     </>
