@@ -19,9 +19,11 @@ import { FormattedMessage, useIntl } from "react-intl";
 import { MapClient } from "@seed-archive/map/client";
 import { ItemSelect } from "@seed-archive/ui/item-select";
 
+// icons.json ships whole for the calculator's own items until #117.
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { StepCell } from "@/components/guides/forge/styled";
 import { moduleUrl } from "@/lib/site";
+// Every forge item, but with two fields the calculator does not read (#118).
 import FORGE_ITEMS from "@/lib/valheim/forge-items.json";
 import { TOP_LEVEL } from "@/lib/valheim/forge";
 import { useGameName } from "@/lib/i18n/useGameName";

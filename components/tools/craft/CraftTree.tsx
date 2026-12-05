@@ -12,6 +12,7 @@ import {
 } from "react";
 import { FormattedMessage } from "react-intl";
 
+// icons.json ships whole for the tree's own items until #117.
 import { count, ItemIcon } from "@/components/catalog/ItemIcon";
 import { useGameName } from "@/lib/i18n/useGameName";
 

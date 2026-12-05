@@ -27,6 +27,9 @@ import {
   decodePlaces,
   type SeedMeasures,
 } from "@/lib/valheim/generator";
+// The whole of report.json: the rating applies every one of its rules; the
+// generator's seed-stats.json and guide-values.json ship whole for ten
+// numbers until #116.
 import { BIOMES, find, type Found } from "@/lib/valheim/strip";
 
 type SeedForm = { seed: string };

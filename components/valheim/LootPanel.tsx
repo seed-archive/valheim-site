@@ -21,12 +21,7 @@ import { useGameName } from "@/lib/i18n/useGameName";
 import { BUG_ANCHORS } from "@/components/bugs/BugsPage";
 // The whole of generator.json: the browser decodes the loot the generator
 // returns for any place the visitor opens on the map with it.
-import {
-  decodeLoot,
-  NAMES,
-  type Certainty,
-  type LootLine,
-} from "@/lib/valheim/loot";
+import { decodeLoot, type Certainty, type LootLine } from "@/lib/valheim/loot";
 
 // What a place holds, in a panel on the right of the map (a sheet from the
 // bottom on a phone): the generator's loot of that place, in three sections by
@@ -43,6 +38,8 @@ export function LootPanel(props: {
   client: MapClient | null;
   seed: string;
   place: LootPlace | null;
+  // The catalogue's English names of the loot's items, by game key.
+  names: Record<string, string>;
   onClose: () => void;
 }) {
   const intl = useIntl();
@@ -76,7 +73,7 @@ export function LootPanel(props: {
   const gameName = useGameName();
   const name = (key: string) => {
     const id = `pages.map.loot.items.${key}`;
-    const english = NAMES.get(key);
+    const english = props.names[key];
     return english !== undefined
       ? gameName(english)
       : intl.messages[id]
