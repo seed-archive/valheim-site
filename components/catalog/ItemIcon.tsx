@@ -16,10 +16,7 @@ const GROUP_OF = new Map(
   ),
 );
 
-// An item's count for its slot's badge: shown only above one, never "1" (the
-// portal's docs/crafting.md → The recipe tool, rule 5). The game's counts stay
-// under a thousand, which every language of the section writes the same way.
-export const count = (n: number) => (n > 1 ? String(n) : undefined);
+export { count } from "@/components/catalog/count";
 
 // An item's slot: its tile on its group's sheet, and the badge's amount.
 export function slotOf(item: string, amount?: string): SlotTileProps {

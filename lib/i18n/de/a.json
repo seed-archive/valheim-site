@@ -35,7 +35,9 @@
       "anyStation": "Jede Station",
       "clear": "Zurücksetzen",
       "count": "{count, plural, one {# Rezept} other {# Rezepte}}",
-      "showMore": "{count} weitere anzeigen"
+      "showMore": "{count} weitere anzeigen",
+      "failed": "Die Rezepte dieses Gegenstands wurden nicht geladen.",
+      "loading": "Rezepte werden geladen"
     },
     "title": "Seed Archive",
     "game": "Valheim",

@@ -13,6 +13,11 @@ const TABLES: Record<string, NameTable> = { ru, es, de };
 // The game's names in the page's language: `const name = await gameNames()`,
 // then `name("Troll")`. Async because the page's language is (root params).
 export async function gameNames(): Promise<GameName> {
-  const table = TABLES[await lang()];
+  return namesOf(await lang());
+}
+
+// The game's names in a language named outright (a route handler's).
+export function namesOf(locale: string): GameName {
+  const table = TABLES[locale];
   return (english) => nameIn(table, english);
 }

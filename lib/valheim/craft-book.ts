@@ -1,10 +1,30 @@
 import { lang } from "next/root-params";
+import {
+  type Book,
+  type CardSlice,
+  cardSlice,
+  type Option,
+  type Recipe,
+  sliceOf,
+} from "@seed-archive/ui/crafting/book";
 
+import {
+  BIOMES,
+  biomeOf,
+  seasonNote,
+} from "@/components/catalog/BiomeSections";
 import type { CraftData, ItemRow, RecipeRow } from "@/lib/crafting";
 import { localePath } from "@/lib/i18n/locales";
-import { gameNames } from "@/lib/i18n/names";
-import { serverIntl } from "@/lib/i18n/server";
+import { gameNames, namesOf } from "@/lib/i18n/names";
+import { intlOf, serverIntl } from "@/lib/i18n/server";
 import { BASE_PATH } from "@/lib/site";
+import {
+  HAMMER_MODES,
+  type RecipeKind,
+  stationSlug,
+  stationsOf,
+} from "@/lib/valheim/stations";
+import { sellValue } from "@/components/catalog/SellNote";
 import bosses from "@/lib/valheim/bosses.json";
 import craftTree from "@/lib/valheim/craft-tree.json";
 import crafting from "@/lib/valheim/crafting.json";
@@ -69,6 +89,8 @@ const ENGLISH = new Map<string, string>([
   ]),
 ]);
 
+type Resource = { key: string; amount: number };
+
 type Line = {
   out: string;
   n: number;
@@ -78,9 +100,17 @@ type Line = {
   level?: number;
   // Any one of the ingredients makes it (the Valheim generator's `oneOf`).
   oneOf?: boolean;
+  // The station whose table on Tools → Recipes shows the line, by its English
+  // name (null: By hand); undefined for a line no table shows.
+  page?: string | null;
+  // The biome the item belongs to (the Valheim generator's home biome).
+  biome: string | null;
+  // The season the game lets it be made in (`crafting.json` → `seasons`).
+  season?: string | null;
+  // Each step past the first craft: the quality, the station level, the cost.
+  steps?: { quality: number; level: number; resources: Resource[] }[];
 };
 
-type Resource = { key: string; amount: number };
 // What a recipe takes at quality 1; a material only an upgrade takes (amount
 // 0) is not an ingredient.
 const ingredients = (resources: Resource[]): Line["in"] =>
@@ -93,6 +123,10 @@ const GEAR: Line[] = crafting.gear.map((g) => ({
   at: g.station ? stationKey(g.station) : HAND,
   ...(g.station ? { level: g.level } : {}),
   ...(g.oneOf ? { oneOf: true } : {}),
+  page: g.station,
+  biome: g.biome,
+  season: g.season,
+  steps: g.upgrades,
 }));
 
 // What the fermenter makes of one base: six bottles (the Valheim generator's
@@ -138,6 +172,8 @@ const CONVERSIONS: Line[] = crafting.building
             ...(fuel?.fuel ? [[fuel.fuel, fuel.per || null] as const] : []),
           ] as Line["in"],
           at: b.key,
+          page: b.name,
+          biome: null,
         };
       }),
   )
@@ -155,6 +191,12 @@ const PIECES: Line[] = crafting.building
     in: ingredients(b.resources),
     at: toolKey(b.tool),
     ...(b.station ? { near: stationKey(b.station) } : {}),
+    // A piece stands in the table of the station it needs near (By hand
+    // without one); the hammer's own modes and pieces the Database draws no
+    // row for stand in none.
+    ...(b.page && !HAMMER_MODES.includes(b.key) ? { page: b.station } : {}),
+    biome: b.biome,
+    season: b.season,
   }));
 
 // An item's own recipe first, then the conversions, then the pieces: the
@@ -193,6 +235,133 @@ const SHEET_OF = new Map(
     Object.keys(SHEETS[s]).map((key) => [key, i] as const),
   ),
 );
+
+// The archive's recipe book of a language (the portal's docs/crafting.md → The
+// data), read only on the server: the recipe tools' endpoints cut it, a
+// station or an item's card at a time, and the pages render their first view
+// from the same cuts. `recipes[i]` is `LINES[i]`. An item is named in the
+// language, pictured, linked to its row, and carries `sells`, what a trader
+// pays; a recipe carries its `upgrades` and the facts the tables show: its
+// `biome` and its `season`, already in words.
+const BOOKS = new Map<string, Book>();
+export function recipeBook(locale: string): Book {
+  const known = BOOKS.get(locale);
+  if (known) {
+    return known;
+  }
+  const name = namesOf(locale);
+  const intl = intlOf(locale);
+  const items: Book["items"] = {};
+  const made = new Set(LINES.map((l) => l.out));
+  const item = (key: string) => {
+    if (items[key]) {
+      return;
+    }
+    const href = recipeHref(key);
+    const sheet = SHEET_OF.get(key);
+    const value = sellValue(key);
+    items[key] = {
+      name:
+        key === HAND
+          ? intl.format("pages.crafting.noStation")
+          : name(ENGLISH.get(key) ?? key),
+      ...(sheet !== undefined
+        ? {
+            icon: {
+              sheet: SHEET_NAMES[sheet],
+              tile: SHEETS[SHEET_NAMES[sheet]][key],
+            },
+          }
+        : {}),
+      ...(href ? { href: `${BASE_PATH}${localePath(locale, href)}` } : {}),
+      ...(made.has(key) ? {} : { raw: true }),
+      ...(value !== undefined ? { facts: { sells: value } } : {}),
+    };
+  };
+  const part = ([key, n]: [string, number | null]): Option => {
+    item(key);
+    return { item: key, n };
+  };
+  const recipes = LINES.map((l): Recipe => {
+    const options = l.in.map(part);
+    item(l.out);
+    item(l.at);
+    if (l.near) {
+      item(l.near);
+    }
+    const season = seasonNote(l.season, intl);
+    return {
+      out: [{ item: l.out, n: l.n }],
+      // One ingredient of several choices, or one ingredient a choice.
+      in: l.oneOf ? [{ any: options }] : options.map((o) => ({ any: [o] })),
+      at: [l.at],
+      ...(l.near ? { near: [l.near] } : {}),
+      ...(l.level ? { level: l.level } : {}),
+      ...(l.steps?.length
+        ? {
+            upgrades: l.steps.map((s) => ({
+              quality: s.quality,
+              level: s.level,
+              in: ingredients(s.resources).map((x) => ({ any: [part(x)] })),
+            })),
+          }
+        : {}),
+      facts: {
+        biome: l.biome ?? "elsewhere",
+        ...(season ? { season } : {}),
+      },
+    };
+  });
+  const book: Book = {
+    recipes,
+    items,
+    sheets: Object.fromEntries(
+      SHEET_NAMES.map((s) => [
+        s,
+        { src: `/icons/${s}.png`, columns: icons.columns },
+      ]),
+    ),
+  };
+  BOOKS.set(locale, book);
+  return book;
+}
+
+// The stations of a recipe page, as their slugs, in the page's order.
+export const stationSlugs = (kind: RecipeKind) =>
+  stationsOf(kind).map(stationSlug);
+
+// One station's table of a recipe page: its recipes by the biome the item
+// belongs to in the run's order, then by the item's English name, with only
+// the items and sheets they name. Null for a station the page does not have.
+export function recipeSlice(
+  kind: RecipeKind,
+  slug: string,
+  locale: string,
+): Book | null {
+  const station = stationsOf(kind).find((s) => stationSlug(s) === slug);
+  if (station === undefined) {
+    return null;
+  }
+  const book = recipeBook(locale);
+  const rows = LINES.flatMap((l, i) => (l.page === station ? [i] : [])).sort(
+    (a, b) =>
+      BIOMES.indexOf(biomeOf(LINES[a])) - BIOMES.indexOf(biomeOf(LINES[b])) ||
+      (ENGLISH.get(LINES[a].out) ?? LINES[a].out).localeCompare(
+        ENGLISH.get(LINES[b].out) ?? LINES[b].out,
+      ),
+  );
+  return sliceOf(
+    book,
+    rows.map((i) => book.recipes[i]),
+  );
+}
+
+// An item's card: its tree, its first makers and users, and how many more
+// (`cardSlice` of the shared book module). Null for a key the book lacks.
+export function itemCard(id: string, locale: string): CardSlice | null {
+  const book = recipeBook(locale);
+  return book.items[id] ? cardSlice(book, id) : null;
+}
 
 // The book a page sends: every recipe (`only` keeps those that make the keys
 // given and what lies under them, for a guide's figure, which opens no

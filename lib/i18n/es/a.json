@@ -35,7 +35,9 @@
       "anyStation": "Cualquier estación",
       "clear": "Borrar",
       "count": "{count, plural, one {# receta} other {# recetas}}",
-      "showMore": "Mostrar {count} más"
+      "showMore": "Mostrar {count} más",
+      "failed": "No se pudieron cargar las recetas de este objeto.",
+      "loading": "Cargando recetas"
     },
     "title": "Seed Archive",
     "game": "Valheim",

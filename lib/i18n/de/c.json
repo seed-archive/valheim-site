@@ -553,7 +553,6 @@
       "clear": "Leeren",
       "noStation": "Von Hand",
       "open": "Rezept",
-      "close": "Schließen",
       "level": "Stationsstufe {level}",
       "step": "Qualität {quality} auf Stufe {level}: {cost}",
       "head": {
