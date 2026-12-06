@@ -87,6 +87,20 @@ describe("a station's slice", () => {
     expect(ru.items[sword.key].name).not.toEqual(sword.name);
   });
 
+  it("is not found in a language the section does not publish", async () => {
+    const slug = stationSlug(stationsOf(RecipeKind.CRAFTING)[0]);
+    const foreign = await station(RecipeKind.CRAFTING, slug, "xx");
+    expect(foreign.status).toEqual(404);
+    const own = await station(RecipeKind.CRAFTING, slug, "es");
+    expect(own.status).toEqual(200);
+  });
+
+  it("is not found for a page the section does not have", async () => {
+    const slug = stationSlug(stationsOf(RecipeKind.CRAFTING)[0]);
+    const response = await station("nopage", slug, "en");
+    expect(response.status).toEqual(404);
+  });
+
   it("is not found on a page that does not own the station", async () => {
     const slug = stationSlug(stationsOf(RecipeKind.COOKING)[0]);
     const foreign = await station(RecipeKind.CRAFTING, slug, "en");
@@ -121,6 +135,13 @@ describe("an item's card", () => {
   it("is not found for a key the book lacks", async () => {
     const response = await card("NoSuchItem", "en");
     expect(response.status).toEqual(404);
+  });
+
+  it("is not found in a language the section does not publish", async () => {
+    const foreign = await card("Bronze", "xx");
+    expect(foreign.status).toEqual(404);
+    const own = await card("Bronze", "de");
+    expect(own.status).toEqual(200);
   });
 });
 

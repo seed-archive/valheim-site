@@ -14,7 +14,7 @@ import {
   seasonNote,
 } from "@/components/catalog/BiomeSections";
 import type { CraftData, ItemRow, RecipeRow } from "@/lib/crafting";
-import { localePath } from "@/lib/i18n/locales";
+import { localePath, PUBLISHED } from "@/lib/i18n/locales";
 import { gameNames, namesOf } from "@/lib/i18n/names";
 import { intlOf, serverIntl } from "@/lib/i18n/server";
 import { BASE_PATH } from "@/lib/site";
@@ -330,16 +330,20 @@ export function recipeBook(locale: string): Book {
 export const stationSlugs = (kind: RecipeKind) =>
   stationsOf(kind).map(stationSlug);
 
+// Whether the section publishes this language: an endpoint answers no other.
+const published = (locale: string) => PUBLISHED.some((l) => l === locale);
+
 // One station's table of a recipe page: its recipes by the biome the item
 // belongs to in the run's order, then by the item's English name, with only
-// the items and sheets they name. Null for a station the page does not have.
+// the items and sheets they name. Null for a station the page does not have
+// or a language the section does not publish.
 export function recipeSlice(
   kind: RecipeKind,
   slug: string,
   locale: string,
 ): Book | null {
   const station = stationsOf(kind).find((s) => stationSlug(s) === slug);
-  if (station === undefined) {
+  if (station === undefined || !published(locale)) {
     return null;
   }
   const book = recipeBook(locale);
@@ -357,8 +361,12 @@ export function recipeSlice(
 }
 
 // An item's card: its tree, its first makers and users, and how many more
-// (`cardSlice` of the shared book module). Null for a key the book lacks.
+// (`cardSlice` of the shared book module). Null for a key the book lacks or a
+// language the section does not publish.
 export function itemCard(id: string, locale: string): CardSlice | null {
+  if (!published(locale)) {
+    return null;
+  }
   const book = recipeBook(locale);
   return book.items[id] ? cardSlice(book, id) : null;
 }
