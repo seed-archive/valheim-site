@@ -12,10 +12,12 @@ import { FILES, isClient, reached, text } from "./imports";
 
 const PAGES = FILES.filter((f) => /(^|\/)page\.tsx$/.test(f));
 
-// The namespaces a client file names: `archive`, or `pages.<page>`.
+// The messages a client file names, as far as their id is written out:
+// `archive.…`, or `pages.<page>.…` (an id built from a template keeps the part
+// before its first hole).
 const named = (file: string) =>
-  [...text(file).matchAll(/["'`](archive|pages\.[a-zA-Z]+)\./g)].map(
-    (m) => m[1],
+  [...text(file).matchAll(/["'`]((?:archive|pages\.[a-zA-Z]+)\.[\w.]*)/g)].map(
+    (m) => m[1].replace(/\.$/, ""),
   );
 
 // The namespaces a server file gives its client part.
@@ -24,9 +26,9 @@ const given = (file: string) =>
     [...m[1].matchAll(/["']([^"']+)["']/g)].map((s) => s[1]),
   );
 
-// Whether a given path covers a namespace: the same, or a part above it.
-const covers = (path: string, ns: string) =>
-  ns === path || ns.startsWith(`${path}.`) || path === ns.split(".")[0];
+// Whether a given path covers a message: the same, or a part above it.
+const covers = (path: string, id: string) =>
+  id === path || id.startsWith(`${path}.`);
 
 describe("the messages of each route", () => {
   it.each(PAGES)("%s gives every namespace its client part names", (page) => {

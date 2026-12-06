@@ -9,6 +9,9 @@ const VALUE = new Map(traders.valuables.map((v) => [v.key, v.value]));
 // Whether a trader buys this item.
 export const sells = (item: string) => VALUE.has(item);
 
+// What a trader pays for this item; undefined when none buys it.
+export const sellValue = (item: string) => VALUE.get(item);
+
 // After an item a trader buys: what it sells for, linked to its row on the
 // traders page. Nothing for an item no trader buys.
 export async function SellNote(props: { item: string }) {

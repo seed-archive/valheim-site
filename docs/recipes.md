@@ -23,24 +23,40 @@ tree. A page's breadcrumbs read Home › Tools › the page.
   recipes with no station (made by hand, or a piece the hammer builds anywhere) stand last on crafting under
   `NO_STATION`, labelled By hand. A station's slug in the address is its English name in lower case with dashes
   (`stationSlug`).
-- **The table.** Item | Ingredients, one ingredient a line, each linked as everywhere in the Database
-  (`material` of `components/catalog/BiomeSections.tsx`). An amount, of an ingredient or of the result, stands on the
-  badge of the item's slot (`ItemIcon`'s `amount`, `SlotTile` of `@seed-archive/ui/slot-tile`), only above one
-  (`count`), never as "× n" after the name; every slot of the site writes its amount the same way. A recipe any one
-  of whose ingredients makes it (the generator's `oneOf` in `crafting.json`: raw fish from any fish at the food
-  preparation table) shows them in the shared "one of" block (`OneOf` of `@seed-archive/ui/one-of`, captioned
-  `archive.crafting.oneOf`, each choice a slot from `slotOf` and its row link), and the book sends it as one
-  ingredient of several choices (`RecipeRow`'s last field, `toBook`), which the item card and the tree read. Under the result,
-  small notes: the station level when above 1, the season, and each upgrade step as "quality at level: cost", where
-  the cost has no slots and keeps "Name × n". Rows are sorted by the biome the result belongs
-  to in the run's order, then by the English name. A row carries its item in lower case (`data-item`); an item may
-  have several rows on one station (iron from ore and from scrap). Every cell is aligned to the top.
-- **The pickers**, the same shape as the No Man's Sky section's recipe tool (the owner, 2026-12-04, #72):
-  `components/tools/recipes/StationPicker.tsx`, React Hook Form. First the station (a select), then "What you want
-  to make" (an autocomplete over that station's items, by name in the page's language), then Clear, which empties
-  the item. Every station's table is rendered on the server (`section[data-station]`); the pickers show the chosen
-  station, or the chosen item's rows alone, with one style rule, so the page is whole for a crawler and nothing is
-  fetched. A choice replaces the address: `?station=` alone, or `?station=…&want=…` with an item. An address with an
+- **The data** (the portal's `docs/crafting.md` → The data). `recipeBook(locale)` of `lib/valheim/craft-book.ts`
+  builds the archive's `Book` of a language on the server, once a language: every recipe, conversion and piece
+  (`LINES`), its items named in the language (`namesOf`, `intlOf`), pictured (`sheets`), linked to their Database
+  row (`href`), raw where no recipe makes them, and `facts.sells`, what a trader pays. A recipe carries its
+  `upgrades` and the facts the table shows: `biome` and `season` (already in words, `seasonNote`). A line's `page`
+  names the station whose table shows it: a made item at its station, a conversion at its converter, a piece at the
+  station it needs near (By hand without one); the hammer's modes and pieces with no Database row stand in none.
+  No client module imports this data (`test/client-boundary.test.ts`).
+- **The endpoints**, static files built with the site (`dynamic = "force-static"`, `dynamicParams = false`, every
+  value in `generateStaticParams`):
+  - `/valheim/api/recipes/<crafting|cooking>/<station>/<lang>`: `recipeSlice`, one station's recipes sorted by the
+    biome the result belongs to in the run's order, then by the English name, with only the items and sheets they
+    name (`sliceOf` of `@seed-archive/ui/crafting/book`); 404 for a station the page does not have;
+  - `/valheim/api/recipes/item/<id>/<lang>`: `itemCard`, the item's card (`cardSlice`: its tree, its first
+    `CARD_ROWS` makers and users, `more`); 404 for a key the book lacks.
+- **The first view.** The page (`RecipesPage`, a server component) renders its first station from `recipeSlice` and
+  passes it to `RecipeTool` (`components/tools/recipes/RecipeTool.tsx`), so the HTML holds that station's table and
+  nothing else. A `Suspense` boundary renders the first station as its fallback on the server; in the browser the
+  tool reads the address and asks for another station with `useQuery` (`["recipes", page, station, lang]`,
+  `staleTime: Infinity`), the first one already in the cache as `initialData`.
+- **The table.** Item | Ingredients, one ingredient a line, each linked to its Database row (the item's `href`) and
+  followed by a trader's price when one buys it (`pages.traders.sellsFor`). An amount, of an ingredient or of the
+  result, stands on the badge of the item's slot (`SlotTile` of `@seed-archive/ui/slot-tile`), only above one
+  (`count` of `components/catalog/count.ts`), never as "× n" after the name; every slot of the site writes its amount
+  the same way. A recipe any one of whose ingredients makes it (the generator's `oneOf` in `crafting.json`: raw fish
+  from any fish at the food preparation table) is one ingredient of several choices and shows them in the shared
+  "one of" block (`OneOf` of `@seed-archive/ui/one-of`). Under the result, small notes: the station level when above
+  1, the season, and each upgrade step as "quality at level: cost", where the cost has no slots and keeps
+  "Name × n". An item may have several rows on one station (iron from ore and from scrap). Every cell is aligned to
+  the top. While another station loads, a progress bar; if it fails, `archive.crafting.failed`.
+- **The pickers**, the same shape as the No Man's Sky section's recipe tool (the owner, 2026-12-04, #72), React
+  Hook Form: the station (a select), then "What you want to make" (an autocomplete over the shown station's items, by
+  name in the page's language), then Clear, which empties the item. The chosen item's rows alone are drawn. A choice
+  replaces the address: `?station=` alone, or `?station=…&want=…` with an item in lower case. An address with an
   unknown station opens the first one; a `want` that is not the station's item is ignored.
 - **Menu and sitemap.** The Crafting group of `TOOL_GROUPS` in `lib/tools.ts` (`archive.groupCrafting`) holds the
   two entries (`archive.recipesCrafting`, `archive.recipesCooking`, their index lines `pages.tools.recipes*`); the
@@ -49,11 +65,12 @@ tree. A page's breadcrumbs read Home › Tools › the page.
 
 ## The item card
 
-A result's name on Tools → Recipes is a button (`CardButton` of `components/tools/recipes/RecipeCards.tsx`) that
-opens the item's card: a dialog with its name and the shared recipe tree (`RecipeTree` of `@seed-archive/ui/crafting`)
-down to what you gather. The card is the site's own; only the tree is shared. `RecipeCards` holds the book of every
-recipe (`craftData` of `lib/valheim/craft-book.ts`, the whole book, so a tree reaches every ingredient's own
-recipe) once for the page, in a `CraftingProvider`.
+The archive's one card, `ItemCard` of `@seed-archive/ui/crafting` (the portal's `docs/crafting.md` → The item card),
+rendered by `RecipeTool` inside its `CraftingProvider`. A result's name in the table, a slot of a card's tree or
+a row of a card opens it (`onOpen`): the card shows the item's name and picture at once from the book it was opened
+from, and its slice from the card endpoint through `useQuery` (`["recipes", "item", id, lang]`), with
+`archive.crafting.loading` while it loads and `archive.crafting.failed` if it fails. Valheim passes none of the
+card's optional slots. The guides' figures (`components/guides/CraftFigure.tsx`) open no card.
 
 ## The Database
 
@@ -78,4 +95,10 @@ The station order and slugs live in
 `test/recipes.test.ts`: every recipe's and conversion's station has a tab on exactly one page, the tabs are named
 once with `NO_STATION` last on crafting, the accepted split holds (the food stations on cooking, the smelters on
 crafting), and a Database link opens its own page, station and item.
+
+`test/recipe-endpoints.test.ts`: each station's slice holds exactly the rows the crafting data puts there; a recipe
+keeps its ingredients and upgrades; items are named in the asked language; a station of the other page and an
+unknown item answer 404; the static files cover every station of both pages and every item a table shows, in every
+language. Vitest replaces `next/root-params`, which only the Next.js compiler provides, with a stub that throws
+(`vitest.config.mts`, `test/stubs/root-params.ts`).
 
