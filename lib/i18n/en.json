@@ -35,7 +35,9 @@
       "anyStation": "Any station",
       "clear": "Clear",
       "count": "{count, plural, one {# recipe} other {# recipes}}",
-      "showMore": "Show {count} more"
+      "showMore": "Show {count} more",
+      "failed": "This item's recipes did not load.",
+      "loading": "Loading recipes"
     },
     "title": "Seed Archive",
     "game": "Valheim",
@@ -357,7 +359,6 @@
       "clear": "Clear",
       "noStation": "By hand",
       "open": "Recipe",
-      "close": "Close",
       "level": "Station level {level}",
       "step": "Quality {quality} at level {level}: {cost}",
       "head": {

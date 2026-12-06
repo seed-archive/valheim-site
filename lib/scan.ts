@@ -7,18 +7,21 @@ import { BASE_PATH } from "@/lib/site";
 
 export type Ranks = { measures: Record<string, number[] | number> };
 
-let loading: Promise<Ranks> | null = null;
-
-export function loadRanks(): Promise<Ranks> {
-  loading ??= fetch(`${BASE_PATH}/data/seed-ranks.json`).then((r) => {
-    if (!r.ok) {
-      loading = null;
-      throw new Error(`seed ranks: ${r.status}`);
+// The ranks' query: the file is static, so one fetch serves the whole visit
+// (TanStack Query keeps it; the `react` rule → Server data).
+export const RANKS_QUERY = {
+  queryKey: ["seedRanks"],
+  queryFn: async ({ signal }: { signal: AbortSignal }): Promise<Ranks> => {
+    const response = await fetch(`${BASE_PATH}/data/seed-ranks.json`, {
+      signal,
+    });
+    if (!response.ok) {
+      throw new Error(`seed ranks: ${response.status}`);
     }
-    return r.json() as Promise<Ranks>;
-  });
-  return loading;
-}
+    return response.json();
+  },
+  staleTime: Infinity,
+};
 
 // The share of scanned worlds this value beats (0…1), read off the 21 points
 // with straight lines between them: with `less`, worlds whose value is larger

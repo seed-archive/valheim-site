@@ -8,12 +8,17 @@ import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Typography from "@mui/material/Typography";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { FormattedMessage, useIntl } from "react-intl";
 
-import { loadRanks, type Ranks } from "@/lib/scan";
+import { RANKS_QUERY, type Ranks } from "@/lib/scan";
 import type { SeedMeasures } from "@/lib/valheim/generator";
+// The whole of report.json: the rating applies every one of its rules; the
+// generator's seed-stats.json and guide-values.json ship whole for ten
+// numbers until #116.
 import { beaten, measured, score } from "@/lib/valheim/score";
+// The same rules, by block.
 import {
   ABOUT,
   AT_MOST,
@@ -92,13 +97,8 @@ export function StripReport(props: {
   const byKey = new Map((props.found ?? []).map((f) => [f.key, f]));
   const m = props.measures;
   const v = (path: string) => (m ? measured(m, path) : undefined);
-  // The scan's ranks, fetched once.
-  const [ranks, setRanks] = useState<Ranks | null>(null);
-  useEffect(() => {
-    loadRanks()
-      .then(setRanks)
-      .catch(() => setRanks(null));
-  }, []);
+  // The scan's ranks: until they arrive every rank reads as unknown.
+  const ranks: Ranks | null = useQuery(RANKS_QUERY).data ?? null;
   const total = ranks && m ? score(ranks, m) : null;
   // The labels' values: the reaches and needs, and each distance row's need
   // and the scan's median it is asked within.

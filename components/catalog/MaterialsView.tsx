@@ -21,6 +21,7 @@ import { MATERIAL_KINDS } from "@/lib/valheim/recipes";
 import { RUN_ORDER } from "@/lib/valheim/run-order";
 import { USED_IN } from "@/lib/valheim/used-in";
 import { SellNote } from "@/components/catalog/SellNote";
+import { NoWrapCell } from "@/components/catalog/styled";
 import type { GameName } from "@/lib/i18n/game-names";
 import { gameNames } from "@/lib/i18n/names";
 import { serverIntl, type ServerIntl, type Values } from "@/lib/i18n/server";
@@ -223,12 +224,12 @@ export async function MaterialsView(props: {
                         const uses = usedIn.get(m.key) ?? [];
                         return (
                           <TableRow key={m.key} id={m.key.toLowerCase()}>
-                            <TableCell sx={{ whiteSpace: "nowrap" }}>
+                            <NoWrapCell>
                               <ItemIcon item={m.key}>
                                 {name(m.name)}
                                 <SellNote item={m.key} />
                               </ItemIcon>
-                            </TableCell>
+                            </NoWrapCell>
                             <TableCell>{sources(m, name, intl)}</TableCell>
                             <TableCell>
                               {intl.list(

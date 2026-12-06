@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
 import IconButton from "@mui/material/IconButton";
@@ -18,15 +18,10 @@ import { FormattedMessage, useIntl } from "react-intl";
 
 import type { MapClient } from "@seed-archive/map/client";
 import { useGameName } from "@/lib/i18n/useGameName";
-import { BUG_ANCHORS } from "@/components/bugs/BugsPage";
+import { BUG_ANCHORS } from "@/components/bugs/anchors";
 // The whole of generator.json: the browser decodes the loot the generator
 // returns for any place the visitor opens on the map with it.
-import {
-  decodeLoot,
-  NAMES,
-  type Certainty,
-  type LootLine,
-} from "@/lib/valheim/loot";
+import { decodeLoot, type Certainty, type LootLine } from "@/lib/valheim/loot";
 
 // What a place holds, in a panel on the right of the map (a sheet from the
 // bottom on a phone): the generator's loot of that place, in three sections by
@@ -43,6 +38,8 @@ export function LootPanel(props: {
   client: MapClient | null;
   seed: string;
   place: LootPlace | null;
+  // The catalogue's English names of the loot's items, by game key.
+  names: Record<string, string>;
   onClose: () => void;
 }) {
   const intl = useIntl();
@@ -50,33 +47,25 @@ export function LootPanel(props: {
     (theme: { breakpoints: { down: (k: string) => string } }) =>
       theme.breakpoints.down("md"),
   );
-  const [lines, setLines] = useState<{ at: string; lines: LootLine[] } | null>(
-    null,
-  );
-  const at = props.place
-    ? `${props.seed}:${props.place.x},${props.place.y}`
-    : null;
-
-  useEffect(() => {
-    if (!props.client || !props.place || !at) {
-      return;
-    }
-    let live = true;
-    props.client
-      .call<Float32Array>("loot", [props.seed, 0, props.place.x, props.place.y])
-      .then((raw) => live && setLines({ at, lines: decodeLoot(raw) }));
-    return () => {
-      live = false;
-    };
-  }, [props.client, props.seed, props.place, at]);
-
-  const current = lines && lines.at === at ? lines.lines : null;
+  // A place's loot, computed by the worker once a visit: a seed's answer never
+  // changes.
+  const { client, seed, place } = props;
+  const loot = useQuery({
+    queryKey: ["loot", seed, place?.x, place?.y],
+    enabled: client !== null && place !== null,
+    staleTime: Infinity,
+    queryFn: async (): Promise<LootLine[]> =>
+      decodeLoot(
+        await client!.call<Float32Array>("loot", [seed, 0, place!.x, place!.y]),
+      ),
+  });
+  const current = loot.data ?? null;
   // A catalogue name is the game's, in the page's language; the rest are the
   // site's own messages.
   const gameName = useGameName();
   const name = (key: string) => {
     const id = `pages.map.loot.items.${key}`;
-    const english = NAMES.get(key);
+    const english = props.names[key];
     return english !== undefined
       ? gameName(english)
       : intl.messages[id]

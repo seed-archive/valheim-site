@@ -6,7 +6,8 @@ import { ArchiveBar } from "@/components/archive/ArchiveBar";
 import { PageTrail } from "@/components/PageTrail";
 import { CraftTree } from "@/components/tools/craft/CraftTree";
 import { forBrowser } from "@/components/tools/craft/graph";
-import { serverIntl } from "@/lib/i18n/server";
+import { messagesOf, serverIntl } from "@/lib/i18n/server";
+import { MessagesProvider } from "@seed-archive/ui/localization";
 import { pageMetadata } from "@/lib/metadata";
 import tree from "@/lib/valheim/craft-tree.json";
 import traders from "@/lib/valheim/traders.json";
@@ -58,7 +59,9 @@ export default async function CraftTreePage() {
             </Typography>
           ))}
         </Box>
-        <CraftTree data={DATA} />
+        <MessagesProvider messages={await messagesOf(["pages.craftTree"])}>
+          <CraftTree data={DATA} />
+        </MessagesProvider>
       </Container>
     </>
   );

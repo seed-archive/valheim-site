@@ -35,7 +35,9 @@
       "anyStation": "Любой станок",
       "clear": "Очистить",
       "count": "{count, plural, one {# рецепт} few {# рецепта} many {# рецептов} other {# рецепта}}",
-      "showMore": "Показать ещё {count}"
+      "showMore": "Показать ещё {count}",
+      "failed": "Рецепты этого предмета не загрузились.",
+      "loading": "Загрузка рецептов"
     },
     "title": "Seed Archive",
     "game": "Valheim",

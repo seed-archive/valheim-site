@@ -1,6 +1,4 @@
-import crafting from "@/lib/valheim/crafting.json";
 import names from "@/lib/valheim/generator.json";
-import materials from "@/lib/valheim/materials.json";
 
 // The loot of one place, as the Valheim generator's `loot` export gives it
 // (the generator's `docs/dungeons.md` → The loot of a place): six numbers a
@@ -18,14 +16,6 @@ export type LootLine = {
   most: number;
   certainty: Certainty;
 };
-
-// The catalogue's names of the game's items: the materials and the crafted
-// gear. The rest are named by `pages.map.loot.items.<key>` in the messages;
-// an item named nowhere keeps its game key.
-export const NAMES = new Map<string, string>([
-  ...crafting.gear.map((g) => [g.key, g.name] as [string, string]),
-  ...(materials as { key: string; name: string }[]).map((m) => [m.key, m.name] as [string, string]),
-]);
 
 const LINE = 6;
 

@@ -10,6 +10,8 @@ import {
   MESSAGES,
   messagesLocale,
   type MessagesLocale,
+  type NestedMessages,
+  pickMessages,
 } from "@/lib/i18n";
 
 export type Values = Record<string, PrimitiveType>;
@@ -67,9 +69,21 @@ function bind(locale: MessagesLocale): ServerIntl {
 // the English words, so a link to a section holds in every language (D20).
 export const englishIntl: ServerIntl = bind("en");
 
+// The formatter of a language named outright: a route handler, which has no
+// page and so no root params, takes its language from its own address.
+export const intlOf = (locale: string): ServerIntl =>
+  bind(messagesLocale(locale));
+
 // The formatter of the page's language (`lang()` of next/root-params), made
 // once a request: `const intl = await serverIntl()`, then
 // `intl.format("pages.wind.title")`.
 export const serverIntl = cache(async (): Promise<ServerIntl> =>
-  bind(messagesLocale(await lang())),
+  intlOf(await lang()),
 );
+
+// A route's own namespaces of the page's language, for `MessagesProvider`
+// (`@seed-archive/ui/localization`) around the page's client part: the root
+// gives only `GLOBAL_MESSAGES`, so no page carries the whole catalogue.
+export async function messagesOf(paths: string[]): Promise<NestedMessages> {
+  return pickMessages(MESSAGES[messagesLocale(await lang())], paths);
+}

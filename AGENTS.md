@@ -19,6 +19,7 @@ with this repository's own rules in `.agents/rules/` (`repository`, `site-data`,
 
 ```bash
 npm install
+cp .env.sample .env.local   # every variable the code reads, with its local value
 npm run dev      # the site on localhost:5020/valheim
 npm run lint
 npm test         # the seed page's results for three seeds (test/fixtures/seeds.json, written by the Valheim generator) and the messages the code names

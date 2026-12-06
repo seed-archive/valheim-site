@@ -14,6 +14,8 @@ import { SectionLinks } from "@/components/catalog/SectionLinks";
 import { ItemIcon } from "@/components/catalog/ItemIcon";
 import { RowLink } from "@/components/catalog/RowLink";
 import { SellNote, sells } from "@/components/catalog/SellNote";
+import { Effect } from "@/components/catalog/effect";
+import { EffectCell, Entry } from "@/components/catalog/styled";
 import Link from "@/components/LocaleLink";
 import { PageTrail } from "@/components/PageTrail";
 import {
@@ -394,7 +396,7 @@ export default async function CreaturesPage() {
                   {t(`group.${group}`)}
                 </Typography>
                 {list.map((c) => (
-                  <article key={c.key}>
+                  <Entry key={c.key}>
                     <Typography
                       variant="h6"
                       component="h3"
@@ -403,7 +405,7 @@ export default async function CreaturesPage() {
                     >
                       {heading(c, name, intl)}
                     </Typography>
-                    <Typography variant="body2" sx={{ mb: 1 }}>
+                    <Typography variant="body2">
                       {c.key === KALL ? (
                         <KallPhases />
                       ) : (
@@ -411,7 +413,7 @@ export default async function CreaturesPage() {
                       )}
                     </Typography>
                     {c.sees ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {t("sight", { n: c.sees })}
                         <br />
                         {c.hears
@@ -419,7 +421,7 @@ export default async function CreaturesPage() {
                           : t("hearingNoise")}
                       </Typography>
                     ) : null}
-                    <TableContainer sx={{ mb: 1 }}>
+                    <TableContainer>
                       <Table size="small">
                         <TableHead>
                           <TableRow>
@@ -439,21 +441,19 @@ export default async function CreaturesPage() {
                                     "normal"
                                 ];
                               return (
-                                <TableCell
+                                <EffectCell
                                   key={d}
                                   align="center"
-                                  sx={{
-                                    fontWeight: m > 1 ? 700 : undefined,
-                                    color:
-                                      m > 1
-                                        ? "success.main"
-                                        : m < 1
-                                          ? "error.main"
-                                          : undefined,
-                                  }}
+                                  effect={
+                                    m > 1
+                                      ? Effect.STRONG
+                                      : m < 1
+                                        ? Effect.WEAK
+                                        : Effect.NORMAL
+                                  }
                                 >
                                   {modifierText(m, intl)}
-                                </TableCell>
+                                </EffectCell>
                               );
                             })}
                           </TableRow>
@@ -461,17 +461,17 @@ export default async function CreaturesPage() {
                       </Table>
                     </TableContainer>
                     {c.chops ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {t("chops", c.chops)}
                       </Typography>
                     ) : null}
                     {c.mines ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {t("mines", c.mines)}
                       </Typography>
                     ) : null}
                     {livesIn(c, intl).length > 0 ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {intl.rich("pages.creatures.livesIn", {
                           places: intl.list(
                             livesIn(c, intl).map(([place, anchor]) => (
@@ -488,19 +488,19 @@ export default async function CreaturesPage() {
                       </Typography>
                     ) : null}
                     {intl.has(`pages.creatures.notes.${c.key}`) ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {t(`notes.${c.key}`, {
                           weaponSets: c.weaponSets?.length ?? 0,
                         })}
                       </Typography>
                     ) : null}
                     {sourcesOf(c).verdict ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {sourceLine(sourcesOf(c), intl)}
                       </Typography>
                     ) : null}
                     {sourcesOf(c).raids.some((r) => raidOf.has(r.key)) ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {/* Each raid's line holds commas of its own, so the
                           raids are parted by semicolons. */}
                         {intl.rich("pages.creatures.sources.raidList", {
@@ -535,7 +535,7 @@ export default async function CreaturesPage() {
                       </Typography>
                     ) : null}
                     {c.spawnerKinds.length > 0 ? (
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {intl.rich("pages.creatures.map", {
                           link: (chunks) => (
                             <Link
@@ -552,7 +552,7 @@ export default async function CreaturesPage() {
                       </Typography>
                     ) : null}
                     {c.drops.length > 0 ? (
-                      <TableContainer sx={{ mb: 1 }}>
+                      <TableContainer>
                         <Table size="small">
                           <TableHead>
                             <TableRow>
@@ -598,12 +598,12 @@ export default async function CreaturesPage() {
                     ) : (
                       // The game gives it nothing to drop (its CharacterDrop is
                       // empty): said, so no entry reads as a gap.
-                      <Typography variant="body2" sx={{ mb: 1 }}>
+                      <Typography variant="body2">
                         {t("dropsNothing")}
                       </Typography>
                     )}
                     {c.sets.length > 0 ? (
-                      <TableContainer sx={{ mb: 1 }}>
+                      <TableContainer>
                         <Table size="small">
                           <TableHead>
                             <TableRow>
@@ -660,7 +660,7 @@ export default async function CreaturesPage() {
                         </Typography>
                       </TableContainer>
                     ) : null}
-                  </article>
+                  </Entry>
                 ))}
               </section>
             );
