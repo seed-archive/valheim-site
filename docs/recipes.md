@@ -31,8 +31,9 @@ tree. A page's breadcrumbs read Home › Tools › the page.
   names the station whose table shows it: a made item at its station, a conversion at its converter, a piece at the
   station it needs near (By hand without one); the hammer's modes and pieces with no Database row stand in none.
   No client module imports this data (`test/client-boundary.test.ts`).
-- **The endpoints**, static files built with the site (`dynamic = "force-static"`, `dynamicParams = false`, every
-  value in `generateStaticParams`):
+- **The endpoints**, static files built with the site (`dynamic = "force-static"`, every value in
+  `generateStaticParams`). Any other address reaches the handler (`dynamicParams = true`), which answers 404 itself,
+  so the 404 does not depend on the routing in `next.config.ts`; a language the section does not publish is one:
   - `/valheim/api/recipes/<crafting|cooking>/<station>/<lang>`: `recipeSlice`, one station's recipes sorted by the
     biome the result belongs to in the run's order, then by the English name, with only the items and sheets they
     name (`sliceOf` of `@seed-archive/ui/crafting/book`); 404 for a station the page does not have;

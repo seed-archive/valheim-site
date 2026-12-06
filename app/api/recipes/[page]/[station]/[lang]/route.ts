@@ -4,8 +4,10 @@ import { RecipeKind } from "@/lib/valheim/stations";
 
 // One station's table of a recipe page in a language (the portal's
 // docs/crafting.md → The data): a static file a station, built with the site.
+// Any other address reaches the handler, which answers 404 itself (the kit's
+// site-code → Every endpoint of a site).
 export const dynamic = "force-static";
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return Object.values(RecipeKind).flatMap((page) =>
